@@ -28,3 +28,9 @@ Ne yapıldı: K-013 başarı formülü seçildi (kitteki örnek formül; kart su
 Kararlar: K-013 · Başarı = yaşam %30 + tamamlama %30 + mürettebat %15 + enerji %15 + az ikmal %10, hedef %80; oksijen/su/gıda sıfırsa erken bitiş (başarısız).
 Açık işler: Tripo bakiyesi 0 — Faz 3 öncesi bir ekip üyesi kredi yükleyecek (önerilen 30 $, sınır kartla günlüğe yazılacak). Olay, zaman modeli, görev sistemi vb. ek kartlar Faz 4 başında sorulacak. Moon Trek bölge sayıları ve kütle dengesi NASA kaynağı teyidi sürüyor.
 Sıradaki adım: Faz 3 · Yapı modelleri (kit/3-FAZLAR.md Faz 3 promptları, her yapıda önce --dry-run ile tek model dene).
+
+## Faz 3 yarıda · 2026-12-15
+Ne yapıldı: Kod editörü tarafı bitti — `src/content/structures.json` (24 yapı), `src/content/crew.json` (4 astronot), `src/scene/showcase.js` + `src/scene/models.js` (GLB yükleme, geçici blok, 25 bin üçgen uyarısı, etiketler), `varliklar/KAYITLAR.md` (28 satır "bekliyor"). Build geçti; vitrin tarayıcıda görüldü; sahte bir GLB ile yükleme ve hata yolu denendi (dosya repoya girmedi). Commit `6d8de71`, `c15518d`.
+Kararlar: K-014 serbest kart atlandı · K-015 Faz 3 iş bölümü: görsel + Tripo üretimi 3D ekibinde, kayıt/sahne birleştirme/geçici blok kod editöründe. Depo: github.com/takim7-hackathon/hackathon-takim-7 (bu bilgisayarda kayıtlı hesap RobloxPro1453, push yetkisi var).
+Açık işler: 3D ekibinden 24 yapı + 4 astronot GLB'si bekleniyor; gelince `varliklar/` ve `public/models/` içine konur, `model` alanı doldurulur, `KAYITLAR.md` ve rapor güncellenir. Tripo bakiyesi 1000 kredi (10 $), kit tahmini en az 20 $ — ek kredi kararı 3D ekibinde. Takım raporu kaynağı `rapor/takim7-rapor.html` güncellendi; Google Doküman kopyasına yapıştırılacak.
+Sıradaki adım: İlk GLB gelince kayda geçir ve vitrinde doğrula; Faz 3 bitince Faz 4'e geçmeden önce eksik karar kartlarını (olaylar, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi, bölge çarpanları, depolama, gece-gündüz, yerleştirilemez alan) sor.

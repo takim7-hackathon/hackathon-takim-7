@@ -16,19 +16,20 @@
 <p><b>Yarışma:</b> EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması<br>
 <b>Ürün:</b> Tarayıcıda çalışan 3D Ay üssü habitat simülasyonu (Vite + three.js)<br>
 <b>Depo:</b> github.com/takim7-hackathon/hackathon-takim-7<br>
-<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son commit:</b> 80bc362</p>
+<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son commit:</b> c15518d</p>
 
 <h2>1. Şu anki durum</h2>
-<p><b>Faz 0, 1 ve 2 tamamlandı. Sıradaki: Faz 3 · Varlıklar (3D modeller).</b><br>
-Faz 3 ön koşulları: Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini en az 20 USD olduğu için kredi Faz 3 başında kartla konuşulacak.</p>
+<p><b>Faz 0, 1 ve 2 tamamlandı. Faz 3 sürüyor: kod editörü tarafı hazır, 3D modeller bekleniyor.</b><br>
+Sahnede 24 yapı + 4 astronot için vitrin kuruldu: model dosyası (GLB) gelince yüklenir, gelene kadar geçici blok görünür. 3D ekibinden 28 model bekleniyor (K-015).<br>
+Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astronot için en az ~20 USD; kredi kararı 3D ekibinde.</p>
 
 <h2>2. Faz ilerlemesi</h2>
 <table>
 <tr><th>Faz</th><th>Durum</th><th>Çıktı / not</th></tr>
 <tr><td>0 · Kurulum</td><td>✅ Bitti</td><td>Node.js, Git, GitHub CLI, Tripo CLI kurulu; dönen küplü three.js sahnesi tarayıcıda açılıyor; Tripo girişi (bölge ov) yapıldı.</td></tr>
 <tr><td>1 · Anlama ve araştırma</td><td>✅ Bitti</td><td>arastirma.md; 8 kaynak + TÜBİTAK UZAY; gezegen, 4 bölge, hikâye seçildi (K-001–K-007).</td></tr>
-<tr><td>2 · Planlama</td><td>✅ Bitti</td><td>kurallar.md (NASA/Oyun ayrı sütunlarda), eskizler/ekran-taslagi.md; K-008–K-013.</td></tr>
-<tr><td>3 · Varlıklar (3D modeller)</td><td>⏳ Sırada</td><td>24 yapı + 4 astronot Tripo ile üretilecek; her yapıda önce --dry-run.</td></tr>
+<tr><td>2 · Planlama</td><td>✅ Bitti</td><td>kurallar.md (NASA/Oyun ayrı sütunlarda), eskizler/ekran-taslagi.md; K-008–K-013 (K-014 atlandı).</td></tr>
+<tr><td>3 · Varlıklar (3D modeller)</td><td>⏳ Sürüyor (kod tarafı hazır)</td><td>24 yapı + 4 astronot listeleri (<code>structures.json</code>, <code>crew.json</code>), model vitrini ve geçici bloklar (<code>showcase.js</code>, <code>models.js</code>), kayıt dosyası (<code>varliklar/KAYITLAR.md</code>) hazır; 0/28 model. Üretim 3D ekibinde (K-015).</td></tr>
 <tr><td>4 · Çekirdek</td><td>Bekliyor</td><td>Simülasyon mantığı; başta eksik kartlar sorulacak.</td></tr>
 <tr><td>5 · Arayüz</td><td>Bekliyor</td><td>Gösterge paneli (Yaşam, Enerji, Görev).</td></tr>
 <tr><td>6 · Test ve cila</td><td>Bekliyor</td><td>Takım dışından 2 kişiyle test.</td></tr>
@@ -51,6 +52,8 @@ Faz 3 ön koşulları: Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahm
 <tr><td>K-011</td><td>2</td><td>Yapı listesi</td><td>Kitteki zorunlu 24</td><td>Kapalı döngüyü kapsıyor; 15 NASA, 9 Oyun etiketi.</td></tr>
 <tr><td>K-012</td><td>2</td><td>Bağlanma, komşuluk, mesafe</td><td>Kitteki gibi</td><td>Bağsız modül gri; komşuluk ±%20 (Oyun); reaktör ve iniş alanı en az 3 kare uzak.</td></tr>
 <tr><td>K-013</td><td>2</td><td>Başarı formülü</td><td>Kitteki örnek formül</td><td>Yaşam %30 + tamamlama %30 + mürettebat %15 + enerji %15 + az ikmal %10; hedef %80; O2/su/gıda sıfırsa erken bitiş.</td></tr>
+<tr><td>K-014</td><td>2</td><td>Serbest kart</td><td>Atlandı</td><td>Kart sunuldu, yanıt verilmedi; Faz 3'e geçildi.</td></tr>
+<tr><td>K-015</td><td>3</td><td>Faz 3 iş bölümü</td><td>Görsel + Tripo üretimi 3D ekibinde; kayıt, sahne birleştirme, geçici blok kod editöründe</td><td>Kullanıcı: "Tripo benim işim değil, 3D'ciler halleder". Tripo kredisi ve Faz 3 kartları 3D ekibinde.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -139,16 +142,18 @@ Faz 3 ön koşulları: Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahm
 <tr><td>24</td><td>Bilim istasyonu</td><td>Koruma ve bilim</td><td>NASA</td><td>Bekliyor</td></tr>
 <tr><td>A1–A4</td><td>Astronot (4 ayrı model)</td><td>Mürettebat</td><td>—</td><td>Bekliyor</td></tr>
 </table>
+<p><b>Model durumu:</b> 0/24 yapı, 0/4 astronot hazır. Sahne altyapısı hazır: vitrin 28 yeri gösteriyor, model dosyası gelince yüklenip aynı boya getiriliyor, gelmeyen yer geçici blokla duruyor. Kayıt tablosu: <code>varliklar/KAYITLAR.md</code>.</p>
 
 <h2>8. Araçlar ve kredi</h2>
 <ul>
-<li>Node.js 26, Git 2.56, GitHub CLI 2.106, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187.</li>
+<li>Node.js 26, Git 2.56, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187. GitHub CLI bu bilgisayarda kurulu değil; git push kayıtlı GitHub hesabıyla çalışıyor (Faz 7 öncesi kurulacak).</li>
 <li>Tripo bakiyesi: 1000 kredi (10 USD), harcanan: 0. Kit tahmini: en az 20 USD, önerilen 30 USD, astronotlar +2–6 USD.</li>
 </ul>
 
 <h2>9. Açık işler</h2>
 <ul>
-<li>Tripo kredisi zorunlu 24 + 4 astronot için yetmeyebilir; Faz 3 başında kartla karar.</li>
+<li>Tripo bakiyesi (1000 kredi ≈ 10 USD) kit tahmininin (en az 20 USD) altında; ek kredi kararı 3D ekibinde.</li>
+<li>3D ekibinden 24 yapı + 4 astronot GLB'si bekleniyor; gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak.</li>
 <li>NASA kütle dengesi tablosunun birincil bağlantısı bulunacak.</li>
 <li>"Reaktör habitattan 1 km" bilgisinin kaynağı bulunacak; yoksa "Oyun" rozeti.</li>
 <li>4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.</li>
@@ -166,6 +171,7 @@ Faz 3 ön koşulları: Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahm
 <h2>11. Güncelleme geçmişi</h2>
 <ul>
 <li>15 Aralık 2026 · İlk rapor: Faz 0–2 tamamlandı, Faz 3 öncesi durum.</li>
+<li>15 Aralık 2026 · Faz 3 ara güncelleme: listeler, model vitrini, geçici bloklar ve kayıt dosyası eklendi (commit 6d8de71, c15518d); K-014, K-015 işlendi; 28 model bekleniyor.</li>
 </ul>
 
 </body>
