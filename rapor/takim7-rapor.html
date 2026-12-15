@@ -69,6 +69,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <tr><td>K-027</td><td>4</td><td>Diğer kural setleri</td><td>Kitteki gibi</td><td>Açılma günü, yapım süresi, adet sınırı, sökme/taşıma/yön, tamamlama ağırlığı %30.</td></tr>
 <tr><td>K-028</td><td>4</td><td>Denge sayıları</td><td>Örnek Oyun değerleri</td><td><code>src/sim/balance.js</code>; denge testiyle ayarlanır.</td></tr>
 <tr><td>K-029</td><td>4</td><td>Atlanan kartlar</td><td>Atlandı</td><td>1x/2x, toz fırtınası, astronot adı/hareketi, aşınma/bakım, kütle bütçesi.</td></tr>
+<tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -159,6 +160,18 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 </table>
 <p><b>Model durumu:</b> 0/24 yapı, 0/4 astronot hazır. Sahne altyapısı hazır: vitrin 28 yeri gösteriyor, model dosyası gelince yüklenip aynı boya getiriliyor, gelmeyen yer geçici blokla duruyor. Kayıt tablosu: <code>varliklar/KAYITLAR.md</code>.</p>
 
+<h2>7b. Üs konsepti ve ortak model promptu (K-033)</h2>
+<p><b>Konsept: "Kapsül üs".</b> Metabolizma akımından (Kisho Kurokawa, Kenzo Tange) ilhamla üs, merkez yapıya takılan kapsül modüllerle büyür; her kapsülde aynı bağlantı halkası (flanş) görünür ve koridor ile hava kilidi bu halkaya takılır. Louis Kahn'ın "hizmet eden / hizmet edilen mekân" ayrımıyla teknik yapılar ağır ve sert, yaşam alanları yumuşak ve aydınlık görünür. Oyundaki karşılığı: bağlanma kuralı (bağsız modül çalışmaz), temiz/kirli komşuluk ilkesi ve reaktörün yaşam alanından en az 3 kare uzakta durması. Bunlar mimari ilhamdır, NASA verisi değildir (Oyun).</p>
+<p><b>Ortak ek</b> (her Tripo görsel promptunda, işlev detaylarından sonra): <i>modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler</i></p>
+<table>
+<tr><th>Grup</th><th>Yapılar</th><th>Gruba özel ek cümle</th></tr>
+<tr><td>Hizmet eden (teknik)</td><td>Reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, radyasyon sığınağı, iniş alanı</td><td>ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar</td></tr>
+<tr><td>Hizmet edilen (yaşam)</td><td>Uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, sera, bilim istasyonu</td><td>yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi</td></tr>
+<tr><td>Geçiş</td><td>Merkez yapı, hava kilidi</td><td>çevresinde 3-4 bağlantı halkası</td></tr>
+<tr><td>Astronot</td><td>Astronot modeli</td><td>Konsept eki yok; kitteki hazır prompt kullanılır</td></tr>
+</table>
+<p>Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı halka ölçüsünü ve renkleri kullanır. Reaktör görseli (<code>eskizler/reactor.webp</code>) konsepte zaten uyduğu için yeniden üretilmez. Prompt uzunluğu Tripo kredisini değiştirmez. Tam metin ve örnekler: <code>varliklar/ortak-prompt.md</code>.</p>
+
 <h2>8. Araçlar ve kredi</h2>
 <ul>
 <li>Node.js 26, Git 2.56, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187. GitHub CLI bu bilgisayarda kurulu değil; git push kayıtlı GitHub hesabıyla çalışıyor (Faz 7 öncesi kurulacak).</li>
@@ -189,6 +202,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <li>15 Aralık 2026 · İlk rapor: Faz 0–2 tamamlandı, Faz 3 öncesi durum.</li>
 <li>15 Aralık 2026 · Faz 3 ara güncelleme: listeler, model vitrini, geçici bloklar ve kayıt dosyası eklendi (commit 6d8de71, c15518d, c205303); K-014, K-015 işlendi; 28 model bekleniyor. Google Doküman kopyası eşitlendi.</li>
 <li>15 Aralık 2026 · Faz 4 çekirdeği: kit önerileriyle K-016–K-029 kapatıldı; <code>src/sim/</code> yazıldı; 20 test ve 10 günlük denge senaryosu (24/24 yapı, puan 95.4) geçti (commit 809668d). Faz 3 modelleri bekleniyor.</li>
+<li>15 Aralık 2026 · Faz 3: üs konsepti "Kapsül üs" seçildi (K-033, Metabolizma kapsülleri + Kahn'ın hizmet eden/edilen ayrımı); ortak model promptu <code>varliklar/ortak-prompt.md</code> dosyasına yazıldı; reaktör görseli <code>eskizler/reactor.webp</code> kaydedildi (Tripo dry-run: 110 kredi, henüz üretilmedi).</li>
 </ul>
 
 </body>
