@@ -14,6 +14,8 @@
 | K-011 | 2026-12-15 | 2 | Yapı listesi | A · Kitteki zorunlu 24, değişiklik yok | Kapalı döngü zincirini (buz → su → elektroliz → oksijen) kapsıyor. 15 NASA, 9 Oyun etiketi. |
 | K-012 | 2026-12-15 | 2 | Bağlanma, komşuluk, mesafe | A · Kitteki gibi | Koridor/hava kilidiyle bağlanma (bağsız modül gri, çalışmaz; NASA). Komşuluk tablosu kitteki 7 satır (±%20, Oyun; temiz/kirli ilkesi NASA). Reaktör ve iniş alanı yaşam alanından en az 3 kare (Oyun; 1 km reaktör bilgisi teyit bekliyor, Apollo 12 ~160 m NASA). |
 | K-013 | 2026-12-15 | 2 | Başarı formülü ve kaybetme koşulu | A · Kitteki örnek formül | Yaşam desteği %30 + yapı tamamlama (kurulan/24) %30 + mürettebat kapasitesi %15 + enerji dengesi %15 + az ikmal %10; hedef süre sonunda %80. Oksijen, su ya da gıda sıfırlanırsa oyun erken biter (başarısız). Yüzdeler oyun puanıdır. |
+| K-014 | 2026-12-15 | 2 | Serbest kart | atlandı | Kart sunuldu, yanıt verilmedi; kullanıcı Faz 3'e geçilmesini istedi. |
+| K-015 | 2026-12-15 | 3 | Faz 3 iş bölümü | Görsel + Tripo üretimi: 3D ekibi · kayıt, sahne birleştirme, geçici blok: kod editörü | Kullanıcı: "tripo benim işim değil, 3D'ciler halleder". Tripo kredisi ve Faz 3 kartları (detay, stil, ek modeller) 3D ekibinde. |
 
 ## Veri kaynakları
 | Kaynak | Bağlantı | Alındığı tarih | Oyunda nerede |
