@@ -36,3 +36,4 @@
 
 ## Notlar
 - 2026-12-15 · Faz 0 · Tripo girişi yapıldı (bölge: ov). `tripo balance`: 0 kredi (0.00 USD). Kredi yüklenince güncellenecek.
+- 2026-12-15 · Faz 3 öncesi · İkinci bilgisayarda Tripo girişi yapıldı (bölge: ov). `tripo doctor` ok. `tripo balance`: 1000 kredi (10.00 USD), 0 donmuş. Zorunlu 24 + 4 astronot için kit tahmini en az ~20 $; kalan kredi Faz 3'te kartla konuşulacak.

@@ -126,9 +126,20 @@ Akış: **girdi → işlem → sim yeni durum üretir → sahne ve arayüz onu �
 Kullanıcı Claude sohbetten aldığı "Faz X bitti. devir-notu.md dosyasını güncelle…" promptunu yapıştırınca:
 1. `devir-notu.md`'yi güncelle: **sıfırdan yazma**, mevcut içerik kalsın; bu faz için yeni bir başlık ekle (ne yapıldı, kararlar, sıradaki adım; en fazla 5-6 satır). Şablon `kit/1-DANISMAN-TALIMATI.md` sonunda.
 2. Dosyanın tamamını panoya kopyala (Windows'ta `clip`, Mac'te `pbcopy`) ve ekrana da yaz.
-3. Kullanıcıya söyle: "Notu kopyaladım. Claude Code'da yeni oturum aç, Claude sohbette de yeni sohbet aç."
+3. Takım raporunu güncelle (aşağıdaki "Takım raporu" bölümü).
+4. Kullanıcıya söyle: "Notu kopyaladım. Claude Code'da yeni oturum aç, Claude sohbette de yeni sohbet aç."
 **Faz 7 (son faz):** prompt yalnızca notu güncellemeyi ister. Notu ekleyerek güncelle, panoya kopyalama; kullanıcıya "Not güncellendi. Yeni oturum gerekmez, teslim adımlarına bak." de.
 Aynı oturumda sıradaki faza geçme. Tek devir notu `devir-notu.md`'dir ve onu yalnızca sen yazarsın.
+
+## Takım raporu (Google Doküman, teslime kadar güncel tutulur)
+Takımın istediği: tüm veriler ve güncel ilerleme şu dokümanda rapor olarak durur ve 26 Aralık 2026 teslimine kadar güncel tutulur:
+https://docs.google.com/document/d/1H3kVR0IvEYVqqQIr39pBu6ZLxl2-Z1f4Ni87kFBdgQI/edit
+- **Kaynak dosya:** `rapor/takim7-rapor.html`. Önce bunu güncelle, doküman bu dosyanın kopyasıdır.
+- **Ne zaman:** her faz sonunda (faz bitiş adımlarında) ve önemli bir değişiklikten sonra (yeni karar, üretilen model, harcanan kredi, yeni veri kaynağı).
+- **Neyi:** son güncelleme tarihi ve son commit, faz tablosu, karar günlüğü, kullanılan veriler ve kaynaklar, yapı/model durumu, kredi, açık işler; "Güncelleme geçmişi"ne bir satır ekle. Bilgiler `karar-gunlugu.md`, `devir-notu.md`, `kurallar.md`, `arastirma.md`, `varliklar/KAYITLAR.md` ile tutarlı olsun.
+- **Nasıl (Claude Code):** dokümanı tarayıcı panelinde aç. Dokümanda raporda olmayan, başkasının eklediği bir içerik varsa üzerine yazmadan önce kullanıcıya sor. Ctrl+A ile tümünü seç, sonra HTML içeriğini dokümanın yapıştırma alanına (`.docs-texteventtarget-iframe` içindeki düzenlenebilir alan) `paste` olayıyla gönder. Panelde sistem panosuyla Ctrl+V çalışmaz. Sonra ekran görüntüsüyle kontrol et.
+- **Elle yapmak için:** `powershell -STA -ExecutionPolicy Bypass -File rapor\panoya-kopyala.ps1` raporu biçimli olarak panoya kopyalar. Sonra dokümanda Ctrl+A, Ctrl+V.
+- Rapora gizli bilgi (API anahtarı, şifre, e-posta) yazılmaz.
 
 ## Yayın (Faz 7)
 GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluştur ve yayınla; yapmadıysa girişi nasıl yapacağını anlat. Push ve yayın için her seferinde onay iste.
