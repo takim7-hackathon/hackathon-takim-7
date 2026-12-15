@@ -1,6 +1,6 @@
 # Oyun Kuralları (Faz 2 çıktısı)
 
-Kaynak: `kit/2-GOREV-VE-CEKIRDEK.md` §5 ve `karar-gunlugu.md` (K-001–K-013).
+Kaynak: `kit/2-GOREV-VE-CEKIRDEK.md` §5 ve `karar-gunlugu.md` (K-001–K-032; Faz 1 gözden geçirmesi K-030–K-032 dahil).
 Her kuralın türü ayrı sütunda: **NASA** = gerçek veri/kaynaklı kural, **Oyun** = takımın oyun değeri.
 Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 
@@ -9,8 +9,8 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 | Kural | Değer | Türü | Kaynak / karar |
 |---|---|---|---|
 | Gezegen | Ay | NASA | K-001 · Artemis aday bölgeleri |
-| Bölgeler | Malapert Massif, Nobile Rim 1, Slater Plain, Peak near Cabeus B · başlangıç: Slater Plain | NASA | K-004 · NASA Artemis III adayları |
-| Hikâye | "İlk kalıcı üs": 4 adaydan birini seç, buz → su → oksijen üret, uzun geceyi atlat | Oyun | K-005 |
+| Bölgeler | Malapert Massif, Nobile Rim 1, Slater Plain, Peak near Cabeus B · başlangıç: Slater Plain | NASA | K-004 · NASA Artemis aday iniş bölgeleri (LPSC 2026 ile doğrulandı) |
+| Hikâye | "İlk kalıcı üs": 4 adaydan birini seç, buz → su → oksijen üret, uzun geceyi atlat; ikmal gemisi gecikiyor | Oyun | K-005, K-031 (gecikme fikri NASA OIG'ye dayanır, süresi Oyun) |
 | Süre | 10 gün (zor) | Oyun | K-009 · gerçek Ay gecesi ~14 gün; oyunda kısaltılmış "uzun gece" olayı Faz 4'te |
 | Mürettebat | 4 kişi | Oyun | K-010 · Artemis ekip büyüklüğüne yakın |
 | Seviye | Zorunlu 24 yapı | Oyun | K-008 · jüri zorunlu 24'e bakar |
@@ -19,9 +19,9 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 
 | Kural | Değer / açıklama | Türü | Kaynak / not |
 |---|---|---|---|
-| Günlük akış | Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir | Oyun | Çekirdek kural 2. Dengede kullanılan tüketim sayıları Faz 4'te NASA kütle dengesi tablosuyla; tablo teyit bekliyor, bulunana kadar "Oyun" rozetiyle |
+| Günlük akış | Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir | Oyun | Çekirdek kural 2. Dengede kullanılan tüketim sayıları Faz 4'te NASA BVAD sayılarıyla (K-032) |
 | Sıfır kaynağı | Biri sıfıra inerse başarı yüzdesi hızla düşer; oksijen/su/gıda sıfırlanırsa oyun erken biter | Oyun | K-013 |
-| Günlük tüketim (kişi başı) | O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08 kg/gün | NASA (teyit bekliyor) | Kitteki NASA kütle dengesi tablosu (`arastirma.md`); birincil bağlantı bulunana kadar ekranda "Oyun" rozeti |
+| Günlük tüketim (kişi başı) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/gün · içme suyu 2,0 kg | NASA · içme suyu Oyun (teyit bekliyor) | K-032 · NASA BVAD (Anderson ve ark. 2018). Kitteki 0,89/2,79/1,76/1,08 birincil kaynakta bulunamadı |
 | Su geri kazanımı | %98 | NASA | NASA · ISS su geri kazanımı (`arastirma.md`) |
 | Kapalı döngü | Buz → su rafinerisi → su → elektroliz → oksijen → yaşam desteği → su geri kazanım | NASA | NTRS 20205008303 (Kutup suyuyla Ay ISRU) + NASA · ISS su geri kazanımı (`arastirma.md`) |
 | Moral | 0–100. Uyku/özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür | Oyun | Çekirdek kural 6 |
@@ -49,7 +49,7 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 |---|---|---|---|
 | Bağlan ya da çalışma | Modüller koridor ya da hava kilidiyle bağlanır. Bağlı olmayan modül gri görünür ve çalışmaz | NASA | Modüller düğüm ve hava kilidiyle bağlanır; üs tek küme olmak zorunda değildir |
 | Komşuluk etkisi | Yan yana gelen modüller birbirinin verimini değiştirir, ±%20 | Oyun | Aşağıdaki 7 satır; temiz/kirli alan ilkesi NASA (NextSTEP) |
-| Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | Oyun | NASA'da fisyon reaktörü habitattan ~1 km bilgisi teyit bekliyor; oyun ölçeği 3 kare |
+| Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | NASA (ilke: ~1 km) · Oyun (3 kare) | NASA 40 kW FSP makalesi (1 km kablo) ve Lunar Reactor-1 çağrısı (1 km'de yılda en fazla 5 rem); oyun ölçeği 3 kare |
 | İniş alanı mesafesi | İniş alanı yaşam alanından en az 3 kare uzakta | NASA (ilke) · Oyun (3 kare) | Apollo 12 inişinde savrulan toz/taş ~160 m ötedeki Surveyor 3'ü aşındırdı (LPI Apollo 12); oyun ölçeği 3 kare (K-012) |
 
 Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/gıda deposu, bilim · kirli alan: hijyen, egzersiz):
@@ -111,6 +111,11 @@ Kitin Faz 4 başı kartları, kullanıcının "yönergeye/kitteki gibi düzgün 
 | Atlananlar (K-029) | 1x/2x, toz fırtınası, astronot adı/hareketi, aşınma-bakım, kütle bütçesi |
 
 Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çekirdek: `src/sim/` (saf JS; three.js ve DOM bilmez). Test: `npm test` (20 test; 10 günlük denge senaryosu: zorunlu 24/24 yapı, puan 95.4, hedef %80). Arayüz Faz 5'te bağlanacak.
+
+**Faz 1 gözden geçirmesinden Faz 4 koduna düşen işler (K-030–K-032):**
+- **K-032 · tüketim sayıları:** `balance.js` içindeki `CREW_DAILY` hâlâ kit sayılarını (O2 0,89 · su 2,79 · yiyecek 1,76) kullanıyor. NASA BVAD sayıları: O2 0,82 · toplam su 4,35 · yiyecek 1,51 (ambalajsız); CO2 1,04. Kod bu sayılara geçirilirse denge testi yeniden çalıştırılmalı.
+- **K-031 · ikmal gecikmesi:** `balance.js` içindeki `RESUPPLY` ikmali 5. günde gecikmesiz getiriyor. Hikâyede ikmal gemisi gecikiyor; gecikme süresi (Oyun değeri) kartla sorulacak.
+- **K-030 · veri kaynakları:** kaynak havuzu genişledi; yeni kaynaklar `karar-gunlugu.md` "Veri kaynakları" tablosunda.
 
 ## 9. Karar bağımlılıkları
 

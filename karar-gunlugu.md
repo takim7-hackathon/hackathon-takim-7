@@ -2,7 +2,7 @@
 | No | Tarih | Faz | Karar | Seçilen | Neden |
 |----|-------|-----|-------|---------|-------|
 | K-001 | 2026-12-15 | 1 | Gezegen | A · Ay | Veri zengin, NASA Artemis aday bölgeleri hazır. Bağımlılık: "uzun gece" olayı sorulacak; toz fırtınası isteğe bağlı. |
-| K-002 | 2026-12-15 | 1 | Veri nereden gelsin | A · NASA + TUA | Kitin önerisi; kaynaklar `kit/4-VERI-KAYNAKLARI.md` listesinden. |
+| K-002 | 2026-12-15 | 1 | Veri nereden gelsin | ~~A · NASA + TUA~~ **değişti → K-030** | Kitin önerisi; kaynaklar `kit/4-VERI-KAYNAKLARI.md` listesinden. |
 | K-003 | 2026-12-15 | 1 | Bölge sayısı | B · 3–4 bölge | Oyuncu bölgeleri ölçütlerle karşılaştırır; başlangıç bölgesi ayrıca seçilecek. |
 | K-004 | 2026-12-15 | 1 | Bölge(ler) ve başlangıç bölgesi | A · Malapert Massif (dağ/sırt), Nobile Rim 1 (krater kenarı), Slater Plain (düz ova), Peak near Cabeus B (kalıcı gölge yakını). Başlangıç: Slater Plain | Hepsi NASA Artemis III aday bölgesi (arazi ilkesi); farklı arazi türleri karşılaştırmayı anlamlı kılar; düz ova ilk oyun için kolay. |
 | K-005 | 2026-12-15 | 1 | Kısa hikâye | A · "İlk kalıcı üs" | 2030'ların sonu, Artemis sonrası güney kutbunda ilk kalıcı üs; ekip 4 adaydan birini seçer, su buzundan su ve oksijen üretir, uzun geceyi atlatır. Kapalı döngü ilkesine uyar. |
@@ -30,17 +30,39 @@
 | K-027 | 2026-12-15 | 4 | Faz 2'den kalan kural setleri | Kitteki gibi | Açılma günü, yapım süresi, aynı anda 2 inşaat, adet sınırı, sökme/taşıma/yön, yapı tamamlama ağırlığı %30; `kurallar.md` §3–5. |
 | K-028 | 2026-12-15 | 4 | Denge sayıları | Örnek Oyun değerleri (`src/sim/balance.js`) | Kitte sayı yok; her biri "Oyun" rozetiyle; denge testiyle ayarlanacak. |
 | K-029 | 2026-12-15 | 4 | Atlanan kartlar | atlandı | 1x/2x (K-016 A), toz fırtınası (K-001 Ay), astronot adı/hareketi (K-019 B), aşınma/bakım (K-008 zorunlu 24), kütle bütçesi (K-021 kapalı). |
+| K-030 | 2026-12-15 | 1 (gözden geçirme) | Veri nereden gelsin (K-002 düzeltmesi) | B · NASA + TUA + doğrulanabilir bilinen kaynaklar (ESA, JAXA, CSA, USGS, LRO/LROC, Moon Trek, TÜBİTAK UZAY, hakemli yayınlar) | Düzeltme Kartı. LPI (Apollo 12) zaten kullanılıyordu; eksik kaynaklar için arama alanı genişler. Süre/kredi etkisi yok. |
+| K-031 | 2026-12-15 | 1 (gözden geçirme) | Hikâye ayrıntısı (K-005'e ek) | İkmal gemisi gecikiyor | Gerginlik ve "az ikmal %10" puanıyla uyumlu. Dayanak: NASA OIG IG-15-023 (8 ayda 3 kargo uçuşu kaybı, uçuşlar bekletildi), IG-18-016 (NASA görevi cezasız erteleyebilir). Gecikme süresi Oyun değeri. Faz 4 başında "ikmal olayı" kartı açılır. K-005 değişmedi. |
+| K-032 | 2026-12-15 | 1 (gözden geçirme) | Kütle dengesi sayıları | A · NASA BVAD | Kit sayıları (O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08) birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün, NASA BVAD (Anderson ve ark. 2018; Frontiers 2025 makalesi üzerinden okundu). İçme suyu 2,0 kg teyit edilene kadar Oyun. |
+
+### Faz 1 gözden geçirmesi · 2026-12-15
+| Karar | Sonuç |
+|---|---|
+| K-001 Ay | Gözden geçirildi, değişmedi. |
+| K-002 | Değişti → K-030. |
+| K-003 3–4 bölge | Değişmedi. Moon Trek ölçüt sayıları Faz 4'ten önce alınacak. |
+| K-004 Bölgeler | Değişmedi. LPSC 2026 bildirisi 9 aday bölgeyi doğruladı, 4 bölgemiz listede. İfade "Artemis aday iniş bölgeleri" olarak kullanılacak (iniş görevi Artemis IV'e kaymış olabilir, Phys.org Mart 2026; NASA'dan teyit edilmedi). |
+| K-005 Hikâye | Değişmedi; K-031 eklendi. |
+| K-006 Kaynaklar | Değişmedi (A + C): yeni kaynaklar eklendi; 1 km reaktör kuralı NASA kaynaklı oldu; kütle dengesi K-032. |
+| K-007 Serbest kart | yok |
+
+> Numara notu: Faz 1 gözden geçirmesi sırasında takım K-014–K-029'u Faz 3–4 kararları için kullandı; gözden geçirme kararları bu yüzden K-030–K-032 olarak yazıldı.
 
 ## Veri kaynakları
 | Kaynak | Bağlantı | Alındığı tarih | Oyunda nerede |
 |---|---|---|---|
 | NASA RELEASE24-136 · Artemis III aday bölgeleri (28 Eki 2024) | https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/ | 2026-12-15 | Bölge listesi (K-004) |
-| NASA kütle dengesi (kit tablosu) | teyit bekliyor | 2026-12-15 | Günlük O2, su, yiyecek, CO2 tüketimi |
+| NASA kütle dengesi (kit tablosu) | yerini K-032 aldı | 2026-12-15 | — |
+| NASA BVAD · NASA/TP-2015-218570 (REV2, Şub 2022) | https://ntrs.nasa.gov/citations/20210024855 | 2026-12-15 | Günlük O2, CO2, su, yiyecek (K-032) |
+| Frontiers in Space Technologies 2025 · ISS yaşam destek değerlendirmesi (BVAD 2018 sayıları) | https://www.frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full | 2026-12-15 | K-032 sayılarının okunduğu yer |
+| LPSC 2026 · Artemis III Site Selection Update (13 → 9) | https://www.hou.usra.edu/meetings/lpsc2026/pdf/1901.pdf | 2026-12-15 | Bölge listesi doğrulaması (K-004) |
+| NASA 40 kW FSP konsept makalesi (NTRS 20220004670) | https://ntrs.nasa.gov/citations/20220004670 | 2026-12-15 | Reaktör 1 km kabloyla habitattan uzakta |
+| NASA Lunar Reactor-1 çağrısı (ANS haberi, Kas 2026) | https://www.ans.org/news/article-8617/nasa-solicits-lunar-reactor-proposals/ | 2026-12-15 | 1 km'de yılda en fazla 5 rem |
+| NASA OIG IG-15-023 ve IG-18-016 | https://oig.nasa.gov/wp-content/uploads/2024/02/ig-15-023.pdf | 2026-12-15 | İkmal gecikmesi (K-031) |
 | NASA · ISS su geri kazanımı %98 | https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/ | 2026-12-15 | Su geri kazanım yapısı |
 | NTRS 20205008303 · Kutup suyuyla Ay ISRU | https://ntrs.nasa.gov/citations/20205008303 | 2026-12-15 | Su rafinerisi, elektroliz, kapalı döngü, ISRU güç yükü |
 | NASA Moon Facts (29 günlük döngü) | https://science.nasa.gov/moon/facts/ | 2026-12-15 | Gece-gündüz, güneş paneli/batarya |
 | NTRS 20150001237 · RadWorks fırtına sığınakları | https://ntrs.nasa.gov/citations/20150001237 | 2026-12-15 | Güneş patlaması, radyasyon sığınağı |
-| NASA Fission Surface Power (40 kW sınıfı) | https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/ | 2026-12-15 | Reaktör (1 km kuralı teyit bekliyor) |
+| NASA Fission Surface Power (40 kW sınıfı) | https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/ | 2026-12-15 | Reaktör (1 km kuralı: aşağıdaki FSP makalesi ve LR-1 çağrısı) |
 | NASA Building the Moon Base (PDF) | https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf | 2026-12-15 | Fisyon gücü uzun gecede, üs fazları |
 | LPI Apollo 12 (535 ft ≈ 163 m) + NTRS 20120008741 | https://www.lpi.usra.edu/lunar/missions/apollo/apollo_12/landing_site/ | 2026-12-15 | İniş alanı uzak durur |
 | NASA LCROSS (Cabeus su buzu) | https://science.nasa.gov/mission/lcross/ | 2026-12-15 | Peak near Cabeus B bölgesinin buz notu |

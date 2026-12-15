@@ -5,7 +5,7 @@
 su buzundan su ve oksijen üreterek mürettebatı yaşatır ve uzun geceyi atlatır.
 
 ## Bölgeler (K-004)
-Hepsi NASA'nın Artemis III aday bölgesi (NASA RELEASE24-136, 28 Eki 2024). Uydurma arazi yok.
+Hepsi NASA'nın Artemis aday iniş bölgesi (NASA RELEASE24-136, 28 Eki 2024; LPSC 2026 bildirisiyle 9 bölgelik liste doğrulandı). Uydurma arazi yok.
 
 | Bölge | Arazi türü | Bilinen (kaynaklı) | Rol |
 |---|---|---|---|
@@ -21,12 +21,12 @@ Bölge bölge sayılar Moon Trek / LRO verisinden alınacak. Doğrulanmayan say�
 
 | # | Grup | Kaynak | Doğrulanan bilgi | Oyunda |
 |---|---|---|---|---|
-| 1 | Yaşamsal | NASA kütle dengesi (kitteki tablo) | O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08 kg/kişi/gün | Günlük tüketim kuralları. *Birincil belge bağlantısı teyit bekliyor.* |
+| 1 | Yaşamsal | NASA BVAD (Life Support Baseline Values and Assumptions) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün | Günlük tüketim kuralları (K-032). *Kitteki 0,89/2,79/1,76/1,08 birincil kaynakta bulunamadı.* |
 | 2 | Yaşamsal | NASA · ISS su geri kazanım | ECLSS toplam su geri kazanımı %98 (öncesi %93–94) | Su geri kazanım yapısı: kullanılan suyun %98'i döner |
 | 3 | Yaşamsal | NTRS 20205008303 · Kutup suyuyla Ay ISRU | Buz gölgeli kraterde kazılır, aydınlık sırtta işlenir; elektroliz, su çıkarma ve sıvılaştırma her biri ~20 kW | Kapalı döngü: buzlu regolit → su rafinerisi → su → elektroliz → oksijen. ISRU en büyük güç tüketicisi |
 | 4 | Çevresel | NASA Moon Facts | Ay, bizden bakınca 29 günde bir döner; yüzeyin bir kısmı aydınlık, bir kısmı karanlıktır | Gece-gündüz döngüsü; gece güneş paneli üretmez, batarya devreye girer. *"~14 gün gece" bu döngünün yarısı; kutupta süre değişir* |
 | 5 | Çevresel | NTRS 20150001237 · RadWorks sığınakları | Güneş parçacık olayına karşı kütle zırhı işe yarar; sığınak su duvarı ve lojistikle yapılabilir | Güneş patlaması olayı; radyasyon sığınağında mürettebat korunur |
-| 6 | Yapısal | NASA Fission Surface Power + Building the Moon Base | 40 kW sınıfı fisyon sistemi; Faz 3'te uzun gecede kesintisiz güç | Reaktör: gece de çalışan güç. *Kitteki "habitattan 1 km'den uzak" kuralını bu sayfalarda görmedim; teyit bekliyor* |
+| 6 | Yapısal | NASA Fission Surface Power + Building the Moon Base | 40 kW sınıfı fisyon sistemi; Faz 3'te uzun gecede kesintisiz güç | Reaktör: gece de çalışan güç. "Habitattan ~1 km" kuralı: NASA 40 kW FSP makalesi (1 km kablo) ve Lunar Reactor-1 çağrısı (1 km'de yılda en fazla 5 rem) |
 | 7 | Yapısal | LPI Apollo 12 + NTRS 20120008741 | Apollo 12, Surveyor 3'ten 535 ft (~163 m) uzağa indi; LM egzozu Surveyor'dan toz söktü | İniş alanı yaşam alanından uzak durur (aşınma) |
 | 8 | Bölge | NASA Moon Trek (LRO) | Bölge haritaları ve katmanları | 4 bölgenin karşılaştırma sayıları |
 | + | TUA | TÜBİTAK UZAY sunumu (kitte) | Ay'da ~14 gün gündüz, ~14 gün gece; su elektrolizle oksijene ve yakıta dönüşür | Gece ve elektroliz kuralına ikinci kaynak |
@@ -35,9 +35,13 @@ Bölge bölge sayılar Moon Trek / LRO verisinden alınacak. Doğrulanmayan say�
 Güneş/reaktör gücü → su rafinerisi (buzlu regolitten su) → elektroliz (sudan oksijen) → yaşam desteği.
 Kullanılan su → su geri kazanım (%98) → içme suyu ve sera.
 
+## İkmal (K-031)
+NASA OIG raporlarına göre ISS kargo uçuşları kazalar ve incelemeler yüzünden aylarca gecikebildi (IG-15-023: 8 ayda 3 kargo uçuşu kaybı).
+Oyunda ikmal gemisi gecikir; gecikme süresi Oyun değeridir.
+
 ## Açık noktalar
-- Kütle dengesi tablosunun birincil NASA belgesi (bağlantı) bulunacak.
-- "Reaktör habitattan 1 km'den uzak" kuralının birincil kaynağı bulunacak. Bulunamazsa ekranda "Oyun" rozetiyle çıkar.
-- 4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.
+- İçme suyu 2,0 kg/kişi/gün değeri BVAD'in kendisinden teyit edilecek (şimdilik Oyun).
+- 4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak (Faz 4'ten önce).
+- ~~Kütle dengesi kaynağı~~ → K-032 · ~~1 km reaktör kaynağı~~ → bulundu (Faz 1 gözden geçirmesi, 2026-12-15).
 
 Bağlantılar: `karar-gunlugu.md` → "Veri kaynakları" tablosu.
