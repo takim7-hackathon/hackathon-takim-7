@@ -44,5 +44,6 @@ Sıradaki adım: Faz 5 · Arayüz (gösterge paneli Yaşam/Enerji/Görev, "Gün�
 ## Faz 1 gözden geçirmesi · 2026-12-15
 Ne yapıldı: Faz 1 kararları (K-001–K-007) tek tek gözden geçirildi; eksik kaynaklar arandı. Kaynak tablosu, `kurallar.md` ve `arastirma.md` güncellendi. (Takım Faz 3–4'e ilerlediği için numaralar K-030–K-032 oldu.)
 Kararlar: K-002 değişti → K-030 (NASA + TUA + doğrulanabilir kaynaklar) · K-031 ikmal gemisi gecikiyor (hikâyeye ek) · K-032 kütle dengesi NASA BVAD (O2 0,82 · CO2 1,04 · su 4,35 · yiyecek 1,51 kg/kişi/gün). Diğerleri değişmedi; 1 km reaktör kuralı artık NASA kaynaklı, 4 bölge LPSC 2026 ile doğrulandı.
-Açık işler: `src/sim/balance.js` hâlâ kit tüketim sayılarını (0,89 / 2,79 / 1,76) kullanıyor ve ikmal gecikmesiz geliyor (K-032, K-031 kodda yok; kurallar.md §8 sonu). Moon Trek ölçüt sayıları, içme suyu 2,0 kg teyidi, `gh` kurulumu (Faz 7 öncesi).
-Sıradaki adım: Faz 4 koduna K-032 ve K-031'i almak (kartla), sonra Faz 5 · Arayüz.
+Kod: K-032 `balance.js`'e uygulandı (O2 0,82 · su 4,35 · yiyecek 1,51); testlerin beklenen değerleri güncellendi, 20/20 geçti, 10 günlük senaryoda puan 95,4, en düşük su stoğu 27,3 kg.
+Açık işler: ikmal gecikmesi (K-031) kodda yok, `RESUPPLY.day` hâlâ 5 ve gecikmesiz (kurallar.md §8 sonu; kart bekliyor). Moon Trek ölçüt sayıları, içme suyu 2,0 kg teyidi, `gh` kurulumu (Faz 7 öncesi). Takım raporu (`rapor/takim7-rapor.html`) bu gözden geçirmeyi henüz yansıtmıyor.
+Sıradaki adım: K-031 ikmal gecikmesi kartı, sonra Faz 5 · Arayüz.

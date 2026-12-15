@@ -12,8 +12,9 @@ export const GAME = {
   mandatoryCount: 24, // K-008, K-011 · Oyun
 };
 
-// kg/kişi/gün · kitteki NASA kütle dengesi (birincil bağlantı teyit bekliyor; o zamana kadar Oyun rozeti)
-export const CREW_DAILY = { o2: 0.89, water: 2.79, food: 1.76 };
+// kg/kişi/gün · NASA BVAD (NASA/TP-2015-218570/REV2; K-032). Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız.
+// CO2 (1,04 kg/kişi/gün) şimdilik simülasyonda kullanılmıyor.
+export const CREW_DAILY = { o2: 0.82, water: 4.35, food: 1.51 };
 
 // Başlangıç stokları ve taban depolar (Oyun)
 export const START = { o2: 35, water: 85, food: 55, energy: 60, science: 0, morale: 70 };

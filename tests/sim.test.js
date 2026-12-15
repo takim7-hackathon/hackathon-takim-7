@@ -17,9 +17,9 @@ test('başlangıç: üretim/tüketim ve puan', () => {
   const s = sim.createInitialState();
   const r = sim.computeDailyRates(s);
   assert.equal(r.production.energy, 30); // güneş panelleri (Slater Plain, güneş 1.0)
-  approx(r.consumption.o2, 3.56);
-  approx(r.consumption.water, 11.16);
-  approx(r.consumption.food, 7.04);
+  approx(r.consumption.o2, 3.28); // 4 × 0,82 (NASA BVAD, K-032)
+  approx(r.consumption.water, 17.4); // 4 × 4,35
+  approx(r.consumption.food, 6.04); // 4 × 1,51
   assert.equal(r.net.energy, 30);
   assert.equal(r.moraleDelta, -6); // uyku alanı ve hijyen yok
   assert.equal(r.supplyRatio.o2, 0);
@@ -84,7 +84,7 @@ test('bağlan ya da çalışma: bağsız modül çalışmaz, koridor bağlar', (
   r = sim.computeDailyRates(s);
   assert.equal(sim.computeOperational(s.structures).size, 2);
   assert.equal(r.production.o2, 4);
-  assert.equal(r.consumption.water, 15.66); // 11.16 mürettebat + 4.5 elektroliz
+  assert.equal(r.consumption.water, 21.9); // 17.4 mürettebat + 4.5 elektroliz
   assert.equal(sim.computeScore(s).completed, 2);
 
   // habitat modülü yola komşu olsa da basınçlı bağlantı olmadan çalışmaz
@@ -122,9 +122,9 @@ test('günü bitir: mürettebat tüketimi, morale, stok ve gün ilerlemesi', () 
   assert.equal(s.day, 1, 'girdi değişmemeli');
   assert.equal(ns.day, 2);
   assert.equal(ns.hoursLeft, 24);
-  assert.equal(ns.resources.o2, 31.44);
-  assert.equal(ns.resources.water, 73.84);
-  assert.equal(ns.resources.food, 47.96);
+  assert.equal(ns.resources.o2, 31.72); // 35 − 3.28
+  assert.equal(ns.resources.water, 67.6); // 85 − 17.4
+  assert.equal(ns.resources.food, 48.96); // 55 − 6.04
   assert.equal(ns.resources.energy, 80); // 60 + 30 güneş, taban depo 80'de doldu
   assert.equal(ns.morale, 64);
   assert.equal(ns.lastDay.day, 1);
@@ -182,8 +182,8 @@ test('enerji açığı: kapsama düşer, üretim kısılır, puan düşer', () =
   assert.equal(ns.resources.energy, 0);
   assert.equal(ns.lastDay.energyCoverage, 0.75);
   assert.equal(ns.lastDay.powerFactor, 0.75);
-  assert.equal(ns.resources.o2, 34.44); // 35 + 4×0.75 − 3.56
-  assert.equal(ns.resources.food, 52.46); // 55 + 6×0.75 − 7.04
+  assert.equal(ns.resources.o2, 34.72); // 35 + 4×0.75 − 3.28
+  assert.equal(ns.resources.food, 53.46); // 55 + 6×0.75 − 6.04
   assert.equal(ns.lastDay.production.o2, 3);
   const sc = sim.computeScore(ns);
   assert.equal(sc.breakdown.energy, 11.3); // 15 × 0.75 = 11.25 → 11.3

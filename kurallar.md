@@ -113,7 +113,7 @@ Kitin Faz 4 başı kartları, kullanıcının "yönergeye/kitteki gibi düzgün 
 Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çekirdek: `src/sim/` (saf JS; three.js ve DOM bilmez). Test: `npm test` (20 test; 10 günlük denge senaryosu: zorunlu 24/24 yapı, puan 95.4, hedef %80). Arayüz Faz 5'te bağlanacak.
 
 **Faz 1 gözden geçirmesinden Faz 4 koduna düşen işler (K-030–K-032):**
-- **K-032 · tüketim sayıları:** `balance.js` içindeki `CREW_DAILY` hâlâ kit sayılarını (O2 0,89 · su 2,79 · yiyecek 1,76) kullanıyor. NASA BVAD sayıları: O2 0,82 · toplam su 4,35 · yiyecek 1,51 (ambalajsız); CO2 1,04. Kod bu sayılara geçirilirse denge testi yeniden çalıştırılmalı.
+- **K-032 · tüketim sayıları (uygulandı):** `balance.js` içindeki `CREW_DAILY` artık NASA BVAD sayılarını kullanıyor: O2 0,82 · toplam su 4,35 · yiyecek 1,51 (ambalajsız). CO2 (1,04) simülasyonda kullanılmıyor. `tests/sim.test.js` beklenen değerleri yeni sayılara göre güncellendi; 20/20 test geçiyor, 10 günlük senaryoda puan 95,4 (değişmedi), en düşük su stoğu 27,3 kg (6. gün).
 - **K-031 · ikmal gecikmesi:** `balance.js` içindeki `RESUPPLY` ikmali 5. günde gecikmesiz getiriyor. Hikâyede ikmal gemisi gecikiyor; gecikme süresi (Oyun değeri) kartla sorulacak.
 - **K-030 · veri kaynakları:** kaynak havuzu genişledi; yeni kaynaklar `karar-gunlugu.md` "Veri kaynakları" tablosunda.
 
