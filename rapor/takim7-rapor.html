@@ -23,7 +23,8 @@
 Sahnede 24 yapı + 4 astronot için vitrin kuruldu: model dosyası (GLB) gelince yüklenir, gelene kadar geçici blok görünür. 3D ekibinden 28 model bekleniyor (K-015).<br>
 Faz 4: <code>src/sim/</code> altında saf JavaScript çekirdek (yerleştirme, bağlantı, komşuluk, enerji, olaylar, görevler, başarı formülü); 20 test geçiyor; 10 günlük denge senaryosu: zorunlu 24/24 yapı kuruluyor, puan 95.4 (hedef %80). Arayüz Faz 5'te bağlanacak.<br>
 Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, günlük tüketim sayıları NASA BVAD'e geçti, reaktör 1 km kuralı ve 4 bölge NASA kaynaklarıyla doğrulandı.<br>
-<b>Tripo kredisi:</b> bakiye 1000 kredi (10 USD). Bir model ≈110 kredi (ekibin denemesi, tahmin); 28 model ≈3080 kredi (30,80 USD) eder. Veri araştırması ekibi <b>en fazla 20 USD (18 model)</b> sınırıyla bir dağılım önerdi (<code>kredi-plani.md</code>, bölüm 8); takım onayı bekliyor.</p>
+<b>Tripo kredisi:</b> bakiye 1000 kredi (10 USD). Bir model ≈110 kredi (ekibin denemesi, tahmin); 28 model ≈3080 kredi (30,80 USD) eder. Veri araştırması ekibi <b>en fazla 20 USD (18 model)</b> sınırıyla bir dağılım önerdi (<code>kredi-plani.md</code>, bölüm 8); takım onayı bekliyor. Reaktör için yapılan Tripo <code>--dry-run</code> da 110 krediyi gösterdi (henüz üretilmedi).<br>
+<b>Üs konsepti:</b> "Kapsül üs" seçildi (K-033, bölüm 7b); tüm Tripo promptlarına ortak ek yazılıyor, kredi etkisi yok.</p>
 
 <h2>2. Faz ilerlemesi</h2>
 <table>
@@ -73,6 +74,7 @@ Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, g�
 <tr><td>K-030</td><td>1 (gözden geçirme)</td><td>Veri nereden gelsin (K-002 düzeltmesi)</td><td>B · NASA + TUA + doğrulanabilir bilinen kaynaklar</td><td>Düzeltme Kartı: ESA, JAXA, CSA, USGS, LRO/LROC, Moon Trek, TÜBİTAK UZAY, hakemli yayınlar. Süre/kredi etkisi yok.</td></tr>
 <tr><td>K-031</td><td>1 (gözden geçirme)</td><td>Hikâye ayrıntısı (K-005'e ek)</td><td>İkmal gemisi gecikiyor</td><td>Gerginlik ve "az ikmal %10" puanıyla uyumlu. Dayanak: NASA OIG IG-15-023, IG-18-016. Gecikme süresi Oyun değeri; ikmal olayı kartı bekliyor.</td></tr>
 <tr><td>K-032</td><td>1 (gözden geçirme)</td><td>Kütle dengesi sayıları</td><td>A · NASA BVAD</td><td>Kit sayıları birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 kg/kişi/gün. <code>balance.js</code>'e uygulandı; 20/20 test geçti.</td></tr>
+<tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -170,6 +172,18 @@ Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, g�
 </table>
 <p><b>Model durumu:</b> 0/24 yapı, 0/4 astronot hazır. Sahne altyapısı hazır: vitrin 28 yeri gösteriyor, model dosyası gelince yüklenip aynı boya getiriliyor, gelmeyen yer geçici blokla duruyor. Kayıt tablosu: <code>varliklar/KAYITLAR.md</code>.</p>
 
+<h2>7b. Üs konsepti ve ortak model promptu (K-033)</h2>
+<p><b>Konsept: "Kapsül üs".</b> Metabolizma akımından (Kisho Kurokawa, Kenzo Tange) ilhamla üs, merkez yapıya takılan kapsül modüllerle büyür; her kapsülde aynı bağlantı halkası (flanş) görünür ve koridor ile hava kilidi bu halkaya takılır. Louis Kahn'ın "hizmet eden / hizmet edilen mekân" ayrımıyla teknik yapılar ağır ve sert, yaşam alanları yumuşak ve aydınlık görünür. Oyundaki karşılığı: bağlanma kuralı (bağsız modül çalışmaz), temiz/kirli komşuluk ilkesi ve reaktörün yaşam alanından en az 3 kare uzakta durması. Bunlar mimari ilhamdır, NASA verisi değildir (Oyun).</p>
+<p><b>Ortak ek</b> (her Tripo görsel promptunda, işlev detaylarından sonra): <i>modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler</i></p>
+<table>
+<tr><th>Grup</th><th>Yapılar</th><th>Gruba özel ek cümle</th></tr>
+<tr><td>Hizmet eden (teknik)</td><td>Reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, radyasyon sığınağı, iniş alanı</td><td>ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar</td></tr>
+<tr><td>Hizmet edilen (yaşam)</td><td>Uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, sera, bilim istasyonu</td><td>yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi</td></tr>
+<tr><td>Geçiş</td><td>Merkez yapı, hava kilidi</td><td>çevresinde 3-4 bağlantı halkası</td></tr>
+<tr><td>Astronot</td><td>Astronot modeli</td><td>Konsept eki yok; kitteki hazır prompt kullanılır</td></tr>
+</table>
+<p>Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı halka ölçüsünü ve renkleri kullanır. Reaktör görseli (<code>eskizler/reactor.webp</code>) konsepte zaten uyduğu için yeniden üretilmez. Prompt uzunluğu Tripo kredisini değiştirmez. Tam metin ve örnekler: <code>varliklar/ortak-prompt.md</code>.</p>
+
 <h2>8. Araçlar ve Tripo kredi planı</h2>
 <ul>
 <li>Node.js 26, Git 2.56, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187. GitHub CLI 2.106 ikinci bilgisayarda kurulu ve giriş yapılı; ilk bilgisayarda kurulu değil (Faz 7 öncesi kurulacak).</li>
@@ -219,6 +233,7 @@ Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, g�
 <li>15 Aralık 2026 · Faz 4 çekirdeği: kit önerileriyle K-016–K-029 kapatıldı; <code>src/sim/</code> yazıldı; 20 test ve 10 günlük denge senaryosu (24/24 yapı, puan 95.4) geçti (commit 809668d). Faz 3 modelleri bekleniyor.</li>
 <li>15 Aralık 2026 · Veri araştırması ekibi: Tripo kredi planı eklendi (en fazla 20 USD, 18 model; <code>kredi-plani.md</code>, commit c407a68); takım onayı bekliyor.</li>
 <li>15 Aralık 2026 · Faz 1 gözden geçirmesi rapora işlendi: K-030, K-031, K-032 (NASA BVAD sayıları), yeni kaynaklar, 1 km reaktör kuralının NASA kaynağı, bölge doğrulaması (commit 0d8f61b, 6e4c68d). Açık işler güncellendi.</li>
+<li>15 Aralık 2026 · Faz 3: üs konsepti "Kapsül üs" seçildi (K-033, Metabolizma kapsülleri + Kahn'ın hizmet eden/edilen ayrımı); ortak model promptu <code>varliklar/ortak-prompt.md</code> dosyasına yazıldı; reaktör görseli <code>eskizler/reactor.webp</code> kaydedildi (Tripo dry-run: 110 kredi, henüz üretilmedi).</li>
 </ul>
 
 </body>
