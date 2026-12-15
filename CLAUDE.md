@@ -154,6 +154,7 @@ GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluşt
 
 ## Öğrenilen dersler
 > Her oturumda oku, yeni bir ders çıkarsa buraya ekle.
-- (boş)
+- Takım birden çok bilgisayarda çalışıyor. Oturum başında ve commit'ten önce `git fetch` ile uzak depoya bak; karar numaralarını (K-0xx) uzak depodaki günlükle çakışmayacak şekilde ver. (15.12: iki bilgisayar aynı K-030–K-033 numaralarını kullandı, birleştirmede kaydırıldı.)
+- Google Doküman sayfası localhost'a bağlanmaya izin vermiyor (fetch ve açılır pencere engelli). Rapor HTML'si sayfaya gzip + base64 parçalarla aktarılır ve SHA-256 ile doğrulanır; sonra Ctrl+A ve `paste` olayı gönderilir. Yapıştırmadan önce dokümanın `export?format=txt` metni raporla karşılaştırılır (başkasının eklediği satır var mı).
 
 © 2026 Said Bilal Darıyemez · Tüm hakları saklıdır
