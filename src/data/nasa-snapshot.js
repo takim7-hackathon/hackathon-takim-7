@@ -7,16 +7,24 @@ export const SNAPSHOT = {
   "records": {
     "crewDaily": {
       "label": "Mürettebat günlük tüketimi (kg/kişi/gün)",
-      "values": { "o2": 0.89, "water": 2.79, "food": 1.76, "co2": 1.08 },
-      "source": "NASA kütle dengesi (kit/4-VERI-KAYNAKLARI.md tablosu)",
-      "url": null,
-      "candidateUrls": [
-        "https://ntrs.nasa.gov/citations/20230013896"
-      ],
+      "values": { "o2": 0.82, "water": 4.35, "food": 1.51, "co2": 1.04 },
+      "source": "NASA BVAD · NASA/TP-2015-218570/REV2 (K-032)",
+      "url": "https://ntrs.nasa.gov/citations/20210024855",
+      "readVia": "https://www.frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full",
       "fetchedAt": "2026-12-15",
       "license": "ABD hükümeti eseri, kamu malı (NASA)",
-      "verified": false,
-      "note": "Birincil belge doğrulanamadı. Aday: NTRS 20230013896 (AIAA ASCEND 2023, 'Logistics Rates and Assumptions...', BVAD 2022'ye dayanır); PDF metni okunamadı. 0,89 O2 ve 2,79 su bu belgede geçiyor olabilir, 1,76 yiyecek eşleşmedi. Teyit edilene kadar ekranda 'Oyun' rozeti."
+      "verified": true,
+      "note": "Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız. Sayılar Frontiers 2025 makalesi üzerinden okundu (BVAD 2018). CO2 simülasyonda kullanılmıyor. Kitteki eski tablo (0,89 · 2,79 · 1,76) birincil kaynakta bulunamadığı için bırakıldı."
+    },
+    "resupplyDelay": {
+      "label": "İkmal gecikmesi (dayanak)",
+      "values": {},
+      "source": "NASA OIG IG-15-023 (8 ayda 3 kargo uçuşu kaybı) ve IG-18-016 (K-031)",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/ig-15-023.pdf",
+      "fetchedAt": "2026-12-15",
+      "license": "ABD hükümeti eseri, kamu malı (NASA)",
+      "verified": true,
+      "note": "Gerçek ikmal uçuşları gecikebilir; oyundaki 2 günlük gecikme (5. gün yerine 7. gün) Oyun değeridir."
     },
     "waterRecovery": {
       "label": "ISS su geri kazanımı",

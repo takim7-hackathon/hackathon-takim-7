@@ -16,23 +16,25 @@
 <p><b>Yarışma:</b> EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması<br>
 <b>Ürün:</b> Tarayıcıda çalışan 3D Ay üssü habitat simülasyonu (Vite + three.js)<br>
 <b>Depo:</b> github.com/takim7-hackathon/hackathon-takim-7<br>
-<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son içerik commit'i:</b> ce237f4</p>
+<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son içerik commit'i:</b> {COMMIT}</p>
 
 <h2>1. Şu anki durum</h2>
 <p><b>Faz 0, 1, 2 ve 4 tamamlandı. Faz 3 sürüyor: kod editörü tarafı hazır, 3D modeller bekleniyor. Faz 5 (arayüz) çalışan taslak olarak bağlandı; nihai ekran tasarımı arayüz tasarımcısında.</b><br>
-Oyun tarayıcıda baştan sona oynanıyor: ana menü, bölge seçimi, gösterge paneli (Yaşam, Enerji, Görev), "Günü bitir", inşaat kuyruğu, yerleştirme önizlemesi, olay şeridi, gün sonu özeti, oyun sonu raporu, Bilgi ve kaynaklar, Ayarlar. Model dosyası (GLB) gelince yüklenir, gelene kadar geçici blok görünür; modeller <code>inceleme.html</code> sayfasında yakından kontrol edilir. 3D ekibinden 28 model bekleniyor (K-015).<br>
-Kit ve yarışma sitesiyle denetim yapıldı (15.12): gerçek veriler <code>src/data/</code> kopyasına alındı ve ekranda "KAYITLI · 15.12.2026" etiketi var; kapı kuralı, sağ tıkla vazgeç, sorunlu yapıda ⚠ eklendi; 21 test geçiyor. Tasarımcı için <code>arayuz-rehberi.md</code> yazıldı.<br>
-Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astronot için en az ~20 USD; kredi kararı 3D ekibinde.</p>
+Oyun tarayıcıda baştan sona oynanıyor: ana menü, bölge seçimi, gösterge paneli (Yaşam, Enerji, Görev), "Günü bitir", inşaat kuyruğu, yerleştirme önizlemesi, olay şeridi (güneş patlaması, uzun gece, ikmal gecikmesi), gün sonu özeti, oyun sonu raporu, Bilgi ve kaynaklar, Ayarlar. Model dosyası (GLB) gelince yüklenir, gelene kadar geçici blok görünür; modeller <code>inceleme.html</code> sayfasında yakından kontrol edilir. 3D ekibinden model bekleniyor (K-015).<br>
+Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, günlük tüketim sayıları NASA BVAD'e geçti, reaktör 1 km kuralı ve 4 bölge NASA kaynaklarıyla doğrulandı; ikmal gemisi 7. güne gecikiyor (K-031).<br>
+Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek veriler <code>src/data/</code> kopyasına alındı ve ekranda "KAYITLI · 15.12.2026" etiketi var; kapı kuralı, sağ tıkla vazgeç, sorunlu yapıda ⚠ eklendi; 22 test geçiyor. Tasarımcı için <code>arayuz-rehberi.md</code> yazıldı.<br>
+<b>Tripo kredisi:</b> bakiye 1000 kredi (10 USD). Bir model ≈110 kredi (ekibin denemesi, tahmin); 28 model ≈3080 kredi (30,80 USD) eder. Veri araştırması ekibi <b>en fazla 20 USD (18 model)</b> sınırıyla bir dağılım önerdi (<code>kredi-plani.md</code>, bölüm 8); takım onayı bekliyor. Reaktör için yapılan Tripo <code>--dry-run</code> da 110 krediyi gösterdi (henüz üretilmedi).<br>
+<b>Üs konsepti:</b> "Kapsül üs" seçildi (K-033, bölüm 7b); tüm Tripo promptlarına ortak ek yazılıyor, kredi etkisi yok.</p>
 
 <h2>2. Faz ilerlemesi</h2>
 <table>
 <tr><th>Faz</th><th>Durum</th><th>Çıktı / not</th></tr>
 <tr><td>0 · Kurulum</td><td>✅ Bitti</td><td>Node.js, Git, GitHub CLI, Tripo CLI kurulu; dönen küplü three.js sahnesi tarayıcıda açılıyor; Tripo girişi (bölge ov) yapıldı.</td></tr>
-<tr><td>1 · Anlama ve araştırma</td><td>✅ Bitti</td><td>arastirma.md; 8 kaynak + TÜBİTAK UZAY; gezegen, 4 bölge, hikâye seçildi (K-001–K-007).</td></tr>
+<tr><td>1 · Anlama ve araştırma</td><td>✅ Bitti · gözden geçirildi</td><td>arastirma.md; kaynaklar genişletildi; gezegen, 4 bölge, hikâye seçildi (K-001–K-007). Gözden geçirme: K-002 değişti → K-030; K-031, K-032 eklendi.</td></tr>
 <tr><td>2 · Planlama</td><td>✅ Bitti</td><td>kurallar.md (NASA/Oyun ayrı sütunlarda), eskizler/ekran-taslagi.md; K-008–K-013 (K-014 atlandı).</td></tr>
-<tr><td>3 · Varlıklar (3D modeller)</td><td>⏳ Sürüyor (kod tarafı hazır)</td><td>24 yapı + 4 astronot listeleri (<code>structures.json</code>, <code>crew.json</code>), model vitrini ve geçici bloklar (<code>showcase.js</code>, <code>models.js</code>), kayıt dosyası (<code>varliklar/KAYITLAR.md</code>) hazır; 0/28 model. Üretim 3D ekibinde (K-015).</td></tr>
-<tr><td>4 · Çekirdek</td><td>✅ Çekirdek tamam (arayüz Faz 5'te)</td><td><code>src/sim/</code>: balance, state, layout, rates, score, actions, preview. K-016–K-029 kit önerileriyle kapatıldı. 20 test geçiyor; 10 günlük denge testi: 24/24 yapı, puan 95.4, kazanma var. Arayüz bağlantısı Faz 5'te.</td></tr>
-<tr><td>5 · Arayüz</td><td>⏳ Taslak çalışıyor (nihai tasarım bekleniyor)</td><td><code>src/ui/</code>, <code>src/scene/</code>: gösterge paneli, kırılım, olay şeridi, gün sonu özeti, bölge kartı, Gerçek bilgi notları, canlılık, kapı işareti, ⚠, sağ tık vazgeç. K-030–K-042. Nihai görünüm: <code>arayuz-rehberi.md</code> (tasarımcı); 3B alan büyütülecek.</td></tr>
+<tr><td>3 · Varlıklar (3D modeller)</td><td>⏳ Sürüyor (kod tarafı hazır)</td><td>24 yapı + 4 astronot listeleri (<code>structures.json</code>, <code>crew.json</code>), geçici bloklar (<code>models.js</code>), model inceleme sayfası (<code>inceleme.html</code>), kayıt dosyası (<code>varliklar/KAYITLAR.md</code>) hazır; 0/28 model. Üretim 3D ekibinde (K-015). Kredi planı önerisi hazır, onay bekliyor.</td></tr>
+<tr><td>4 · Çekirdek</td><td>✅ Tamam</td><td><code>src/sim/</code>: balance, state, layout, rates, score, actions, preview. K-016–K-029 kit önerileriyle kapatıldı; K-031 (ikmal gecikmesi) ve K-032 (BVAD) uygulandı; kapı kuralı (K-042) eklendi. 22 test geçiyor; 10 günlük denge testi: 24/24 yapı, kazanma var.</td></tr>
+<tr><td>5 · Arayüz</td><td>⏳ Taslak çalışıyor (nihai tasarım bekleniyor)</td><td><code>src/ui/</code>, <code>src/scene/</code>: gösterge paneli, kırılım, olay şeridi, gün sonu özeti, bölge kartı, Gerçek bilgi notları, canlılık, kapı işareti, ⚠, sağ tık vazgeç. K-034–K-046. Nihai görünüm: <code>arayuz-rehberi.md</code> (tasarımcı); 3B alan büyütülecek.</td></tr>
 <tr><td>6 · Test ve cila</td><td>Bekliyor</td><td>Takım dışından 2 kişiyle test.</td></tr>
 <tr><td>7 · Yayın ve sunum</td><td>Bekliyor</td><td>GitHub Pages, yedek demo, 60 sn kayıt, veri sayfası, PDF sunum.</td></tr>
 </table>
@@ -41,16 +43,16 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <table>
 <tr><th>No</th><th>Faz</th><th>Karar</th><th>Seçilen</th><th>Neden</th></tr>
 <tr><td>K-001</td><td>1</td><td>Gezegen</td><td>Ay</td><td>Veri zengin, NASA Artemis aday bölgeleri hazır. "Uzun gece" olayı sorulacak.</td></tr>
-<tr><td>K-002</td><td>1</td><td>Veri kaynağı</td><td>NASA + TUA</td><td>Kitin önerisi.</td></tr>
+<tr><td>K-002</td><td>1</td><td>Veri kaynağı</td><td>NASA + TUA · <b>değişti → K-030</b></td><td>Kitin önerisi.</td></tr>
 <tr><td>K-003</td><td>1</td><td>Bölge sayısı</td><td>3–4 bölge</td><td>Oyuncu bölgeleri ölçütlerle karşılaştırır.</td></tr>
-<tr><td>K-004</td><td>1</td><td>Bölgeler</td><td>Malapert Massif, Nobile Rim 1, Slater Plain, Peak near Cabeus B · başlangıç: Slater Plain</td><td>Hepsi NASA Artemis III adayı; farklı arazi türleri; düz ova ilk oyun için kolay.</td></tr>
+<tr><td>K-004</td><td>1</td><td>Bölgeler</td><td>Malapert Massif, Nobile Rim 1, Slater Plain, Peak near Cabeus B · başlangıç: Slater Plain</td><td>Hepsi NASA Artemis III adayı (LPSC 2026 ile doğrulandı); farklı arazi türleri; düz ova ilk oyun için kolay.</td></tr>
 <tr><td>K-005</td><td>1</td><td>Hikâye</td><td>"İlk kalıcı üs"</td><td>2030'ların sonu, güney kutbunda ilk kalıcı üs; buzdan su ve oksijen, uzun geceyi atlatma.</td></tr>
-<tr><td>K-006</td><td>1</td><td>Kaynak seçimi</td><td>8 kaynak + TÜBİTAK UZAY</td><td>Her faktör grubundan en az bir veri.</td></tr>
+<tr><td>K-006</td><td>1</td><td>Kaynak seçimi</td><td>8 kaynak + TÜBİTAK UZAY</td><td>Her faktör grubundan en az bir veri; gözden geçirmede yeni kaynaklar eklendi.</td></tr>
 <tr><td>K-007</td><td>1</td><td>Serbest kart</td><td>Yok</td><td>—</td></tr>
 <tr><td>K-008</td><td>2</td><td>Seviye</td><td>Zorunlu 24 yapı</td><td>10 güne sığar, Tripo kredisi en az.</td></tr>
 <tr><td>K-009</td><td>2</td><td>Süre</td><td>10 gün (zor)</td><td>Gerçek Ay gecesi ~14 gün; oyunda kısaltılmış "uzun gece" (Oyun).</td></tr>
-<tr><td>K-010</td><td>2</td><td>Mürettebat</td><td>4 kişi</td><td>Artemis ekip büyüklüğüne yakın; 4 astronot modeli.</td></tr>
-<tr><td>K-011</td><td>2</td><td>Yapı listesi</td><td>Kitteki zorunlu 24</td><td>Kapalı döngüyü kapsıyor; 15 NASA, 9 Oyun etiketi.</td></tr>
+<tr><td>K-010</td><td>2</td><td>Mürettebat</td><td>4 kişi</td><td>Artemis ekip büyüklüğüne yakın; 4 astronot modeli. (Kredi planı bu kararı etkiliyor, bölüm 8.)</td></tr>
+<tr><td>K-011</td><td>2</td><td>Yapı listesi</td><td>Kitteki zorunlu 24</td><td>Kapalı döngüyü kapsıyor. Günlükte "15 NASA, 9 Oyun" yazıyor; kit tablosu sayımı <b>16 NASA, 8 Oyun</b> (düzeltme takım onayında).</td></tr>
 <tr><td>K-012</td><td>2</td><td>Bağlanma, komşuluk, mesafe</td><td>Kitteki gibi</td><td>Bağsız modül gri; komşuluk ±%20 (Oyun); reaktör ve iniş alanı en az 3 kare uzak.</td></tr>
 <tr><td>K-013</td><td>2</td><td>Başarı formülü</td><td>Kitteki örnek formül</td><td>Yaşam %30 + tamamlama %30 + mürettebat %15 + enerji %15 + az ikmal %10; hedef %80; O2/su/gıda sıfırsa erken bitiş.</td></tr>
 <tr><td>K-014</td><td>2</td><td>Serbest kart</td><td>Atlandı</td><td>Kart sunuldu, yanıt verilmedi; Faz 3'e geçildi.</td></tr>
@@ -69,19 +71,23 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <tr><td>K-027</td><td>4</td><td>Diğer kural setleri</td><td>Kitteki gibi</td><td>Açılma günü, yapım süresi, adet sınırı, sökme/taşıma/yön, tamamlama ağırlığı %30.</td></tr>
 <tr><td>K-028</td><td>4</td><td>Denge sayıları</td><td>Örnek Oyun değerleri</td><td><code>src/sim/balance.js</code>; denge testiyle ayarlanır.</td></tr>
 <tr><td>K-029</td><td>4</td><td>Atlanan kartlar</td><td>Atlandı</td><td>1x/2x, toz fırtınası, astronot adı/hareketi, aşınma/bakım, kütle bütçesi.</td></tr>
-<tr><td>K-030</td><td>5</td><td>Ana menü</td><td>A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar</td><td>Kit önerisi; "Açılışı izle" yok.</td></tr>
-<tr><td>K-031</td><td>5</td><td>Açılış sahnesi</td><td>Olmasın</td><td>Kullanıcı kararı.</td></tr>
-<tr><td>K-032</td><td>5</td><td>Mini harita</td><td>Olmasın</td><td>3B alan ileride büyütülecek.</td></tr>
-<tr><td>K-033</td><td>5</td><td>Bölge özet kartı</td><td>A · Olsun</td><td>Güneş, su erişimi, ısı ihtiyacı, risk çubukları (Oyun).</td></tr>
-<tr><td>K-034</td><td>5</td><td>Gün sonu özeti</td><td>A · En fazla 5 sayı</td><td>Rozetli; "gün sonunda duraklat" ayarı.</td></tr>
-<tr><td>K-035</td><td>5</td><td>Yol gösterme</td><td>B · "Sıradaki işler" listesi</td><td>Kit önerisi.</td></tr>
-<tr><td>K-036</td><td>5</td><td>Bilgi notları</td><td>A · "Gerçek bilgi" notu</td><td>NASA etiketli yapılarda, kaynak adıyla.</td></tr>
-<tr><td>K-037</td><td>5</td><td>Canlılık</td><td>A · Işık, gün-gece, yapı ışığı, toz</td><td>Veriye bağlı; duman yok.</td></tr>
-<tr><td>K-038</td><td>4–5</td><td>Kapı kuralı</td><td>Bağlantı düğümü yapının kapı karesinde olmalı</td><td>Site Faz 4 maddesi; kapı kendiliğinden uygun düğüme döner.</td></tr>
-<tr><td>K-039</td><td>5</td><td>Göstergeler, uyarı, renk</td><td>Kit önerisi (3 grup, %20 altı yanıp söner, ⚠)</td><td>Nihai görünüm tasarımcıda.</td></tr>
-<tr><td>K-040</td><td>4, 5</td><td>Serbest kart</td><td>Faz 4 atlandı · Faz 5: arayüz yeniden tasarlanacak</td><td>Kullanıcı notu.</td></tr>
-<tr><td>K-041</td><td>5</td><td>Bölge risk çubuğu</td><td>Değişti: çarpanlardan türetilir</td><td>Dayanaksız tehdit sayıları kaldırıldı.</td></tr>
-<tr><td>K-042</td><td>5</td><td>Model inceleme sayfası</td><td><code>inceleme.html</code></td><td>Site Faz 3 maddesi; oyun yine tek sayfa.</td></tr>
+<tr><td>K-030</td><td>1 (gözden geçirme)</td><td>Veri nereden gelsin (K-002 düzeltmesi)</td><td>B · NASA + TUA + doğrulanabilir bilinen kaynaklar</td><td>Düzeltme Kartı: ESA, JAXA, CSA, USGS, LRO/LROC, Moon Trek, TÜBİTAK UZAY, hakemli yayınlar. Süre/kredi etkisi yok.</td></tr>
+<tr><td>K-031</td><td>1 (gözden geçirme)</td><td>Hikâye ayrıntısı (K-005'e ek)</td><td>İkmal gemisi gecikiyor</td><td>Gerginlik ve "az ikmal %10" puanıyla uyumlu. Dayanak: NASA OIG IG-15-023, IG-18-016. Gecikme süresi Oyun değeri; ikmal olayı kartı bekliyor.</td></tr>
+<tr><td>K-032</td><td>1 (gözden geçirme)</td><td>Kütle dengesi sayıları</td><td>A · NASA BVAD</td><td>Kit sayıları birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 kg/kişi/gün. <code>balance.js</code>'e uygulandı; 20/20 test geçti.</td></tr>
+<tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
+<tr><td>K-034</td><td>5</td><td>Ana menü</td><td>A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar</td><td>Kit önerisi; "Açılışı izle" yok.</td></tr>
+<tr><td>K-035</td><td>5</td><td>Açılış sahnesi</td><td>Olmasın</td><td>Kullanıcı kararı.</td></tr>
+<tr><td>K-036</td><td>5</td><td>Mini harita</td><td>Olmasın</td><td>3B alan ileride büyütülecek.</td></tr>
+<tr><td>K-037</td><td>5</td><td>Bölge özet kartı</td><td>A · Olsun</td><td>Güneş, su erişimi, ısı ihtiyacı, risk çubukları (Oyun).</td></tr>
+<tr><td>K-038</td><td>5</td><td>Gün sonu özeti</td><td>A · En fazla 5 sayı</td><td>Rozetli; "gün sonunda duraklat" ayarı.</td></tr>
+<tr><td>K-039</td><td>5</td><td>Yol gösterme</td><td>B · "Sıradaki işler" listesi</td><td>Kit önerisi.</td></tr>
+<tr><td>K-040</td><td>5</td><td>Bilgi notları</td><td>A · "Gerçek bilgi" notu</td><td>NASA etiketli yapılarda, kaynak adıyla.</td></tr>
+<tr><td>K-041</td><td>5</td><td>Canlılık</td><td>A · Işık, gün-gece, yapı ışığı, toz</td><td>Veriye bağlı; duman yok.</td></tr>
+<tr><td>K-042</td><td>4–5</td><td>Kapı kuralı</td><td>Bağlantı düğümü yapının kapı karesinde olmalı</td><td>Site Faz 4 maddesi; kapı kendiliğinden uygun düğüme döner.</td></tr>
+<tr><td>K-043</td><td>5</td><td>Göstergeler, uyarı, renk</td><td>Kit önerisi (3 grup, %20 altı yanıp söner, ⚠)</td><td>Nihai görünüm tasarımcıda.</td></tr>
+<tr><td>K-044</td><td>4, 5</td><td>Serbest kart</td><td>Faz 4 atlandı · Faz 5: arayüz yeniden tasarlanacak</td><td>Kullanıcı notu.</td></tr>
+<tr><td>K-045</td><td>5</td><td>Bölge risk çubuğu</td><td>Değişti: çarpanlardan türetilir</td><td>Dayanaksız tehdit sayıları kaldırıldı.</td></tr>
+<tr><td>K-046</td><td>5</td><td>Model inceleme sayfası</td><td><code>inceleme.html</code></td><td>Site Faz 3 maddesi; oyun yine tek sayfa.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -92,32 +98,38 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <tr><td>Nobile Rim 1</td><td>Krater kenarı</td><td>NASA aday bölgesi</td><td>Aydınlık sırt ile gölgeli krater arası</td></tr>
 <tr><td>Peak near Cabeus B</td><td>Kalıcı gölge yakını</td><td>LCROSS 2009'da Cabeus'ta su buzu buldu</td><td>Buz zengini, aydınlanma zor</td></tr>
 </table>
-<p>Karşılaştırma ölçütleri: eğim, aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. Sayılar Moon Trek'ten alınacak.</p>
+<p>LPSC 2026 bildirisi 9 aday bölgeyi doğruladı; dört bölgemiz listede. İfade "Artemis aday iniş bölgeleri" olarak kullanılır (iniş görevi Artemis IV'e kaymış olabilir; NASA'dan teyit edilmedi). Karşılaştırma ölçütleri: eğim, aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. <b>Bölge sayıları Moon Trek'ten henüz alınmadı.</b></p>
 <p><b>Veri kopyası:</b> bütün gerçek veriler <code>src/data/nasa-snapshot.js</code> içinde (kaynak, bağlantı, alınma tarihi, lisans). Oyun dış istek yapmaz; ekranda "KAYITLI · 15.12.2026" yazar.</p>
 
 <h2>5. Kullanılan veriler</h2>
 <table>
 <tr><th>Konu</th><th>Değer</th><th>Kaynak</th><th>Durum</th></tr>
-<tr><td>Oksijen</td><td>0,89 kg/kişi/gün</td><td>NASA kütle dengesi</td><td>Teyit bekliyor (aday: NTRS 20230013896); ekranda "Oyun" rozeti</td></tr>
-<tr><td>İçme suyu</td><td>2,79 kg/kişi/gün</td><td>NASA kütle dengesi</td><td>Teyit bekliyor</td></tr>
-<tr><td>Yiyecek</td><td>1,76 kg/kişi/gün</td><td>NASA kütle dengesi</td><td>Teyit bekliyor</td></tr>
-<tr><td>CO2</td><td>1,08 kg/kişi/gün</td><td>NASA kütle dengesi</td><td>Teyit bekliyor</td></tr>
+<tr><td>Oksijen</td><td>0,82 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
+<tr><td>CO2</td><td>1,04 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
+<tr><td>Toplam su</td><td>4,35 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı; içme suyu 2,0 kg ayrıca teyit bekliyor (o zamana kadar Oyun)</td></tr>
+<tr><td>Yiyecek (ambalajsız)</td><td>1,51 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
 <tr><td>Su geri kazanımı</td><td>%98</td><td>NASA · ISS su geri kazanımı</td><td>Doğrulandı</td></tr>
 <tr><td>ISRU güç yükü</td><td>Elektroliz, su çıkarma, sıvılaştırma ~20 kW</td><td>NTRS 20205008303</td><td>Doğrulandı</td></tr>
 <tr><td>Fisyon gücü</td><td>40 kW sınıfı</td><td>NASA Fission Surface Power</td><td>Doğrulandı</td></tr>
-<tr><td>Reaktör mesafesi</td><td>Kullanıcılardan en az 1 km (oyunda 3 kare)</td><td>NTRS 20220004670 (NETS-2022)</td><td>Doğrulandı (çalışma varsayımı)</td></tr>
+<tr><td>Reaktör mesafesi</td><td>Habitattan ~1 km (kabloyla); 1 km'de yılda en fazla 5 rem</td><td>NTRS 20220004670 + NASA Lunar Reactor-1 çağrısı (ANS)</td><td>NASA kaynağı bulundu</td></tr>
+<tr><td>İkmal gecikmesi</td><td>8 ayda 3 kargo uçuşu kaybı; görev cezasız ertelenebilir</td><td>NASA OIG IG-15-023, IG-18-016</td><td>Doğrulandı (gecikme süresi Oyun)</td></tr>
 <tr><td>İniş tozu</td><td>Apollo 12, ~163 m ötedeki Surveyor 3'ü aşındırdı</td><td>LPI Apollo 12 + NTRS 20120008741</td><td>Doğrulandı</td></tr>
 <tr><td>Ay gecesi</td><td>~14 gün (kutupta değişir)</td><td>NASA Moon Facts + TÜBİTAK UZAY</td><td>Doğrulandı</td></tr>
 <tr><td>Radyasyon sığınağı</td><td>Su duvarı/lojistikle kütle zırhı</td><td>NTRS 20150001237</td><td>Doğrulandı</td></tr>
 </table>
+<p>Not: Kit tablosundaki eski tüketim sayıları (O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08) birincil kaynakta bulunamadığı için K-032 ile NASA BVAD sayılarıyla değiştirildi.</p>
 <p><b>Kapalı döngü:</b> güç → su rafinerisi (buzlu regolitten su) → elektroliz (sudan oksijen) → yaşam desteği; kullanılan su → su geri kazanım (%98) → içme suyu ve sera.</p>
 
 <h3>Veri kaynakları listesi</h3>
 <table>
 <tr><th>Kaynak</th><th>Bağlantı</th><th>Oyunda nerede</th></tr>
 <tr><td>NASA RELEASE24-136 · Artemis III aday bölgeleri</td><td>nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/</td><td>Bölge listesi</td></tr>
-<tr><td>NASA kütle dengesi</td><td>Teyit bekliyor · aday ntrs.nasa.gov/citations/20230013896</td><td>Günlük tüketim</td></tr>
-<tr><td>NTRS 20220004670 · 40 kWe Ay fisyon gücü kavramı</td><td>ntrs.nasa.gov/citations/20220004670</td><td>Reaktör 1 km kuralı</td></tr>
+<tr><td>NASA BVAD · NASA/TP-2015-218570 (REV2, 2022)</td><td>ntrs.nasa.gov/citations/20210024855</td><td>Günlük O2, CO2, su, yiyecek (K-032)</td></tr>
+<tr><td>Frontiers in Space Technologies 2025 · ISS yaşam destek değerlendirmesi</td><td>frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full</td><td>K-032 sayılarının okunduğu yer</td></tr>
+<tr><td>LPSC 2026 · Artemis III Site Selection Update</td><td>hou.usra.edu/meetings/lpsc2026/pdf/1901.pdf</td><td>Bölge listesi doğrulaması</td></tr>
+<tr><td>NASA 40 kW FSP konsept makalesi (NTRS 20220004670)</td><td>ntrs.nasa.gov/citations/20220004670</td><td>Reaktör 1 km kabloyla habitattan uzakta</td></tr>
+<tr><td>NASA Lunar Reactor-1 çağrısı (ANS haberi)</td><td>ans.org/news/article-8617/nasa-solicits-lunar-reactor-proposals/</td><td>1 km'de yılda en fazla 5 rem</td></tr>
+<tr><td>NASA OIG IG-15-023 ve IG-18-016</td><td>oig.nasa.gov/wp-content/uploads/2024/02/ig-15-023.pdf</td><td>İkmal gecikmesi (K-031)</td></tr>
 <tr><td>NASA · ISS su geri kazanımı %98</td><td>nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/</td><td>Su geri kazanım</td></tr>
 <tr><td>NTRS 20205008303 · Kutup suyuyla Ay ISRU</td><td>ntrs.nasa.gov/citations/20205008303</td><td>Su rafinerisi, elektroliz, güç yükü</td></tr>
 <tr><td>NASA Moon Facts</td><td>science.nasa.gov/moon/facts/</td><td>Gece-gündüz</td></tr>
@@ -175,20 +187,47 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 </table>
 <p><b>Model durumu:</b> 0/24 yapı, 0/4 astronot hazır. Sahne altyapısı hazır: model dosyası gelince yüklenip aynı boya getiriliyor, gelmeyen yer geçici blokla duruyor. Her model <code>inceleme.html</code> sayfasında döndürülüp kontrol edilir (üçgen sayısı gösterilir). Kapı modelin +z yüzünde varsayılır. Kayıt tablosu: <code>varliklar/KAYITLAR.md</code>.</p>
 
-<h2>8. Araçlar ve kredi</h2>
+<h2>7b. Üs konsepti ve ortak model promptu (K-033)</h2>
+<p><b>Konsept: "Kapsül üs".</b> Metabolizma akımından (Kisho Kurokawa, Kenzo Tange) ilhamla üs, merkez yapıya takılan kapsül modüllerle büyür; her kapsülde aynı bağlantı halkası (flanş) görünür ve koridor ile hava kilidi bu halkaya takılır. Louis Kahn'ın "hizmet eden / hizmet edilen mekân" ayrımıyla teknik yapılar ağır ve sert, yaşam alanları yumuşak ve aydınlık görünür. Oyundaki karşılığı: bağlanma kuralı (bağsız modül çalışmaz), temiz/kirli komşuluk ilkesi ve reaktörün yaşam alanından en az 3 kare uzakta durması. Bunlar mimari ilhamdır, NASA verisi değildir (Oyun).</p>
+<p><b>Ortak ek</b> (her Tripo görsel promptunda, işlev detaylarından sonra): <i>modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler</i></p>
+<table>
+<tr><th>Grup</th><th>Yapılar</th><th>Gruba özel ek cümle</th></tr>
+<tr><td>Hizmet eden (teknik)</td><td>Reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, radyasyon sığınağı, iniş alanı</td><td>ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar</td></tr>
+<tr><td>Hizmet edilen (yaşam)</td><td>Uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, sera, bilim istasyonu</td><td>yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi</td></tr>
+<tr><td>Geçiş</td><td>Merkez yapı, hava kilidi</td><td>çevresinde 3-4 bağlantı halkası</td></tr>
+<tr><td>Astronot</td><td>Astronot modeli</td><td>Konsept eki yok; kitteki hazır prompt kullanılır</td></tr>
+</table>
+<p>Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı halka ölçüsünü ve renkleri kullanır. Reaktör görseli (<code>eskizler/reactor.webp</code>) konsepte zaten uyduğu için yeniden üretilmez. Prompt uzunluğu Tripo kredisini değiştirmez. Tam metin ve örnekler: <code>varliklar/ortak-prompt.md</code>.</p>
+
+<h2>8. Araçlar ve Tripo kredi planı</h2>
 <ul>
-<li>Node.js 26, Git 2.56, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187. GitHub CLI 2.106.1 kuruldu (15.12); GitHub girişi (<code>gh auth login</code>) Faz 7'de yapılacak.</li>
+<li>Node.js 26, Git 2.56, Tripo CLI 0.11.6, Vite 8.4, three.js 0.187. GitHub CLI 2.106 iki bilgisayarda da kurulu (ilkinde 15.12'de kuruldu; giriş Faz 7'de yapılacak).</li>
 <li>Tripo bakiyesi: 1000 kredi (10 USD), harcanan: 0. Kit tahmini: en az 20 USD, önerilen 30 USD, astronotlar +2–6 USD.</li>
+</ul>
+<p><b>Kredi analizi (öneri, takım onayı bekliyor · <code>kredi-plani.md</code>):</b> bir model ≈110 kredi (ekibin denemesi, tahmin; gerçek değer <code>--dry-run</code> ile görülür). 1 kredi ≈ 0,01 USD.</p>
+<table>
+<tr><th>Senaryo</th><th>Kredi</th><th>Dolar</th></tr>
+<tr><td>Mevcut bakiye</td><td>1000</td><td>10 → 9 model</td></tr>
+<tr><td>28 model (24 yapı + 4 astronot)</td><td>3080</td><td>30,80 → karşılanamaz</td></tr>
+<tr><td><b>En fazla 20 dolar</b></td><td><b>2000</b></td><td><b>20 → en çok 18 model</b></td></tr>
+</table>
+<p><b>Önerilen dağılım (20 dolar sınırı):</b></p>
+<ul>
+<li><b>Tripo ile 18 model (≈1980 kredi ≈ 19,80 USD):</b> NASA dayanaklı 15 yapı (reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, hava kilidi, iniş alanı, radyasyon sığınağı, su rafinerisi, bilim istasyonu) + merkez yapı + sera + 1 astronot.</li>
+<li><b>Kredi harcamadan 7 yapı:</b> koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu kodla çizilir; menzil genişletici elektrik rölesi modelinden türetilir.</li>
+<li><b>3 astronot:</b> ilk astronot modelinin renk ve ölçü farkıyla kullanılır.</li>
+<li><b>Dikkat:</b> yeniden deneme payı yok. İlk modelde <code>--dry-run</code> ile 110 kredinin neyden oluştuğuna bakılmalı (standart doku maliyeti düşürebilir). Bu plan K-010'u (4 ayrı astronot modeli) ve kitin "hepsi Tripo ile" kuralını değiştirir; Düzeltme Kartı ile takım kararı gerekir. Yüklenmesi gereken ek kredi ≈ 10 USD.</li>
 </ul>
 
 <h2>9. Açık işler</h2>
 <ul>
-<li>Tripo bakiyesi (1000 kredi ≈ 10 USD) kit tahmininin (en az 20 USD) altında; ek kredi kararı 3D ekibinde.</li>
-<li>3D ekibinden 24 yapı + 4 astronot GLB'si bekleniyor; gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak.</li>
+<li><b>Karar bekliyor:</b> Tripo kredi planı (en fazla 20 USD, 18 model); K-010 ve kit Faz 3 kuralı etkileniyor. Karar verilince günlüğe yazılacak.</li>
+<li>Bakiye (1000 kredi ≈ 10 USD) plan için yetmiyor; ≈10 USD ek kredi yüklenmeli (kredi kararı 3D ekibinde).</li>
+<li>3D ekibinden GLB bekleniyor (planla 18 model); gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak; <code>inceleme.html</code>'de kontrol edilecek.</li>
 <li>Arayüzün nihai tasarımı arayüz tasarımcısında (<code>arayuz-rehberi.md</code>); gelince kod ekibi uygulayacak. 3B alan büyütülecek, zemin gerçek Ay bölgesi olacak.</li>
-<li>NASA kütle dengesi tablosunun birincil bağlantısı doğrulanacak (aday NTRS 20230013896); o zamana kadar ekranda "Oyun" rozeti.</li>
-<li>Tripo kredi sınırı kararı (3D ekibi) günlüğe yazılacak.</li>
+<li>İçme suyu 2,0 kg teyidi (o zamana kadar Oyun).</li>
 <li>4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.</li>
+<li>K-011'deki NASA/Oyun sayısı düzeltilecek (16 NASA / 8 Oyun).</li>
 </ul>
 
 <h2>10. Takvim</h2>
@@ -205,7 +244,11 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <li>15 Aralık 2026 · İlk rapor: Faz 0–2 tamamlandı, Faz 3 öncesi durum.</li>
 <li>15 Aralık 2026 · Faz 3 ara güncelleme: listeler, model vitrini, geçici bloklar ve kayıt dosyası eklendi (commit 6d8de71, c15518d, c205303); K-014, K-015 işlendi; 28 model bekleniyor. Google Doküman kopyası eşitlendi.</li>
 <li>15 Aralık 2026 · Faz 4 çekirdeği: kit önerileriyle K-016–K-029 kapatıldı; <code>src/sim/</code> yazıldı; 20 test ve 10 günlük denge senaryosu (24/24 yapı, puan 95.4) geçti (commit 809668d). Faz 3 modelleri bekleniyor.</li>
-<li>15 Aralık 2026 · Kit denetimi ve Faz 5 arayüz taslağı: veri kopyası ve KAYITLI etiketi, kapı kuralı, sağ tık vazgeç, ⚠ ikonu, bölge kartı, Gerçek bilgi notları, canlılık, model inceleme sayfası; K-030–K-042; reaktör 1 km kaynağı bulundu; tasarımcı rehberi yazıldı; gh kuruldu; 21 test geçiyor (commit ce237f4).</li>
+<li>15 Aralık 2026 · Veri araştırması ekibi: Tripo kredi planı eklendi (en fazla 20 USD, 18 model; <code>kredi-plani.md</code>, commit c407a68); takım onayı bekliyor.</li>
+<li>15 Aralık 2026 · Faz 1 gözden geçirmesi rapora işlendi: K-030, K-031, K-032 (NASA BVAD sayıları), yeni kaynaklar, 1 km reaktör kuralının NASA kaynağı, bölge doğrulaması (commit 0d8f61b, 6e4c68d). Açık işler güncellendi.</li>
+<li>15 Aralık 2026 · Faz 3: üs konsepti "Kapsül üs" seçildi (K-033, Metabolizma kapsülleri + Kahn'ın hizmet eden/edilen ayrımı); ortak model promptu <code>varliklar/ortak-prompt.md</code> dosyasına yazıldı; reaktör görseli <code>eskizler/reactor.webp</code> kaydedildi (Tripo dry-run: 110 kredi, henüz üretilmedi).</li>
+<li>15 Aralık 2026 · Kit denetimi ve Faz 5 arayüz taslağı: veri kopyası ve KAYITLI etiketi, kapı kuralı, sağ tık vazgeç, ⚠ ikonu, bölge kartı, Gerçek bilgi notları, canlılık, model inceleme sayfası; K-034–K-046 (ilk yazımda K-030–K-042); tasarımcı rehberi yazıldı; gh kuruldu (commit ce237f4).</li>
+<li>15 Aralık 2026 · Birleştirme: takımın uzak depodaki işi (Faz 1 gözden geçirmesi, BVAD, ikmal gecikmesi, kredi planı, kapsül üs) yerel Faz 5 işiyle birleştirildi; Faz 5 karar numaraları K-034–K-046'ya kaydırıldı; BVAD sayıları veri kopyasına geçti (NASA rozeti), ikmal gecikmesi arayüze bağlandı; 22 test geçiyor (commit {COMMIT}).</li>
 </ul>
 
 </body>

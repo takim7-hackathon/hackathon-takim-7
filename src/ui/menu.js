@@ -1,4 +1,6 @@
-import { GAME, REGIONS, CREW_DAILY, WATER_RECOVERY_RATIO, SCORE } from '../sim/balance.js';
+import {
+  GAME, REGIONS, CREW_DAILY, WATER_RECOVERY_RATIO, SCORE, RESUPPLY,
+} from '../sim/balance.js';
 import {
   REGION_INFO, regionBars, num, badge, CREW_TAG, dataChip,
 } from './format.js';
@@ -66,7 +68,8 @@ export function infoModalHtml() {
       <h2 id="info-title">Hangi veriyi neden kullandık?</h2>
       <p class="modal-sub">Ay’da ilk kalıcı üs kurgusu gerçek NASA verilerine ve takımın oyun kararlarına dayanır. Ekrandaki her sayının yanında kaynağını gösteren bir rozet vardır: ${badge('NASA')} veri kaynaklı kural, ${badge('Oyun')} takımın oyun değeri.</p>
       <ul class="source-list">
-        <li><b>Mürettebat tüketimi ${badge(CREW_TAG)}</b><span>Oksijen ${num(CREW_DAILY.o2, 2)} · su ${num(CREW_DAILY.water, 2)} · yiyecek ${num(CREW_DAILY.food, 2)} kg/kişi/gün (kitteki NASA kütle dengesi tablosu). Birincil belgede doğrulanana kadar “Oyun” rozetiyle gösterilir.</span></li>
+        <li><b>Mürettebat tüketimi ${badge(CREW_TAG)}</b><span>Oksijen ${num(CREW_DAILY.o2, 2)} · su ${num(CREW_DAILY.water, 2)} · yiyecek ${num(CREW_DAILY.food, 2)} kg/kişi/gün (NASA BVAD; su = toplam su, yiyecek = ambalajsız).</span></li>
+        <li><b>İkmal gecikmesi ${badge('Oyun')}</b><span>İkmal gemisi planlanan ${RESUPPLY.plannedDay}. gün yerine ${RESUPPLY.day}. gün gelir. Gerçek ISS ikmal uçuşları da gecikti (NASA OIG IG-15-023); gecikme süresi oyun değeri.</span></li>
         <li><b>Su geri kazanımı ${badge('NASA')}</b><span>Kullanılan suyun %${Math.round(WATER_RECOVERY_RATIO * 100)}’i geri kazanılır (su geri kazanım yapısı).</span></li>
         <li><b>Uzun gece ${badge('Oyun')}</b><span>Ay’da gece yaklaşık 14 gün sürer (NASA); oyunda 7–8. günler kısaltılmış “uzun gece” olayıdır.</span></li>
         <li><b>Reaktör mesafesi ${badge('NASA')}</b><span>NASA çalışmasında fisyon reaktörü kullanıcılardan en az 1 km uzakta; oyunda en az 3 kare ${badge('Oyun')}.</span></li>

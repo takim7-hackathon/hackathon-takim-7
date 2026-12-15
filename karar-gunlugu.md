@@ -2,7 +2,7 @@
 | No | Tarih | Faz | Karar | Seçilen | Neden |
 |----|-------|-----|-------|---------|-------|
 | K-001 | 2026-12-15 | 1 | Gezegen | A · Ay | Veri zengin, NASA Artemis aday bölgeleri hazır. Bağımlılık: "uzun gece" olayı sorulacak; toz fırtınası isteğe bağlı. |
-| K-002 | 2026-12-15 | 1 | Veri nereden gelsin | A · NASA + TUA | Kitin önerisi; kaynaklar `kit/4-VERI-KAYNAKLARI.md` listesinden. |
+| K-002 | 2026-12-15 | 1 | Veri nereden gelsin | ~~A · NASA + TUA~~ **değişti → K-030** | Kitin önerisi; kaynaklar `kit/4-VERI-KAYNAKLARI.md` listesinden. |
 | K-003 | 2026-12-15 | 1 | Bölge sayısı | B · 3–4 bölge | Oyuncu bölgeleri ölçütlerle karşılaştırır; başlangıç bölgesi ayrıca seçilecek. |
 | K-004 | 2026-12-15 | 1 | Bölge(ler) ve başlangıç bölgesi | A · Malapert Massif (dağ/sırt), Nobile Rim 1 (krater kenarı), Slater Plain (düz ova), Peak near Cabeus B (kalıcı gölge yakını). Başlangıç: Slater Plain | Hepsi NASA Artemis III aday bölgesi (arazi ilkesi); farklı arazi türleri karşılaştırmayı anlamlı kılar; düz ova ilk oyun için kolay. |
 | K-005 | 2026-12-15 | 1 | Kısa hikâye | A · "İlk kalıcı üs" | 2030'ların sonu, Artemis sonrası güney kutbunda ilk kalıcı üs; ekip 4 adaydan birini seçer, su buzundan su ve oksijen üretir, uzun geceyi atlatır. Kapalı döngü ilkesine uyar. |
@@ -30,31 +30,54 @@
 | K-027 | 2026-12-15 | 4 | Faz 2'den kalan kural setleri | Kitteki gibi | Açılma günü, yapım süresi, aynı anda 2 inşaat, adet sınırı, sökme/taşıma/yön, yapı tamamlama ağırlığı %30; `kurallar.md` §3–5. |
 | K-028 | 2026-12-15 | 4 | Denge sayıları | Örnek Oyun değerleri (`src/sim/balance.js`) | Kitte sayı yok; her biri "Oyun" rozetiyle; denge testiyle ayarlanacak. |
 | K-029 | 2026-12-15 | 4 | Atlanan kartlar | atlandı | 1x/2x (K-016 A), toz fırtınası (K-001 Ay), astronot adı/hareketi (K-019 B), aşınma/bakım (K-008 zorunlu 24), kütle bütçesi (K-021 kapalı). |
-| K-030 | 2026-12-15 | 5 | Ana menü | A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar (Kaydet oyun içinde) | Kit önerisi; kullanıcı talimatı: "hepsini düzelt, kite birebir uygun". "Açılışı izle" yok (K-031 bağımlılığı). Ayarlar: gün sonunda duraklat, kaydı sil. |
-| K-031 | 2026-12-15 | 5 | Açılış sahnesi | B · Olmasın | Kullanıcı: "şimdilik olmasın". Atlanan: menüde "Açılışı izle". |
-| K-032 | 2026-12-15 | 5 | Mini harita | B · Olmasın | Kullanıcı: 3B alan ileride büyütülecek, gerek yok. Atlanan: harita açıklaması (dolu, kesikli, gri, yerleştirilemez). |
-| K-033 | 2026-12-15 | 5 | Bölge özet kartı | A · Olsun | Kit önerisi. Sağ panelde 4 kademeli çubuk: güneş, su erişimi, ısı ihtiyacı, risk (çarpanlardan türetilir, Oyun). |
-| K-034 | 2026-12-15 | 5 | Gün sonu özeti | A · En fazla 5 sayı, NASA/Oyun rozetli, "gün sonunda duraklat" anahtarı | Kit önerisi. Anahtar Ayarlar'da. |
-| K-035 | 2026-12-15 | 5 | Oyuncuya yol gösterme | B · "Sıradaki işler" düz listesi | Kit önerisi. |
-| K-036 | 2026-12-15 | 5 | Bilgi notları | A · "Gerçek bilgi" notu, kaynak adıyla | Kit önerisi. NASA etiketli 16 yapının kartında (`src/content/structures.json` → `fact`); dayanak kit/4 tablosu. |
-| K-037 | 2026-12-15 | 5 | Canlılık öğeleri | A · Işık, gün-gece, yapı ışığı, toz (veriye bağlı) | Kit önerisi. Güneş = bölge güneş çarpanı; uzun gecede karanlık; çalışan yaşam yapılarında pencere ışığı; çalışan iniş alanında toz (ikmal günü yoğun). Duman eklenmedi (arayüz tasarımcısına not). |
-| K-038 | 2026-12-15 | 4–5 | Kapı kuralı | Her yapının bir kapısı var; bağlantı düğümü kapı karesinde olmalı. Yerleştirirken ve yeni düğüm konunca kapı kendiliğinden komşu uygun düğüme döner; oyuncu "Döndür" ile değiştirebilir | Site Faz 4 "bitti sayılır": "Koridorlar yapıların kapısına bağlanıyor" (kitle çelişmez, ek madde). Oyun değeri. Yön kartına anlam kazandırır. Denge testi yeniden geçti. |
-| K-039 | 2026-12-15 | 5 | Göstergeler, uyarı dili, renkler | Kit önerisi: 3 grup (Yaşam, Enerji, Görev); %20 altı kırmızı yanıp sönme + yapı üstünde ⚠; kısa eylem cümleleri | Nihai görünüm arayüz tasarımcısında: `arayuz-rehberi.md` (kullanıcı: "arayüz son hali değil, tasarımcı yapacak; biz kod editörüyüz"). |
-| K-040 | 2026-12-15 | 4, 5 | Serbest kart | Faz 4: atlandı (sorulmadı; kullanıcı ek istek vermedi, "hepsini düzelt" dedi) · Faz 5: "Arayüz yeniden tasarlanacak, 3B alan büyütülecek; gerçek Ay arazisi kullanılacak" | Kullanıcının 15.12 notu. Tasarımcı rehberine işlendi. |
-| K-041 | 2026-12-15 | 5 | Bölge "tehdit" çubuğu | Değişti: elle yazılmış 1/2/2/4 değerleri kaldırıldı; "Risk" = (1 − güneş) + (ısı − 1), çarpanlardan türetilir | Altın kural 10: dayanaksız sayı gösterilmez. Eşikler `balance.js` → `REGION_TIERS`. |
-| K-042 | 2026-12-15 | 5 | Kapsam notu: model inceleme sayfası | `inceleme.html` (ikinci HTML sayfası, yalnız geliştirme aracı) | Site Faz 3 "bitti sayılır": modeller inceleme sayfasında yakından kontrol edilir. Oyun yine tek sayfa (`index.html`). |
+| K-030 | 2026-12-15 | 1 (gözden geçirme) | Veri nereden gelsin (K-002 düzeltmesi) | B · NASA + TUA + doğrulanabilir bilinen kaynaklar (ESA, JAXA, CSA, USGS, LRO/LROC, Moon Trek, TÜBİTAK UZAY, hakemli yayınlar) | Düzeltme Kartı. LPI (Apollo 12) zaten kullanılıyordu; eksik kaynaklar için arama alanı genişler. Süre/kredi etkisi yok. |
+| K-031 | 2026-12-15 | 1 (gözden geçirme) | Hikâye ayrıntısı (K-005'e ek) | İkmal gemisi gecikiyor | Gerginlik ve "az ikmal %10" puanıyla uyumlu. Dayanak: NASA OIG IG-15-023 (8 ayda 3 kargo uçuşu kaybı, uçuşlar bekletildi), IG-18-016 (NASA görevi cezasız erteleyebilir). Gecikme süresi Oyun değeri. Faz 4 başında "ikmal olayı" kartı açılır. K-005 değişmedi. |
+| K-032 | 2026-12-15 | 1 (gözden geçirme) | Kütle dengesi sayıları | A · NASA BVAD | Kit sayıları (O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08) birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün, NASA BVAD (Anderson ve ark. 2018; Frontiers 2025 makalesi üzerinden okundu). İçme suyu 2,0 kg teyit edilene kadar Oyun. |
+| K-033 | 2026-12-15 | 3 | Üs konsepti ve ortak model promptu | A · "Kapsül üs": Metabolizma kapsülleri (Kurokawa, Tange) + Kahn'ın hizmet eden / hizmet edilen ayrımı | Üs, merkez yapıya koridor ve hava kilidiyle takılan kapsüllerle büyür; teknik yapılar (ağır, sert) ile yaşam alanları (yumuşak, pencereli) ayrı görünür. Kitteki bağlanma kuralı (K-012) ve temiz/kirli komşuluk ilkesiyle uyumlu. Mimari ilhamdır, NASA verisi değildir (Oyun). Tüm Tripo promptlarına `varliklar/ortak-prompt.md` içindeki ortak ek yazılır; ek kredi etkisi yok. Reaktör görseli bu konsepte zaten uyuyor, yeniden üretilmez. |
+| K-034 | 2026-12-15 | 5 | Ana menü | A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar (Kaydet oyun içinde) | Kit önerisi; kullanıcı talimatı: "hepsini düzelt, kite birebir uygun". "Açılışı izle" yok (K-035 bağımlılığı). Ayarlar: gün sonunda duraklat, kaydı sil. |
+| K-035 | 2026-12-15 | 5 | Açılış sahnesi | B · Olmasın | Kullanıcı: "şimdilik olmasın". Atlanan: menüde "Açılışı izle". |
+| K-036 | 2026-12-15 | 5 | Mini harita | B · Olmasın | Kullanıcı: 3B alan ileride büyütülecek, gerek yok. Atlanan: harita açıklaması (dolu, kesikli, gri, yerleştirilemez). |
+| K-037 | 2026-12-15 | 5 | Bölge özet kartı | A · Olsun | Kit önerisi. Sağ panelde 4 kademeli çubuk: güneş, su erişimi, ısı ihtiyacı, risk (çarpanlardan türetilir, Oyun). |
+| K-038 | 2026-12-15 | 5 | Gün sonu özeti | A · En fazla 5 sayı, NASA/Oyun rozetli, "gün sonunda duraklat" anahtarı | Kit önerisi. Anahtar Ayarlar'da. |
+| K-039 | 2026-12-15 | 5 | Oyuncuya yol gösterme | B · "Sıradaki işler" düz listesi | Kit önerisi. |
+| K-040 | 2026-12-15 | 5 | Bilgi notları | A · "Gerçek bilgi" notu, kaynak adıyla | Kit önerisi. NASA etiketli 16 yapının kartında (`src/content/structures.json` → `fact`); dayanak kit/4 tablosu. |
+| K-041 | 2026-12-15 | 5 | Canlılık öğeleri | A · Işık, gün-gece, yapı ışığı, toz (veriye bağlı) | Kit önerisi. Güneş = bölge güneş çarpanı; uzun gecede karanlık; çalışan yaşam yapılarında pencere ışığı; çalışan iniş alanında toz (ikmal günü yoğun). Duman eklenmedi (arayüz tasarımcısına not). |
+| K-042 | 2026-12-15 | 4–5 | Kapı kuralı | Her yapının bir kapısı var; bağlantı düğümü kapı karesinde olmalı. Yerleştirirken ve yeni düğüm konunca kapı kendiliğinden komşu uygun düğüme döner; oyuncu "Döndür" ile değiştirebilir | Site Faz 4 "bitti sayılır": "Koridorlar yapıların kapısına bağlanıyor" (kitle çelişmez, ek madde). Oyun değeri. Yön kartına anlam kazandırır. Denge testi yeniden geçti. |
+| K-043 | 2026-12-15 | 5 | Göstergeler, uyarı dili, renkler | Kit önerisi: 3 grup (Yaşam, Enerji, Görev); %20 altı kırmızı yanıp sönme + yapı üstünde ⚠; kısa eylem cümleleri | Nihai görünüm arayüz tasarımcısında: `arayuz-rehberi.md` (kullanıcı: "arayüz son hali değil, tasarımcı yapacak; biz kod editörüyüz"). |
+| K-044 | 2026-12-15 | 4, 5 | Serbest kart | Faz 4: atlandı (sorulmadı; kullanıcı ek istek vermedi, "hepsini düzelt" dedi) · Faz 5: "Arayüz yeniden tasarlanacak, 3B alan büyütülecek; gerçek Ay arazisi kullanılacak" | Kullanıcının 15.12 notu. Tasarımcı rehberine işlendi. |
+| K-045 | 2026-12-15 | 5 | Bölge "tehdit" çubuğu | Değişti: elle yazılmış 1/2/2/4 değerleri kaldırıldı; "Risk" = (1 − güneş) + (ısı − 1), çarpanlardan türetilir | Altın kural 10: dayanaksız sayı gösterilmez. Eşikler `balance.js` → `REGION_TIERS`. |
+| K-046 | 2026-12-15 | 5 | Kapsam notu: model inceleme sayfası | `inceleme.html` (ikinci HTML sayfası, yalnız geliştirme aracı) | Site Faz 3 "bitti sayılır": modeller inceleme sayfasında yakından kontrol edilir. Oyun yine tek sayfa (`index.html`). |
+
+### Faz 1 gözden geçirmesi · 2026-12-15
+| Karar | Sonuç |
+|---|---|
+| K-001 Ay | Gözden geçirildi, değişmedi. |
+| K-002 | Değişti → K-030. |
+| K-003 3–4 bölge | Değişmedi. Moon Trek ölçüt sayıları Faz 4'ten önce alınacak. |
+| K-004 Bölgeler | Değişmedi. LPSC 2026 bildirisi 9 aday bölgeyi doğruladı, 4 bölgemiz listede. İfade "Artemis aday iniş bölgeleri" olarak kullanılacak (iniş görevi Artemis IV'e kaymış olabilir, Phys.org Mart 2026; NASA'dan teyit edilmedi). |
+| K-005 Hikâye | Değişmedi; K-031 eklendi. |
+| K-006 Kaynaklar | Değişmedi (A + C): yeni kaynaklar eklendi; 1 km reaktör kuralı NASA kaynaklı oldu; kütle dengesi K-032. |
+| K-007 Serbest kart | yok |
+
+> Numara notu: Faz 1 gözden geçirmesi sırasında takım K-014–K-029'u Faz 3–4 kararları için kullandı; gözden geçirme kararları bu yüzden K-030–K-032 olarak yazıldı.
+> Numara notu 2: Faz 5 kararları başka bilgisayarda K-030–K-042 diye yazılmıştı; birleştirmede (15.12) takımın K-030–K-033'üyle çakışmasın diye K-034–K-046 olarak kaydırıldı.
 
 ## Veri kaynakları
 | Kaynak | Bağlantı | Alındığı tarih | Oyunda nerede |
 |---|---|---|---|
 | NASA RELEASE24-136 · Artemis III aday bölgeleri (28 Eki 2024) | https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/ | 2026-12-15 | Bölge listesi (K-004) |
-| NASA kütle dengesi (kit tablosu) | teyit bekliyor · aday: https://ntrs.nasa.gov/citations/20230013896 (AIAA ASCEND 2023, BVAD 2022'ye dayanır; PDF metni okunamadı, 1,76 yiyecek eşleşmedi) | 2026-12-15 | Günlük O2, su, yiyecek, CO2 tüketimi · ekranda "Oyun" rozeti |
-| NTRS 20220004670 · A Deployable 40 kWe Lunar FSP Concept (NETS-2022) | https://ntrs.nasa.gov/citations/20220004670 | 2026-12-15 | Reaktör "en az 1 km" uzakta (çalışma varsayımı) → oyunda 3 kare |
+| NASA kütle dengesi (kit tablosu) | yerini K-032 aldı | 2026-12-15 | — |
+| NASA BVAD · NASA/TP-2015-218570 (REV2, Şub 2022) | https://ntrs.nasa.gov/citations/20210024855 | 2026-12-15 | Günlük O2, CO2, su, yiyecek (K-032) |
+| Frontiers in Space Technologies 2025 · ISS yaşam destek değerlendirmesi (BVAD 2018 sayıları) | https://www.frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full | 2026-12-15 | K-032 sayılarının okunduğu yer |
+| LPSC 2026 · Artemis III Site Selection Update (13 → 9) | https://www.hou.usra.edu/meetings/lpsc2026/pdf/1901.pdf | 2026-12-15 | Bölge listesi doğrulaması (K-004) |
+| NASA 40 kW FSP konsept makalesi (NTRS 20220004670) | https://ntrs.nasa.gov/citations/20220004670 | 2026-12-15 | Reaktör 1 km kabloyla habitattan uzakta |
+| NASA Lunar Reactor-1 çağrısı (ANS haberi, Kas 2026) | https://www.ans.org/news/article-8617/nasa-solicits-lunar-reactor-proposals/ | 2026-12-15 | 1 km'de yılda en fazla 5 rem |
+| NASA OIG IG-15-023 ve IG-18-016 | https://oig.nasa.gov/wp-content/uploads/2024/02/ig-15-023.pdf | 2026-12-15 | İkmal gecikmesi (K-031) |
 | NASA · ISS su geri kazanımı %98 | https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/ | 2026-12-15 | Su geri kazanım yapısı |
 | NTRS 20205008303 · Kutup suyuyla Ay ISRU | https://ntrs.nasa.gov/citations/20205008303 | 2026-12-15 | Su rafinerisi, elektroliz, kapalı döngü, ISRU güç yükü |
 | NASA Moon Facts (29 günlük döngü) | https://science.nasa.gov/moon/facts/ | 2026-12-15 | Gece-gündüz, güneş paneli/batarya |
 | NTRS 20150001237 · RadWorks fırtına sığınakları | https://ntrs.nasa.gov/citations/20150001237 | 2026-12-15 | Güneş patlaması, radyasyon sığınağı |
-| NASA Fission Surface Power (40 kW sınıfı) | https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/ | 2026-12-15 | Reaktör (1 km kuralı: NTRS 20220004670) |
+| NASA Fission Surface Power (40 kW sınıfı) | https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/ | 2026-12-15 | Reaktör (1 km kuralı: aşağıdaki FSP makalesi ve LR-1 çağrısı) |
 | NASA Building the Moon Base (PDF) | https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf | 2026-12-15 | Fisyon gücü uzun gecede, üs fazları |
 | LPI Apollo 12 (535 ft ≈ 163 m) + NTRS 20120008741 | https://www.lpi.usra.edu/lunar/missions/apollo/apollo_12/landing_site/ | 2026-12-15 | İniş alanı uzak durur |
 | NASA LCROSS (Cabeus su buzu) | https://science.nasa.gov/mission/lcross/ | 2026-12-15 | Peak near Cabeus B bölgesinin buz notu |
@@ -64,11 +87,14 @@
 **Faktör grupları:** yaşamsal (1–3) · çevresel (4–5) · yapısal (6–7) · bölge (8).
 **Arazi ölçütü:** eğim, aydınlanma, buz olasılığı, iri kaya sayısı, düz alan (en fazla 5 sayı, kaynak adıyla).
 
-**Veri kopyası:** Bütün gerçek veriler `src/data/nasa-snapshot.js` içinde (source, url, fetchedAt, license, verified). Ekranda "KAYITLI · 15.12.2026" etiketi; canlı istek yok. `verified: false` olan sayı (mürettebat tüketimi) "Oyun" rozetiyle çıkar.
+**Veri kopyası:** Bütün gerçek veriler `src/data/nasa-snapshot.js` içinde (source, url, fetchedAt, license, verified). Ekranda "KAYITLI · 15.12.2026" etiketi; canlı istek yok. `verified: false` olan bir kayıt "Oyun" rozetiyle çıkar (şu an mürettebat tüketimi BVAD ile doğrulandı, K-032).
 
 ## Notlar
-- 2026-12-15 · Denetim · Kit ile proje karşılaştırıldı; yarışma sitesi deposundaki (`../githubreposu`, earthbasespace/hackathon) kit dosyaları bizimkiyle birebir aynı. Sitenin faz anlatımındaki ek "bitti sayılır" maddeleri uygulandı: kapı kuralı (K-038), sağ tıkla vazgeç, model inceleme sayfası (K-042).
-- 2026-12-15 · `gh` 2.106.1 winget ile kuruldu (kullanıcı kapsamı). GitHub girişi (`gh auth login`) Faz 7'de kullanıcı yapacak.
-- 2026-12-15 · Açık: Tripo kredi sınırı kararı 3D ekibinde (K-015); kit "takım sınır seçer, günlüğe yazılır" diyor, karar gelince buraya yazılacak.
 - 2026-12-15 · Faz 0 · Tripo girişi yapıldı (bölge: ov). `tripo balance`: 0 kredi (0.00 USD). Kredi yüklenince güncellenecek.
 - 2026-12-15 · Faz 3 öncesi · İkinci bilgisayarda Tripo girişi yapıldı (bölge: ov). `tripo doctor` ok. `tripo balance`: 1000 kredi (10.00 USD), 0 donmuş. Zorunlu 24 + 4 astronot için kit tahmini en az ~20 $; kalan kredi Faz 3'te kartla konuşulacak.
+- 2026-12-15 · Faz 4 · K-032 koda uygulandı (seçenek A · hepsi BVAD): `balance.js` `CREW_DAILY` = O2 0,82 · su 4,35 (toplam) · yiyecek 1,51. 20/20 test geçti; 10 günlük senaryoda puan 95,4, en düşük su 27,3 kg. Yiyecek ve O2 biraz kolaylaştı, su belirgin sıkılaştı.
+- 2026-12-15 · Faz 4 · K-031 koda uygulandı (seçenek A · 2 gün gecikme): `RESUPPLY` = planlanan gün 5, varış 7, uyarı 4. günden. Seçenekler ölçüldü: 7. gün → en düşük su 14,7 kg; 8. gün → 2,3 kg (reddedildi, hata payı yok); ikmal hiç gelmezse puan 100 (K-013 formülünün yan etkisi, değiştirilmedi). 21/21 test geçti, puan 95,4.
+- 2026-12-15 · Faz 5 · Denetim · Kit ile proje karşılaştırıldı; yarışma sitesi deposundaki (`../githubreposu`, earthbasespace/hackathon) kit dosyaları bizimkiyle birebir aynı. Sitenin faz anlatımındaki ek "bitti sayılır" maddeleri uygulandı: kapı kuralı (K-042), sağ tıkla vazgeç, model inceleme sayfası (K-046).
+- 2026-12-15 · Faz 5 · Birleştirme: takımın uzak depodaki işi (K-030–K-033, BVAD, ikmal gecikmesi, kredi planı, kapsül üs) yerel Faz 5 işiyle birleştirildi. Mürettebat tüketimi `src/data` kopyasında BVAD'e çevrildi (ekranda NASA rozeti); ikmal gecikmesi olay şeridine ve "Sıradaki işler"e bağlandı. 22/22 test geçti.
+- 2026-12-15 · `gh` 2.106.1 winget ile kuruldu (kullanıcı kapsamı). GitHub girişi (`gh auth login`) Faz 7'de kullanıcı yapacak.
+- 2026-12-15 · Açık: Tripo kredi sınırı için `kredi-plani.md` önerisi var (en fazla 20 USD, 18 Tripo modeli); takım onayı bekleniyor, onaylanınca karar olarak yazılacak.

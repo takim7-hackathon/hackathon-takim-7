@@ -84,7 +84,7 @@ export function daySummaryHtml(report, state) {
   if (d.events.includes('longNight')) eventNotes.push('Uzun gece: güneş enerjisi yok, güç reaktör ve bataryadan geldi.');
   if (d.powerFactor < 0.999) eventNotes.push(`Enerji açığı: üretim ×${num(d.powerFactor, 2)} kısıldı.`);
   const resupply = report.resupply && report.resupply.added
-    ? `<div class="modal-note">İniş alanı çalışıyor: 5. gün ikmali geldi — +${num(report.resupply.added.o2)} kg O2, +${num(report.resupply.added.water)} kg su, +${num(report.resupply.added.food)} kg yiyecek. Az ikmal puanı bu miktar kadar azalır.</div>`
+    ? `<div class="modal-note">İniş alanı çalışıyor: gecikmeli ikmal geldi — +${num(report.resupply.added.o2)} kg O2, +${num(report.resupply.added.water)} kg su, +${num(report.resupply.added.food)} kg yiyecek. Az ikmal puanı bu miktar kadar azalır.</div>`
     : '';
 
   return `

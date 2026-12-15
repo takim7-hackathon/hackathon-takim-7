@@ -229,7 +229,7 @@ export function endDay(state) {
   next.hoursLeft = GAME.dayHours;
   for (const s of next.structures) s.usesToday = 0;
 
-  // İkmal: 5. gün başında iniş alanı çalışıyorsa gelir; depoya sığan kadar eklenir
+  // İkmal (K-031): gecikmeli varış gününün başında (RESUPPLY.day) iniş alanı çalışıyorsa gelir; depoya sığan kadar eklenir
   if (next.day === RESUPPLY.day) {
     const op = computeOperational(next.structures);
     const padActive = next.structures.some((s) => s.type === 'landing-pad' && op.has(s.uid));

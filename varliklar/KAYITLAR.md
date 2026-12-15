@@ -10,7 +10,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 5. Aşağıdaki tabloda satır doldurulur. Hedef: model başına ~25 bin üçgen. Sahne sınırı aşan modeli konsolda uyarır.
 
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
-7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-038); model farklı yöne bakıyorsa kayıtta not düş.
+7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
 **Harcanan kredi:** 0 (henüz üretim yok) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —

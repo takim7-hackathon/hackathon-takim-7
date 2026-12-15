@@ -2,7 +2,7 @@
 
 > Bu dosya ekranı yeniden tasarlayacak kişi içindir. Kodu kod editörü ekibi bağlar; sen **ne görüneceğini ve nasıl duracağını** tasarlarsın.
 > Şu anki ekran çalışan bir **taslaktır**, son hali değildir. Aşağıdaki her öğe kitte (`kit/2-GOREV-VE-CEKIRDEK.md` §6, `kit/3-FAZLAR.md` Faz 5) zorunlu ya da karar günlüğünde seçilmiştir; tasarımda **yerini ve görünüşünü** değiştirebilirsin, **kaldırmadan önce** takıma sor (karar günlüğüne yazılır).
-> Son güncelleme: 15.12.2026 · ilgili kararlar: K-030–K-041 (`karar-gunlugu.md`).
+> Son güncelleme: 15.12.2026 · ilgili kararlar: K-034–K-045 (`karar-gunlugu.md`).
 
 ## 1. Kesin kurallar (kit, değişmez)
 
@@ -21,11 +21,11 @@
 
 ## 2. Ekranlar ve içerikleri
 
-### 2.1 Ana menü (K-030: seçenek A, "Açılışı izle" yok)
+### 2.1 Ana menü (K-034: seçenek A, "Açılışı izle" yok)
 - **Göreve başla** · **Devam et** (kayıt varsa, "Gün X/10") · **Bilgi ve kaynaklar** · **Ayarlar**
 - **Bölge seçimi:** 4 kart (Slater Plain, Malapert Massif, Nobile Rim 1, Peak near Cabeus B). Her kartta ad, kısa tanım, rozet ("Başlangıç", "Güneşli sırt"...) ve **4 kademeli çubuk:** Güneş, Su erişimi, Isı ihtiyacı, Risk. Çubuklar oyun çarpanlarından türetilir, "Oyun" notu gerekir.
 - KAYITLI etiketi ve "yüzdeler oyun puanıdır" notu.
-- Açılış sahnesi **yok** (K-031). Logo/arka plan görseli serbest (NASA görseli kullanma).
+- Açılış sahnesi **yok** (K-035). Logo/arka plan görseli serbest (NASA görseli kullanma).
 
 ### 2.2 Oyun ekranı
 | Bölge | İçerik |
@@ -40,20 +40,20 @@
 | Gün sonu sorusu | Kalan saat ≤2 ya da işler bitince: "Kalan N saat: isteğe bağlı iş yap ya da günü bitir." |
 
 ### 2.3 Pencereler (modal)
-- **Gün sonu özeti** (K-034): en fazla 5 sayı (oksijen, su, yiyecek net; enerji kapsama %; moral değişimi), NASA/Oyun rozetli; olay ve ikmal notu. Ayarlardaki "Gün sonunda duraklat" kapalıysa çıkmaz.
+- **Gün sonu özeti** (K-038): en fazla 5 sayı (oksijen, su, yiyecek net; enerji kapsama %; moral değişimi), NASA/Oyun rozetli; olay ve ikmal notu. Ayarlardaki "Gün sonunda duraklat" kapalıysa çıkmaz.
 - **Oyun sonu raporu:** başarı %, 5 bileşenli puan dökümü, "Zorunlu 24'ten X yapı", eksik yapılar ve kaybettirdiği puan, erken bittiyse neden; **Tekrar dene** ve **Ana menü**.
-- **Bilgi ve kaynaklar** (K-036): "Hangi veriyi neden kullandık" + veri kayıtları listesi (kaynak, bağlantı, tarih, lisans). Faz 7'deki tek sayfanın oyun içi karşılığı.
+- **Bilgi ve kaynaklar** (K-040): "Hangi veriyi neden kullandık" + veri kayıtları listesi (kaynak, bağlantı, tarih, lisans). Faz 7'deki tek sayfanın oyun içi karşılığı.
 - **Ayarlar:** "Gün sonunda duraklat" anahtarı · "Kaydı sil" (onay ister) · veri durumu.
 - **Kırılım:** göstergeye tıklayınca (yukarıda).
 
 ## 3. 3B saha (şu an küçük; büyütülecek)
 - Takım notu: 3B alan **büyütülecek**; kit arazi ilkesi gereği zemin **gerçek bir Ay bölgesi** (NASA Artemis III aday bölgesi) olmalı, uydurma arazi yok. Zemin dokusu/yükseklik verisi eklenirse kaynağı yazılır.
-- Mini harita **yok** (K-032).
+- Mini harita **yok** (K-036).
 - Ghost (yerleştirme önizlemesi): geçerli kare **yeşil**, geçersiz **kırmızı** (kit: kırmızı **taralı** isteniyor; tarama deseni tasarımda eklenebilir).
 - Bağlı olmayan yapı **gri**; inşaattaki yapı yarı saydam; seçili yapının altında halka.
-- Her yapının **kapısı** var (sarı işaret). Kapı koridora/yola bakmalı (kapı kuralı K-038). Gerçek modeller gelince kapı modelin kapısıyla hizalanmalı.
+- Her yapının **kapısı** var (sarı işaret). Kapı koridora/yola bakmalı (kapı kuralı K-042). Gerçek modeller gelince kapı modelin kapısıyla hizalanmalı.
 - Yapı etiketi: ad + verim % (ya da "5 sa" inşaat, "bağsız") + gerekirse ⚠ uyarı.
-- Canlılık (K-037): güneş ışığı bölgeye göre, uzun gecede karanlık, yapı pencere ışıkları, iniş alanında toz. Duman eklenmedi (tasarımda düşünülebilir).
+- Canlılık (K-041): güneş ışığı bölgeye göre, uzun gecede karanlık, yapı pencere ışıkları, iniş alanında toz. Duman eklenmedi (tasarımda düşünülebilir).
 - Kontroller: sol tık seç/yerleştir, sürükle döndür, tekerlek yakınlaştır, **sağ tık vazgeç**, sağ tık sürükle kaydır, Esc iptal. Bu ipucu ekranda görünmeli.
 - Mürettebat: 4 astronot modeli sahanın kenarında duruyor (yürümez, K-019 B).
 

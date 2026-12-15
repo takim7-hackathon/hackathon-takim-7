@@ -2,19 +2,21 @@ import structuresData from '../content/structures.json';
 import crewData from '../content/crew.json';
 import {
   STRUCTURES, GAME, REGIONS, MISSIONS, EVENTS, SIZE_HOURS, CREW_DAILY, WATER_RECOVERY_RATIO,
-  REGION_TIERS, regionRisk, CREW_DAILY_VERIFIED,
+  REGION_TIERS, regionRisk, CREW_DAILY_VERIFIED, RESUPPLY,
 } from '../sim/balance.js';
 import { dataStatusLabel } from '../data/nasa-snapshot.js';
 
-// Mürettebat tüketim sayıları birincil kaynakta doğrulanana kadar "Oyun" rozeti (altın kural 2).
+// Mürettebat tüketimi: kaynak kaydı doğrulandıysa NASA, değilse "Oyun" rozeti (altın kural 2).
 export const CREW_TAG = CREW_DAILY_VERIFIED ? 'NASA' : 'Oyun';
 export const DATA_LABEL = dataStatusLabel();
 export function dataChip() {
   return `<span class="data-chip" title="Gerçek veriler src/data içindeki kopyadan gelir; canlı istek yok.">${DATA_LABEL}</span>`;
 }
 import {
-  computeOperational, computeDailyRates, eventWarnings, computeScore, maxCount,
+  computeOperational, computeDailyRates, eventWarnings, resupplyWarning, computeScore, maxCount,
 } from '../sim/index.js';
+
+const RESUPPLY_TEXT = `+${RESUPPLY.o2} O2, +${RESUPPLY.water} su, +${RESUPPLY.food} yiyecek`;
 
 export const CATS = structuresData.categories;
 export const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
@@ -113,7 +115,7 @@ export function effectLines(type) {
   }
   if (spec.connector) lines.push({ label: 'Bağlantı', value: 'Düğüm — komşularını bağlar' });
   if (spec.special === 'cooling') lines.push({ label: 'Soğutma', value: 'Isı cezası yarıya iner' });
-  if (type === 'landing-pad') lines.push({ label: 'İkmal', value: '5. gün başında +10 O2, +25 su, +20 yiyecek' });
+  if (type === 'landing-pad') lines.push({ label: 'İkmal', value: `${RESUPPLY.day}. gün başında ${RESUPPLY_TEXT}` });
   return lines;
 }
 
@@ -138,7 +140,7 @@ function affectedNames(state, eventId, op) {
 export function eventEntries(state) {
   const op = computeOperational(state.structures);
   const shelter = state.structures.some((s) => s.type === 'radiation-shelter' && op.has(s.uid));
-  return eventWarnings(state.day).map((w) => {
+  const entries = eventWarnings(state.day).map((w) => {
     if (w.id === 'solarStorm') {
       const detail = w.active
         ? (shelter ? 'Radyasyon sığınağı koruyor: etki yok.' : 'Sığınak yok: üretim ×0,75, moral −15.')
@@ -150,6 +152,19 @@ export function eventEntries(state) {
       : 'Güneş enerjisi kesilecek; reaktör ve bataryayı hazırla.';
     return { id: w.id, affected: affectedNames(state, w.id, op), tone: w.active ? 'night' : 'warn', pill: w.active ? `${EVENTS.longNight.name} sürüyor (${w.dayOfEvent}/${w.duration})` : `${EVENTS.longNight.name} · ${w.daysLeft} gün sonra`, detail };
   });
+  // İkmal gecikmesi (K-031): "İkmal gemisi gecikti, yeni varış N. gün"
+  const r = resupplyWarning(state.day);
+  if (r) {
+    const pad = state.structures.some((s) => s.type === 'landing-pad' && op.has(s.uid));
+    entries.push({
+      id: 'resupply',
+      affected: 'İniş alanı (çalışıyor olmalı)',
+      tone: 'warn',
+      pill: r.arrived ? 'İkmal bugün' : `İkmal gecikti · ${r.daysLeft} gün sonra`,
+      detail: `Planlanan ${r.plannedDay}. gün yerine ${r.arrivalDay}. gün (${r.delayDays} gün gecikme). ${pad ? 'İniş alanı hazır.' : 'İniş alanı çalışmıyorsa ikmal inemez.'}`,
+    });
+  }
+  return entries;
 }
 
 // "Sıradaki işler" listesi (yönlendirme B): duruma göre kısa öneriler
@@ -168,13 +183,13 @@ export function guidance(state) {
     });
   }
   if (!exists('reactor')) items.push({ text: 'Reaktör kur (2 gün inşaat): 140 kWh/gün; uzun gecede güneş kesilince tek güç kaynağı.' });
-  if (!exists('corridor') && !exists('central-hub')) items.push({ text: 'Koridor kur: basınçlı modüller koridora/hava kilidine komşu olmadan çalışmaz.' });
+  if (!exists('corridor') && !exists('central-hub')) items.push({ text: 'Koridor kur: basınçlı modüllerin kapısı koridora/hava kilidine bakmadan çalışmaz.' });
   if (!exists('road')) items.push({ text: 'Yol kur: reaktör, iniş alanı ve dış yapılar yola/röleye komşu olmalı.' });
   if (!exists('life-support')) items.push({ text: 'Yaşam desteği kur: günde 4 kg oksijen üretir, su ve 22 kWh harcar.' });
   if (!exists('water-recovery')) items.push({ text: 'Su geri kazanım kur: kullanılan suyun %98’ini geri verir.' });
-  if (!exists('greenhouse')) items.push({ text: 'Sera kur: günde 6 kg yiyecek üretir; mürettebat 7,04 kg tüketir.' });
+  if (!exists('greenhouse')) items.push({ text: `Sera kur: günde 6 kg yiyecek üretir; mürettebat ${num(GAME.crew * CREW_DAILY.food)} kg tüketir.` });
   if (!exists('water-refinery') && state.day >= 3) items.push({ text: 'Su rafinerisi kur (2 gün inşaat): 4. günde açılır, buzlu regolitten su çıkarır.' });
-  if (!has('landing-pad') && state.day < 5) items.push({ text: 'İniş alanı kur: 5. gün başında çalışıyorsa ikmal gelir (10 O2, 25 su, 20 yiyecek).' });
+  if (!has('landing-pad') && state.day < RESUPPLY.day) items.push({ text: `İniş alanı kur: ikmal gemisi gecikmeli, ${RESUPPLY.day}. gün başında çalışıyorsa iner (${RESUPPLY_TEXT}).` });
   if (state.hoursLeft <= 2) items.push({ text: `Kalan ${state.hoursLeft} saat: isteğe bağlı iş yap ya da “Günü bitir”.` });
 
   return items.filter((i) => i.text).slice(0, 5);

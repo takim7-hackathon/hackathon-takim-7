@@ -2,7 +2,7 @@ import { RECORDS } from '../data/nasa-snapshot.js';
 
 // Oyun dengesiyle ilgili TÜM sayılar burada (CLAUDE.md kural 3).
 // "Oyun" işaretli değerler örnek oyun değeridir; ekranda "Oyun" rozetiyle gösterilir.
-// Kitteki NASA kütle dengesi (birincil bağlantı teyit bekliyor) ayrıca işaretlendi.
+// Mürettebat tüketimi NASA BVAD'den (K-032), src/data kopyası üzerinden.
 
 export const GAME = {
   totalDays: 10, // K-009 · Oyun
@@ -14,8 +14,8 @@ export const GAME = {
   mandatoryCount: 24, // K-008, K-011 · Oyun
 };
 
-// kg/kişi/gün · kitteki NASA kütle dengesi; değer src/data kopyasından gelir
-// (birincil bağlantı teyit bekliyor; verified=false iken ekranda Oyun rozeti)
+// kg/kişi/gün · NASA BVAD (NASA/TP-2015-218570/REV2; K-032). Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız.
+// Değer src/data kopyasından gelir. CO2 (1,04 kg/kişi/gün) şimdilik simülasyonda kullanılmıyor.
 const crew = RECORDS.crewDaily.values;
 export const CREW_DAILY = { o2: crew.o2, water: crew.water, food: crew.food };
 export const CREW_DAILY_VERIFIED = RECORDS.crewDaily.verified;
@@ -102,8 +102,10 @@ export const MISSIONS = {
   oxygen: { name: 'Oksijen takviyesi', structure: 'life-support', hours: 3, energy: 8, gain: { o2: 1.5 } },
 };
 
-// İkmal: 5. gün başında iniş alanı çalışıyorsa gelir (Oyun). Az ikmal puanı harcanan ikmalle düşer.
-export const RESUPPLY = { day: 5, o2: 10, water: 25, food: 20, penaltyKg: 120 };
+// İkmal (K-031): ikmal gemisi planlanan 5. gün yerine 2 gün gecikmeyle 7. gün başında gelir, iniş alanı çalışıyorsa.
+// Gecikme süresi Oyun değeridir (gerçek ISS ikmal gecikmeleri aylarca sürdü: NASA OIG IG-15-023).
+// Uyarı warnFromDay'de başlar. Az ikmal puanı harcanan ikmalle düşer.
+export const RESUPPLY = { plannedDay: 5, day: 7, warnFromDay: 4, o2: 10, water: 25, food: 20, penaltyKg: 120 };
 
 // Gün sonu önerisi (K-018)
 export const END_DAY_PROMPT = { hoursLeft: 2, supplyRatio: 0.8 };
