@@ -8,6 +8,12 @@
 | K-005 | 2026-12-15 | 1 | Kısa hikâye | A · "İlk kalıcı üs" | 2030'ların sonu, Artemis sonrası güney kutbunda ilk kalıcı üs; ekip 4 adaydan birini seçer, su buzundan su ve oksijen üretir, uzun geceyi atlatır. Kapalı döngü ilkesine uyar. |
 | K-006 | 2026-12-15 | 1 | Kaynak seçimi | A · 8 kaynak + TÜBİTAK UZAY | Her faktör grubundan en az bir veri ve bölge karşılaştırması için Moon Trek. Liste aşağıda. |
 | K-007 | 2026-12-15 | 1 | Serbest kart | yok | Değişiklik istenmedi. |
+| K-008 | 2026-12-15 | 2 | Seviye | A · Zorunlu 24 yapı | 10 güne rahat sığar, Tripo kredisi en az (~20 $). Bağımlılık: aşınma/bakım ve ekskavatör/dozer kapasite kartları atlanır (yalnız üst seviye). |
+| K-009 | 2026-12-15 | 2 | Simülasyon süresi | A · 10 gün | Daha zor ve gergin; zorunlu 24 sığar. Not: gerçek Ay gecesi ~14 gün, "uzun gece" olayı oyunda kısaltılmış süreyle gösterilecek (Oyun değeri). |
+| K-010 | 2026-12-15 | 2 | Mürettebat | A · 4 kişi | Artemis ekip büyüklüğüne yakın; kaynak dengesi anlamlı. Tripo'da 4 astronot modeli (~+4–6 $). |
+| K-011 | 2026-12-15 | 2 | Yapı listesi | A · Kitteki zorunlu 24, değişiklik yok | Kapalı döngü zincirini (buz → su → elektroliz → oksijen) kapsıyor. 15 NASA, 9 Oyun etiketi. |
+| K-012 | 2026-12-15 | 2 | Bağlanma, komşuluk, mesafe | A · Kitteki gibi | Koridor/hava kilidiyle bağlanma (bağsız modül gri, çalışmaz; NASA). Komşuluk tablosu kitteki 7 satır (±%20, Oyun; temiz/kirli ilkesi NASA). Reaktör ve iniş alanı yaşam alanından en az 3 kare (Oyun; 1 km reaktör bilgisi teyit bekliyor, Apollo 12 ~160 m NASA). |
+| K-013 | 2026-12-15 | 2 | Başarı formülü ve kaybetme koşulu | A · Kitteki örnek formül | Yaşam desteği %30 + yapı tamamlama (kurulan/24) %30 + mürettebat kapasitesi %15 + enerji dengesi %15 + az ikmal %10; hedef süre sonunda %80. Oksijen, su ya da gıda sıfırlanırsa oyun erken biter (başarısız). Yüzdeler oyun puanıdır. |
 
 ## Veri kaynakları
 | Kaynak | Bağlantı | Alındığı tarih | Oyunda nerede |

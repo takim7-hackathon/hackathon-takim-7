@@ -1,0 +1,111 @@
+# Oyun Kuralları (Faz 2 çıktısı)
+
+Kaynak: `kit/2-GOREV-VE-CEKIRDEK.md` §5 ve `karar-gunlugu.md` (K-001–K-013).
+Her kuralın türü ayrı sütunda: **NASA** = gerçek veri/kaynaklı kural, **Oyun** = takımın oyun değeri.
+Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
+
+## 1. Çerçeve
+
+| Kural | Değer | Türü | Kaynak / karar |
+|---|---|---|---|
+| Gezegen | Ay | NASA | K-001 · Artemis aday bölgeleri |
+| Bölgeler | Malapert Massif, Nobile Rim 1, Slater Plain, Peak near Cabeus B · başlangıç: Slater Plain | NASA | K-004 · NASA Artemis III adayları |
+| Hikâye | "İlk kalıcı üs": 4 adaydan birini seç, buz → su → oksijen üret, uzun geceyi atlat | Oyun | K-005 |
+| Süre | 10 gün (zor) | Oyun | K-009 · gerçek Ay gecesi ~14 gün; oyunda kısaltılmış "uzun gece" olayı Faz 4'te |
+| Mürettebat | 4 kişi | Oyun | K-010 · Artemis ekip büyüklüğüne yakın |
+| Seviye | Zorunlu 24 yapı | Oyun | K-008 · jüri zorunlu 24'e bakar |
+
+## 2. Günlük denge
+
+| Kural | Değer / açıklama | Türü | Kaynak / not |
+|---|---|---|---|
+| Günlük akış | Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir | Oyun | Çekirdek kural 2. Dengede kullanılan tüketim sayıları Faz 4'te NASA kütle dengesi tablosuyla; tablo teyit bekliyor, bulunana kadar "Oyun" rozetiyle |
+| Sıfır kaynağı | Biri sıfıra inerse başarı yüzdesi hızla düşer; oksijen/su/gıda sıfırlanırsa oyun erken biter | Oyun | K-013 |
+| Su geri kazanımı | %98 | NASA | NASA · ISS su geri kazanımı (`arastirma.md`) |
+| Kapalı döngü | Buz → su rafinerisi → su → elektroliz → oksijen → yaşam desteği → su geri kazanım | NASA | NTRS 20150001237 / 20205008303 zinciri (`arastirma.md`) |
+| Moral | 0–100. Uyku/özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür | Oyun | Çekirdek kural 6 |
+
+## 3. İnşaat ve zaman
+
+| Kural | Değer | Türü | Kaynak / not |
+|---|---|---|---|
+| Tur | 1 tur = 1 gün = 24 saat. Kısa inşaatlar aynı gün içinde sırayla biter | Oyun | Kit §5 |
+| Kuyruk | Yapı inşaat kuyruğuna girer; süre dolunca çalışır. İnşaat sırasında yer kaplar, çalışmaz | Oyun | Kit §5 |
+| Kapasite | Aynı anda en fazla 2 inşaat | Oyun | Kit §5 · zorunlu 24 toplam ~18 inşaat-günü; 2 inşaatla 10 günde ~9. günde biter (denge testi Faz 4) |
+| Açılma günü 1 | İniş alanı, reaktör, koridor, hava kilidi, yaşam desteği, uyku alanı, yol | Oyun | Kit §5 tablosu |
+| Açılma günü 2 | Batarya, elektrik rölesi, su geri kazanım, mutfak ve gıda deposu, hijyen ve egzersiz, kargo deposu, merkez yapı | Oyun | Kit §5 tablosu |
+| Açılma günü 3 | Sera, revir, sıvı deposu, araç park, rover garajı, soğutma, radyasyon sığınağı, bilim istasyonu | Oyun | Kit §5 tablosu |
+| Açılma günü 4 | Su rafinerisi, menzil genişletici (üst seviyedeki yapılar bu oyunda yok, K-008) | Oyun | Kit §5 tablosu |
+| Yapım: 2 saat | Koridor, yol, araç park | Oyun | Kit §5 |
+| Yapım: 6 saat | Hava kilidi, elektrik rölesi, kargo deposu, sıvı deposu | Oyun | Kit §5 |
+| Yapım: 12 saat | Batarya, su geri kazanım, hijyen ve egzersiz, soğutma, menzil genişletici | Oyun | Kit §5 |
+| Yapım: 1 gün | Yaşam desteği, uyku alanı, mutfak ve gıda deposu, revir, sera, iniş alanı, rover garajı, merkez yapı, bilim istasyonu, radyasyon sığınağı | Oyun | Kit §5 |
+| Yapım: 2 gün | Reaktör, su rafinerisi | Oyun | Kit §5 |
+
+## 4. Bağlanma, komşuluk, mesafe (K-012)
+
+| Kural | Değer / açıklama | Türü | Kaynak / not |
+|---|---|---|---|
+| Bağlan ya da çalışma | Modüller koridor ya da hava kilidiyle bağlanır. Bağlı olmayan modül gri görünür ve çalışmaz | NASA | Modüller düğüm ve hava kilidiyle bağlanır; üs tek küme olmak zorunda değildir |
+| Komşuluk etkisi | Yan yana gelen modüller birbirinin verimini değiştirir, ±%20 | Oyun | Aşağıdaki 7 satır; temiz/kirli alan ilkesi NASA (NextSTEP) |
+| Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | Oyun | NASA'da fisyon reaktörü habitattan ~1 km bilgisi teyit bekliyor; oyun ölçeği 3 kare |
+| İniş alanı mesafesi | İniş alanı yaşam alanından uzakta | NASA | Apollo 12 inişinde savrulan toz/taş ~160 m ötedeki Surveyor 3'ü aşındırdı |
+
+Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/gıda deposu, bilim · kirli alan: hijyen, egzersiz):
+
+| Yan yana | Etki |
+|---|---|
+| mutfak ve gıda deposu + uyku alanı | + |
+| mutfak ve gıda deposu + bilim istasyonu | + |
+| sera + su geri kazanım | + |
+| sera + mutfak ve gıda deposu | + |
+| mutfak + hijyen/egzersiz | − |
+| uyku alanı + hijyen/egzersiz | − |
+| güç (reaktör) + uyku alanı | − (mesafe kuralıyla uyumlu) |
+
+## 5. Adet, sökme, taşıma, yön
+
+| Kural | Değer | Türü |
+|---|---|---|
+| Adet sınırı | Koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar | Oyun |
+| Sökme | Yapım süresinin dörtte biri sürer. Sökülen yapının malzemesinin %50'si geri gelir; yeniden kurmak için gereken malzeme yarıya iner | Oyun |
+| Taşıma | Yapım süresinin yarısı sürer | Oyun |
+| Yön | Yapı 90 derece döner, süre almaz | Oyun |
+
+## 6. Bölge etkileri
+
+| Kural | Değer / açıklama | Türü | Kaynak / not |
+|---|---|---|---|
+| Bölge çarpanları | Seçilen bölge güneş verimini, su erişimini ve ısı kaybını değiştirir | NASA | Çekirdek kural 5 |
+| Güneşli sırt / krater kenarı | Güneş yüksek, su uzak; paneller güneşli sırtlara kurulur | NASA | NASA Ay üssü planı |
+| Kalıcı gölge | Buz bol, güneş yok, ısı kaybı yüksek | NASA | Cabeus su buzu: NASA LCROSS |
+| Başlangıç bölgesi | Slater Plain (düz ova, ilk oyun için kolay) | NASA | K-004 · arazi ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) Moon Trek'ten alınacak |
+
+## 7. Başarı ve oyun sonu (K-013)
+
+| Kural | Değer | Türü |
+|---|---|---|
+| Başarı formülü | Yaşam desteği (O2/su/yiyecek karşılanma) %30 + yapı tamamlama (kurulan/24 × %30) + mürettebat kapasitesi %15 + enerji dengesi %15 + az ikmal %10 | Oyun |
+| Hedef | Sürenin (10. gün) sonunda %80 | Oyun |
+| Erken bitiş (kaybetme) | Oksijen, su ya da gıda sıfırlanırsa oyun erken biter, başarısız sayılır | Oyun |
+| Oyun sonu raporu | "Zorunlu 24'ten X yapı tamamlandı", eksik yapılar ve kaybettirdiği puan; erken bitti ise ne bitti, neden | Oyun |
+| Etiket | Ekranda "yüzdeler oyun puanıdır" notu bulunur | — |
+
+## 8. Henüz seçilmedi — Faz 4 başında sorulacak
+
+Olaylar (öneri: güneş patlaması; Ay'da "uzun gece" de olur), zaman modeli, inşaat saati,
+gün sonu sorusu, görev sistemi ve görev türleri, astronot adı, faktör kuralları,
+depolama kapasitesi, gece-gündüz döngüsü, yerleştirilemez alan kartları.
+(`CLAUDE.md` kapsam sınırı + `kit/3-FAZLAR.md` Faz 4 başı eksik kart kontrolü)
+
+## 9. Karar bağımlılıkları
+
+| Seçim | Sonuç | Atlanan kartlar |
+|---|---|---|
+| K-008 · Zorunlu 24 | Üst seviye yapılar yok | Aşınma ve bakım, ekskavatör/dozer kapasite kartları (yalnız üst seviye) |
+| K-001 · Ay | Ay bölgeleri ve verisi; uzun gece olayı sorulacak | Toz fırtınası olayı isteğe bağlı (Ay'da zayıf) |
+| Görev sistemi C olmazsa | Astronot hareketi kartı Faz 3'te sorulmaz | Astronot hareketi (model duran kalır) |
+| Zaman modeli A seçilirse | "Günü bitir" düğmesi; zaman kendiliğinden akmaz | 1x / 2x hız ayarı |
+| İnşaat saati A seçilirse | İnşaat yalnız kuyrukta ilerler | Başlatma, taşıma, sökme saat değerleri |
+
+Kaynak: `kit/2-GOREV-VE-CEKIRDEK.md` §12.
