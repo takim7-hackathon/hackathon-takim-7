@@ -4,7 +4,7 @@ import { loadEntry } from './models.js';
 
 // Faz 3 birleştirme vitrini: 24 yapı kategori satırlarında, 4 astronot son satırda.
 // Yerleşim kuralları (kare, mesafe) Faz 4'te; burada yalnızca modeller yan yana.
-const SPACING = 3.4;
+const SPACING = 4.3;
 
 // Geçici blok etiketi soluk, yüklenemeyen kırmızı çerçeveli (index.html stilleri).
 function makeLabel(text, tag, status) {
@@ -14,7 +14,7 @@ function makeLabel(text, tag, status) {
   const badge = tag ? `<span class="badge badge-${tag.toLowerCase()}">${tag}</span>` : '';
   el.innerHTML = `${text}${badge}`;
   const label = new CSS2DObject(el);
-  label.position.set(0, 1.3, 0);
+  label.position.set(0, 2.3, 0);
   return label;
 }
 
