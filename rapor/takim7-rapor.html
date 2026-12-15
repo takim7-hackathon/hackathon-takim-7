@@ -76,7 +76,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>K-032</td><td>1 (gözden geçirme)</td><td>Kütle dengesi sayıları</td><td>A · NASA BVAD</td><td>Kit sayıları birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 kg/kişi/gün. <code>balance.js</code>'e uygulandı; 20/20 test geçti.</td></tr>
 <tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
 <tr><td>K-034</td><td>5</td><td>Ana menü</td><td>A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar</td><td>Kit önerisi; "Açılışı izle" yok.</td></tr>
-<tr><td>K-035</td><td>5</td><td>Açılış sahnesi</td><td>Olmasın</td><td>Kullanıcı kararı.</td></tr>
+<tr><td>K-035</td><td>5</td><td>Açılış sahnesi</td><td>Olmasın (<b>değişti → K-047</b>)</td><td>Eski karar; geçerli olan K-047.</td></tr>
 <tr><td>K-036</td><td>5</td><td>Mini harita</td><td>Olmasın</td><td>3B alan ileride büyütülecek.</td></tr>
 <tr><td>K-037</td><td>5</td><td>Bölge özet kartı</td><td>A · Olsun</td><td>Güneş, su erişimi, ısı ihtiyacı, risk çubukları (Oyun).</td></tr>
 <tr><td>K-038</td><td>5</td><td>Gün sonu özeti</td><td>A · En fazla 5 sayı</td><td>Rozetli; "gün sonunda duraklat" ayarı.</td></tr>
@@ -88,6 +88,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>K-044</td><td>4, 5</td><td>Serbest kart</td><td>Faz 4 atlandı · Faz 5: arayüz yeniden tasarlanacak</td><td>Kullanıcı notu.</td></tr>
 <tr><td>K-045</td><td>5</td><td>Bölge risk çubuğu</td><td>Değişti: çarpanlardan türetilir</td><td>Dayanaksız tehdit sayıları kaldırıldı.</td></tr>
 <tr><td>K-046</td><td>5</td><td>Model inceleme sayfası</td><td><code>inceleme.html</code></td><td>Site Faz 3 maddesi; oyun yine tek sayfa.</td></tr>
+<tr><td>K-047</td><td>5</td><td>Açılış sahnesi (Düzeltme Kartı)</td><td>Olsun (Esc ile geçilir)</td><td>Kullanıcı: "açılış sahnesi de olsun". K-035 yerine; menüye "Açılışı izle" geri gelir (K-034). İçerik ve süreyi takım/tasarımcı seçer.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -106,7 +107,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><th>Konu</th><th>Değer</th><th>Kaynak</th><th>Durum</th></tr>
 <tr><td>Oksijen</td><td>0,82 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
 <tr><td>CO2</td><td>1,04 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
-<tr><td>Toplam su</td><td>4,35 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı; içme suyu 2,0 kg ayrıca teyit bekliyor (o zamana kadar Oyun)</td></tr>
+<tr><td>Toplam su</td><td>4,35 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>İçme suyu 2,0 kg BVAD Rev 2'de <b>doğrulandı</b> (Tablo 3-31/4-20; etiket kararı takımda). Ama 4,35 (ve O₂ 0,82 · CO₂ 1,04 · yiyecek 1,51) BVAD Rev 2 Tablo 3-31'de görünmedi; kaynak tablo/sürüm kontrol edilecek (<code>arastirma-faz3-7.md</code> bölüm A)</td></tr>
 <tr><td>Yiyecek (ambalajsız)</td><td>1,51 kg/kişi/gün</td><td>NASA BVAD (K-032)</td><td>Doğrulandı</td></tr>
 <tr><td>Su geri kazanımı</td><td>%98</td><td>NASA · ISS su geri kazanımı</td><td>Doğrulandı</td></tr>
 <tr><td>ISRU güç yükü</td><td>Elektroliz, su çıkarma, sıvılaştırma ~20 kW</td><td>NTRS 20205008303</td><td>Doğrulandı</td></tr>
@@ -225,8 +226,10 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>Bakiye (1000 kredi ≈ 10 USD) plan için yetmiyor; ≈10 USD ek kredi yüklenmeli (kredi kararı 3D ekibinde).</li>
 <li>3D ekibinden GLB bekleniyor (planla 18 model); gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak; <code>inceleme.html</code>'de kontrol edilecek.</li>
 <li>Arayüzün nihai tasarımı arayüz tasarımcısında (<code>arayuz-rehberi.md</code>); gelince kod ekibi uygulayacak. 3B alan büyütülecek, zemin gerçek Ay bölgesi olacak.</li>
-<li>İçme suyu 2,0 kg teyidi (o zamana kadar Oyun).</li>
-<li>4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.</li>
+<li>İçme suyu 2,0 kg BVAD Rev 2'de doğrulandı; rozetin "Oyun"dan "NASA BVAD"a çevrilmesi takım kararı bekliyor. K-032'nin dört sayısının kaynak tablosu bulunmalı (bölüm A).</li>
+<li>4 bölgenin 5 ölçüt sayısı yalnızca Moon Trek'ten alınabilir (NASA duyurusu, SVS ve LPSC özetinde sayı yok); elle okunacak.</li>
+<li>Açılış sahnesi (K-047): içerik ve süre seçimi tasarımcıda; kullanılabilir doğrulanmış gerçekler <code>arastirma-faz3-7.md</code> bölüm D'de.</li>
+<li>NASA Moon Base kullanıcı rehberi PDF'i (10 MB üstü) ve kutup ISRU belgesi (bağlantı 404) okunamadı; su rafinerisi yapısı için kaynak aranacak.</li>
 <li>K-011'deki NASA/Oyun sayısı düzeltilecek (16 NASA / 8 Oyun).</li>
 </ul>
 
@@ -249,6 +252,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>15 Aralık 2026 · Faz 3: üs konsepti "Kapsül üs" seçildi (K-033, Metabolizma kapsülleri + Kahn'ın hizmet eden/edilen ayrımı); ortak model promptu <code>varliklar/ortak-prompt.md</code> dosyasına yazıldı; reaktör görseli <code>eskizler/reactor.webp</code> kaydedildi (Tripo dry-run: 110 kredi, henüz üretilmedi).</li>
 <li>15 Aralık 2026 · Kit denetimi ve Faz 5 arayüz taslağı: veri kopyası ve KAYITLI etiketi, kapı kuralı, sağ tık vazgeç, ⚠ ikonu, bölge kartı, Gerçek bilgi notları, canlılık, model inceleme sayfası; K-034–K-046 (ilk yazımda K-030–K-042); tasarımcı rehberi yazıldı; gh kuruldu (commit ce237f4).</li>
 <li>15 Aralık 2026 · Birleştirme: takımın uzak depodaki işi (Faz 1 gözden geçirmesi, BVAD, ikmal gecikmesi, kredi planı, kapsül üs) yerel Faz 5 işiyle birleştirildi; Faz 5 karar numaraları K-034–K-046'ya kaydırıldı; BVAD sayıları veri kopyasına geçti (NASA rozeti), ikmal gecikmesi arayüze bağlandı; 22 test geçiyor (commit b1560d9).</li>
+<li>15 Aralık 2026 · Açılış sahnesi kararı değişti (K-047, K-035 yerine); yeni araştırma dosyası <code>arastirma-faz3-7.md</code>: içme suyu 2,0 kg BVAD'da doğrulandı, K-032 sayıları için kaynak uyarısı, bölge sayıları Moon Trek bekliyor, reaktör 1 km/5 rem kaynağı, model referansları ve sınırları, Faz 6–7 hazırlığı.</li>
 </ul>
 
 </body>

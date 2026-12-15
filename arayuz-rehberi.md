@@ -21,11 +21,11 @@
 
 ## 2. Ekranlar ve içerikleri
 
-### 2.1 Ana menü (K-034: seçenek A, "Açılışı izle" yok)
-- **Göreve başla** · **Devam et** (kayıt varsa, "Gün X/10") · **Bilgi ve kaynaklar** · **Ayarlar**
+### 2.1 Ana menü (K-034: seçenek A; K-047 ile "Açılışı izle" geri geldi)
+- **Göreve başla** · **Devam et** (kayıt varsa, "Gün X/10") · **Açılışı izle** · **Bilgi ve kaynaklar** · **Ayarlar**
 - **Bölge seçimi:** 4 kart (Slater Plain, Malapert Massif, Nobile Rim 1, Peak near Cabeus B). Her kartta ad, kısa tanım, rozet ("Başlangıç", "Güneşli sırt"...) ve **4 kademeli çubuk:** Güneş, Su erişimi, Isı ihtiyacı, Risk. Çubuklar oyun çarpanlarından türetilir, "Oyun" notu gerekir.
 - KAYITLI etiketi ve "yüzdeler oyun puanıdır" notu.
-- Açılış sahnesi **yok** (K-035). Logo/arka plan görseli serbest (NASA görseli kullanma).
+- **Açılış sahnesi VAR (K-047, K-035 yerine):** ilk açılışta oynar, **Esc ile geçilir**, menüden "Açılışı izle" ile tekrar izlenir. Süre ve içerik tasarımcının/takımın seçimi; önerim kısa tutmak (yaklaşık 15–20 sn, bu bir öneri). Sahnede yalnız doğrulanmış gerçekler kullanılır: bkz. `arastirma-faz3-7.md` bölüm D. Logo/arka plan görseli serbest (NASA logosu/görseli kullanma).
 
 ### 2.2 Oyun ekranı
 | Bölge | İçerik |

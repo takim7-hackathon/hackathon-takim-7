@@ -35,7 +35,7 @@
 | K-032 | 2026-12-15 | 1 (gözden geçirme) | Kütle dengesi sayıları | A · NASA BVAD | Kit sayıları (O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08) birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün, NASA BVAD (Anderson ve ark. 2018; Frontiers 2025 makalesi üzerinden okundu). İçme suyu 2,0 kg teyit edilene kadar Oyun. |
 | K-033 | 2026-12-15 | 3 | Üs konsepti ve ortak model promptu | A · "Kapsül üs": Metabolizma kapsülleri (Kurokawa, Tange) + Kahn'ın hizmet eden / hizmet edilen ayrımı | Üs, merkez yapıya koridor ve hava kilidiyle takılan kapsüllerle büyür; teknik yapılar (ağır, sert) ile yaşam alanları (yumuşak, pencereli) ayrı görünür. Kitteki bağlanma kuralı (K-012) ve temiz/kirli komşuluk ilkesiyle uyumlu. Mimari ilhamdır, NASA verisi değildir (Oyun). Tüm Tripo promptlarına `varliklar/ortak-prompt.md` içindeki ortak ek yazılır; ek kredi etkisi yok. Reaktör görseli bu konsepte zaten uyuyor, yeniden üretilmez. |
 | K-034 | 2026-12-15 | 5 | Ana menü | A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar (Kaydet oyun içinde) | Kit önerisi; kullanıcı talimatı: "hepsini düzelt, kite birebir uygun". "Açılışı izle" yok (K-035 bağımlılığı). Ayarlar: gün sonunda duraklat, kaydı sil. |
-| K-035 | 2026-12-15 | 5 | Açılış sahnesi | B · Olmasın | Kullanıcı: "şimdilik olmasın". Atlanan: menüde "Açılışı izle". |
+| K-035 | 2026-12-15 | 5 | Açılış sahnesi | B · Olmasın (**değişti → K-047**) | Kullanıcı: "şimdilik olmasın". Atlanan: menüde "Açılışı izle". Eski karar; geçerli olan K-047. |
 | K-036 | 2026-12-15 | 5 | Mini harita | B · Olmasın | Kullanıcı: 3B alan ileride büyütülecek, gerek yok. Atlanan: harita açıklaması (dolu, kesikli, gri, yerleştirilemez). |
 | K-037 | 2026-12-15 | 5 | Bölge özet kartı | A · Olsun | Kit önerisi. Sağ panelde 4 kademeli çubuk: güneş, su erişimi, ısı ihtiyacı, risk (çarpanlardan türetilir, Oyun). |
 | K-038 | 2026-12-15 | 5 | Gün sonu özeti | A · En fazla 5 sayı, NASA/Oyun rozetli, "gün sonunda duraklat" anahtarı | Kit önerisi. Anahtar Ayarlar'da. |
@@ -47,6 +47,7 @@
 | K-044 | 2026-12-15 | 4, 5 | Serbest kart | Faz 4: atlandı (sorulmadı; kullanıcı ek istek vermedi, "hepsini düzelt" dedi) · Faz 5: "Arayüz yeniden tasarlanacak, 3B alan büyütülecek; gerçek Ay arazisi kullanılacak" | Kullanıcının 15.12 notu. Tasarımcı rehberine işlendi. |
 | K-045 | 2026-12-15 | 5 | Bölge "tehdit" çubuğu | Değişti: elle yazılmış 1/2/2/4 değerleri kaldırıldı; "Risk" = (1 − güneş) + (ısı − 1), çarpanlardan türetilir | Altın kural 10: dayanaksız sayı gösterilmez. Eşikler `balance.js` → `REGION_TIERS`. |
 | K-046 | 2026-12-15 | 5 | Kapsam notu: model inceleme sayfası | `inceleme.html` (ikinci HTML sayfası, yalnız geliştirme aracı) | Site Faz 3 "bitti sayılır": modeller inceleme sayfasında yakından kontrol edilir. Oyun yine tek sayfa (`index.html`). |
+| K-047 | 2026-12-15 | 5 | Açılış sahnesi (Düzeltme Kartı, K-035 yerine) | A · Olsun (Esc ile geçilir) | Kullanıcı: "açılış sahnesi de olsun". K-035 "değişti". Etki: K-034 menüsüne kit metnindeki "Açılışı izle" geri gelir. Sahnenin içeriği ve süresini takım/tasarımcı seçer; öneriler `arayuz-rehberi.md` ve `arastirma-faz3-7.md` içinde, yalnız doğrulanmış gerçeklerle. |
 
 ### Faz 1 gözden geçirmesi · 2026-12-15
 | Karar | Sonuç |

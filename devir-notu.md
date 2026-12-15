@@ -54,3 +54,9 @@ Ne yapıldı: Kit + yarışma sitesi (../githubreposu, kit birebir aynı) ile de
 Kararlar: K-034–K-046 (Faz 5 kartları kit önerisiyle; açılış sahnesi ve mini harita yok; kapı kuralı K-042; risk çubuğu çarpanlardan; ilk yazımda K-030–K-042 idi, çakışma yüzünden kaydırıldı).
 Açık işler: Arayüzün nihai tasarımı tasarımcıda (`arayuz-rehberi.md`); 3B alan büyütülecek, gerçek Ay arazisi. 24 yapı + 4 astronot GLB'si 3D ekibinde; `kredi-plani.md` (en fazla 20 USD, 18 model) takım onayı bekliyor. İçme suyu 2,0 kg teyidi ve Moon Trek bölge sayıları açık. `gh auth login` Faz 7'de.
 Sıradaki adım: Tasarımcıdan ekran gelince uygulamak; ilk GLB gelince kayıt + inceleme sayfasında kontrol; sonra "Faz 5 bitti" adımları.
+
+## Açılış sahnesi ve araştırma · 2026-12-15
+Ne yapıldı: Açılış sahnesi kararı değişti: K-047 (Olsun, Esc ile geçilir), K-035 "değişti"; menüye "Açılışı izle" geri geldi (K-034). `arastirma-faz3-7.md` yazıldı: içme suyu 2,0 kg BVAD Rev 2'de doğrulandı; reaktör 1 km / 5 rem kaynağı; bölge sayıları Moon Trek'te; model referansları; sahne için doğrulanmış gerçekler.
+Kararlar: K-047. Sahne içeriği/süresi tasarımcıya bırakıldı (`arayuz-rehberi.md` 2.1).
+Açık işler: (1) K-032'deki O2 0,82 · CO2 1,04 · su 4,35 · yiyecek 1,51 sayıları BVAD Rev 2 Tablo 3-31'de görünmedi (orada 0,895 · 1,085 · 3,217 · 0,800 kuru); K-032'yi yazan kişi kaynak tabloyu `kurallar.md`'ye yazmalı, yoksa `balance.js` ve rozetler gözden geçirilmeli. (2) Moon Trek 4 bölge × 5 ölçüt. (3) İçme suyu rozeti kararı. (4) Sahne kodu henüz yok; tasarım gelince yazılır.
+Sıradaki adım: Tasarımcı sahne içeriğini seçer; K-032 kaynağı netleşir.
