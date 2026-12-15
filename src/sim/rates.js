@@ -1,6 +1,6 @@
 import {
   STRUCTURES, BASE_CAPS, SOLAR_BASE, CREW_DAILY, WATER_RECOVERY_RATIO, REGIONS, DEFAULT_REGION,
-  EVENTS, MORALE, moraleMultiplier,
+  EVENTS, MORALE, moraleMultiplier, RESUPPLY,
 } from './balance.js';
 import { computeEfficiencies, computeOperational } from './layout.js';
 import { clamp01, round2 } from './util.js';
@@ -32,6 +32,18 @@ export function eventWarnings(day) {
     }
   }
   return list.sort((a, b) => (a.active === b.active ? a.daysLeft - b.daysLeft : a.active ? 1 : -1));
+}
+
+// İkmal gecikmesi uyarısı (K-031): "İkmal gemisi gecikti, yeni varış N. gün". Varış gününden sonra null.
+export function resupplyWarning(day) {
+  if (day < RESUPPLY.warnFromDay || day > RESUPPLY.day) return null;
+  return {
+    plannedDay: RESUPPLY.plannedDay,
+    arrivalDay: RESUPPLY.day,
+    delayDays: RESUPPLY.day - RESUPPLY.plannedDay,
+    daysLeft: RESUPPLY.day - day,
+    arrived: day === RESUPPLY.day,
+  };
 }
 
 // Depo kapasiteleri: taban + çalışan depolama yapıları (batarya, sıvı deposu, kargo deposu, mutfak)

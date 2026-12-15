@@ -7,7 +7,7 @@ export {
   cellKey, neighborCells, manhattan, isConnector,
 } from './layout.js';
 export {
-  computeDailyRates, storageCaps, regionOf, eventsOnDay, activeEventIds, eventWarnings,
+  computeDailyRates, storageCaps, regionOf, eventsOnDay, activeEventIds, eventWarnings, resupplyWarning,
 } from './rates.js';
 export {
   advanceTime, place, dismantle, moveStructure, rotate, doMission, endDay,

@@ -37,7 +37,7 @@ Kullanılan su → su geri kazanım (%98) → içme suyu ve sera.
 
 ## İkmal (K-031)
 NASA OIG raporlarına göre ISS kargo uçuşları kazalar ve incelemeler yüzünden aylarca gecikebildi (IG-15-023: 8 ayda 3 kargo uçuşu kaybı).
-Oyunda ikmal gemisi gecikir; gecikme süresi Oyun değeridir.
+Oyunda ikmal gemisi gecikir: planlanan 5. gün yerine 7. gün gelir (2 gün); gecikme süresi Oyun değeridir.
 
 ## Açık noktalar
 - İçme suyu 2,0 kg/kişi/gün değeri BVAD'in kendisinden teyit edilecek (şimdilik Oyun).

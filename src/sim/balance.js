@@ -77,8 +77,10 @@ export const MISSIONS = {
   oxygen: { name: 'Oksijen takviyesi', structure: 'life-support', hours: 3, energy: 8, gain: { o2: 1.5 } },
 };
 
-// İkmal: 5. gün başında iniş alanı çalışıyorsa gelir (Oyun). Az ikmal puanı harcanan ikmalle düşer.
-export const RESUPPLY = { day: 5, o2: 10, water: 25, food: 20, penaltyKg: 120 };
+// İkmal (K-031): ikmal gemisi planlanan 5. gün yerine 2 gün gecikmeyle 7. gün başında gelir, iniş alanı çalışıyorsa.
+// Gecikme süresi Oyun değeridir (gerçek ISS ikmal gecikmeleri aylarca sürdü: NASA OIG IG-15-023).
+// Uyarı warnFromDay'de başlar. Az ikmal puanı harcanan ikmalle düşer.
+export const RESUPPLY = { plannedDay: 5, day: 7, warnFromDay: 4, o2: 10, water: 25, food: 20, penaltyKg: 120 };
 
 // Gün sonu önerisi (K-018)
 export const END_DAY_PROMPT = { hoursLeft: 2, supplyRatio: 0.8 };

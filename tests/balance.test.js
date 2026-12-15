@@ -82,12 +82,16 @@ test('denge testi: 10 günde zorunlu 24 yapı kuruluyor, oyun kazanılabiliyor',
   assert.equal(days[7].lastDay.solar, 0);
 });
 
-test('denge testi: erken günlerde kaynaklar tükenmiyor, ikmal 5. günde geliyor', () => {
+test('denge testi: erken günlerde kaynaklar tükenmiyor, ikmal gecikmeyle 7. günde geliyor (K-031)', () => {
   const { state: s, days } = playPlan('slater-plain');
   assert.ok(days[0].lastDay.energyCoverage > 0.99);
-  // 5. gün başında iniş alanı çalışıyorsa ikmal gelir
+  // planlanan 5. gün yerine 7. gün başında iniş alanı çalışıyorsa ikmal gelir
   assert.ok(s.resupplyReceivedKg > 0, 'ikmal gelmeli');
-  assert.ok(s.resupply && s.resupply.day === 5);
+  assert.ok(s.resupply && s.resupply.day === 7);
+  assert.equal(sim.balance.RESUPPLY.plannedDay, 5);
+  // gecikmeye rağmen kaynaklar sıfırlanmıyor (en düşük su yaklaşık 14,7 kg)
+  const minWater = Math.min(...days.map((d) => d.resources.water));
+  assert.ok(minWater > 10, `su çok düştü: ${minWater}`);
   // az ikmal bileşeni ikmal alındığı için tam 10 değil
   assert.ok(sim.computeScore(s).breakdown.resupply < 10);
 });

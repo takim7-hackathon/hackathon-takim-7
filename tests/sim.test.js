@@ -274,6 +274,15 @@ test('olaylar: geri sayımlı ön uyarılar', () => {
   assert.deepEqual(sim.eventWarnings(9), []);
 });
 
+test('ikmal gecikmesi: 4. günden itibaren uyarı, 7. gün varış (K-031)', () => {
+  assert.equal(sim.resupplyWarning(3), null);
+  assert.deepEqual(sim.resupplyWarning(4), { plannedDay: 5, arrivalDay: 7, delayDays: 2, daysLeft: 3, arrived: false });
+  assert.equal(sim.resupplyWarning(5).daysLeft, 2); // planlanan gün geçti, gemi hâlâ gelmedi
+  assert.equal(sim.resupplyWarning(6).daysLeft, 1);
+  assert.deepEqual(sim.resupplyWarning(7), { plannedDay: 5, arrivalDay: 7, delayDays: 2, daysLeft: 0, arrived: true });
+  assert.equal(sim.resupplyWarning(8), null);
+});
+
 test('olay etkileri: güneş patlaması (sığınak) ve uzun gece (güneş 0)', () => {
   const noShelter = stateWith([['corridor', 5, 5], ['life-support', 5, 4]], { day: 6 });
   let r = sim.computeDailyRates(noShelter, 6);
