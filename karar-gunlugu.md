@@ -16,6 +16,20 @@
 | K-013 | 2026-12-15 | 2 | Başarı formülü ve kaybetme koşulu | A · Kitteki örnek formül | Yaşam desteği %30 + yapı tamamlama (kurulan/24) %30 + mürettebat kapasitesi %15 + enerji dengesi %15 + az ikmal %10; hedef süre sonunda %80. Oksijen, su ya da gıda sıfırlanırsa oyun erken biter (başarısız). Yüzdeler oyun puanıdır. |
 | K-014 | 2026-12-15 | 2 | Serbest kart | atlandı | Kart sunuldu, yanıt verilmedi; kullanıcı Faz 3'e geçilmesini istedi. |
 | K-015 | 2026-12-15 | 3 | Faz 3 iş bölümü | Görsel + Tripo üretimi: 3D ekibi · kayıt, sahne birleştirme, geçici blok: kod editörü | Kullanıcı: "tripo benim işim değil, 3D'ciler halleder". Tripo kredisi ve Faz 3 kartları (detay, stil, ek modeller) 3D ekibinde. |
+| K-016 | 2026-12-15 | 4 | Zaman modeli | A · Yalnız saat harcama + "Günü bitir" | Kit önerisi; kullanıcı talimatı: "yönergeye/talimata göre kitteki gibi düzgün yap". Gün 24 saat; zaman kendiliğinden akmaz. Atlanan: 1x/2x hız ayarı. |
+| K-017 | 2026-12-15 | 4 | İnşaat saati | B · Açık | Başlatma, taşıma, sökme günden saat düşer: küçük 1, orta 2, büyük 4 saat (Oyun). Yapım kuyrukta sürer. |
+| K-018 | 2026-12-15 | 4 | Gün sonu sorusu | C · İkisi | Kalan saat ≤ 2 ya da inşaat kuyruğu boş ve günlük yaşam karşılanma oranı ≥ %80 iken "Kalan N saat: isteğe bağlı iş yap ya da günü bitir." (Oyun). |
+| K-019 | 2026-12-15 | 4 | Görev sistemi | B · Yapı eylemleri | 3 tür: Sera toplama (yiyecek), Bilim ölçümü (bilim puanı), Oksijen takviyesi (O2). Saat ve güç harcar; astronot yürümez, model duran kalır. |
+| K-020 | 2026-12-15 | 4 | Olaylar | A · Güneş patlaması + uzun gece | Ay için; 6. gün güneş patlaması, 7–8. gün uzun gece (2 gün, kısaltılmış Oyun değeri). Her biri geri sayımlı ön uyarıyla gelir. Toz fırtınası atlandı: Ay'da zayıf (K-001 bağımlılığı). |
+| K-021 | 2026-12-15 | 4 | Kütle bütçesi | Kapalı | Kit önerisi. |
+| K-022 | 2026-12-15 | 4 | Depolama kapasitesi | Açık · örnek değerler `balance.js`'te | Taban kapasitelere batarya +120 kWh, sıvı deposu +70 kg su, kargo deposu +45 kg yiyecek, mutfak +25 kg yiyecek ekler; taşan üretim ziyan olur. |
+| K-023 | 2026-12-15 | 4 | Gece-gündüz | A · Uzun gece olayı yeterli | Normal günlerde güneş panelleri çalışır (bölge güneş çarpanı); uzun gecede güneş enerjisi kesilir. Ayrı günlük döngü yok. |
+| K-024 | 2026-12-15 | 4 | Yerleştirilemez alan | Yok | Tüm ızgara kullanılabilir; dolu kareye yerleştirilemez. |
+| K-025 | 2026-12-15 | 4 | Bölge çarpanları | Slater Plain 1.00/1.00/1.00 · Malapert Massif 1.30/0.80/0.90 · Nobile Rim 1 1.15/0.95/1.00 · Peak near Cabeus B 0.70/1.40/1.20 (güneş/su/ısı) | Örnek Oyun değerleri: güneş panellerini, su rafinerisi verimini ve enerji tüketimini çarpar; `src/sim/balance.js`. |
+| K-026 | 2026-12-15 | 4 | Faktör kuralları | A · Her gruptan en az bir faktör, 2–3 kapalı döngü | `arastirma.md` ve `kurallar.md`'deki kaynaklı faktörler. |
+| K-027 | 2026-12-15 | 4 | Faz 2'den kalan kural setleri | Kitteki gibi | Açılma günü, yapım süresi, aynı anda 2 inşaat, adet sınırı, sökme/taşıma/yön, yapı tamamlama ağırlığı %30; `kurallar.md` §3–5. |
+| K-028 | 2026-12-15 | 4 | Denge sayıları | Örnek Oyun değerleri (`src/sim/balance.js`) | Kitte sayı yok; her biri "Oyun" rozetiyle; denge testiyle ayarlanacak. |
+| K-029 | 2026-12-15 | 4 | Atlanan kartlar | atlandı | 1x/2x (K-016 A), toz fırtınası (K-001 Ay), astronot adı/hareketi (K-019 B), aşınma/bakım (K-008 zorunlu 24), kütle bütçesi (K-021 kapalı). |
 
 ## Veri kaynakları
 | Kaynak | Bağlantı | Alındığı tarih | Oyunda nerede |
