@@ -1,6 +1,8 @@
 import { STRUCTURES } from './balance.js';
 import { cloneState, makeStructure } from './state.js';
-import { canPlace, computeOperational } from './layout.js';
+import {
+  canPlace, computeOperational, autoRotation, orientDoors,
+} from './layout.js';
 import { computeDailyRates } from './rates.js';
 import { computeScore } from './score.js';
 import { round2 } from './util.js';
@@ -27,7 +29,10 @@ export function previewPlacement(state, type, x, z) {
     return { can, connected: false, before, after: before, delta: zeroDelta() };
   }
   const tmp = cloneState(state);
-  tmp.structures.push(makeStructure(type, x, z, { uid: 'preview', status: 'active' }));
+  tmp.structures.push(makeStructure(type, x, z, {
+    uid: 'preview', status: 'active', rot: autoRotation(tmp.structures, type, x, z),
+  }));
+  orientDoors(tmp.structures);
   const connected = computeOperational(tmp.structures).has('preview');
   const after = summary(tmp);
   const delta = {

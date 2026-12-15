@@ -7,7 +7,8 @@ const approx = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} ≈ 
 function stateWith(entries, { day = 1, region = 'slater-plain' } = {}) {
   const s = sim.createInitialState(region);
   s.day = day;
-  s.structures = entries.map(([type, x, z], i) => sim.makeStructure(type, x, z, { uid: `u${i + 1}` }));
+  // Kapılar komşu bağlantı düğümüne çevrilir (oyunda yerleştirirken de böyle olur)
+  s.structures = sim.orientDoors(entries.map(([type, x, z], i) => sim.makeStructure(type, x, z, { uid: `u${i + 1}` })));
   return s;
 }
 const byType = (state, type) => state.structures.find((s) => s.type === type);
@@ -236,11 +237,17 @@ test('sökme, taşıma, yön ve depo sınırına göre kırpma', () => {
   const bat = byType(s, 'battery').uid;
   assert.equal(sim.storageCaps(s).energy, 200);
 
+  // Kapı kuralı: batarya (6,8) kapısını soldaki yola (5,8) çevirdi → rot 3 (−x)
+  assert.equal(byType(s, 'battery').rot, 3);
+  assert.deepEqual(sim.doorCell(6, 8, 3), [5, 8]);
   const rot = sim.rotate(s, bat);
   assert.equal(rot.ok, true);
-  assert.equal(byType(rot.state, 'battery').rot, 1);
+  assert.equal(byType(rot.state, 'battery').rot, 0);
   assert.equal(rot.state.hoursLeft, 24); // yön süre almaz
-  assert.equal(byType(s, 'battery').rot, 0);
+  assert.equal(byType(s, 'battery').rot, 3);
+  // kapı yoldan çevrilince batarya bağsız kalır, depo katkısı düşer
+  assert.equal(sim.computeOperational(rot.state.structures).has(bat), false);
+  assert.equal(sim.storageCaps(rot.state).energy, 80);
 
   const mv = sim.moveStructure(s, bat, 7, 8);
   assert.equal(mv.ok, true);
@@ -257,6 +264,27 @@ test('sökme, taşıma, yön ve depo sınırına göre kırpma', () => {
   assert.equal(byType(dis.state, 'battery'), undefined);
   assert.equal(dis.state.resources.energy, 80); // batarya gidince kapasite 80'e düştü
   assert.equal(sim.storageCaps(dis.state).energy, 80);
+});
+
+test('kapı kuralı: yeni koridor konunca komşu kapı ona döner; sorun ikonları', () => {
+  let s = sim.createInitialState();
+  s = sim.place(s, 'sleep-quarters', 4, 4).state;
+  assert.equal(byType(s, 'sleep-quarters').rot, 0); // komşu düğüm yok, varsayılan yön
+  s = sim.place(s, 'corridor', 5, 4).state; // sağına koridor
+  assert.equal(byType(s, 'sleep-quarters').rot, 1); // kapı +x'e (koridora) döndü
+  // yol basınçlı modülü bağlamaz: kapı yola dönmez
+  let t = sim.createInitialState();
+  t = sim.place(t, 'sleep-quarters', 4, 4).state;
+  t = sim.place(t, 'road', 4, 5).state;
+  assert.equal(byType(t, 'sleep-quarters').rot, 0);
+  assert.equal(sim.connectorFits('sleep-quarters', 'road'), false);
+
+  // sorun ikonları: bağsız yapı ve %20 altına düşen kaynağın üreticisi
+  const u = stateWith([['corridor', 5, 5], ['life-support', 5, 4], ['greenhouse', 9, 9]], { day: 3 });
+  u.resources.o2 = 5; // 5/60 < %20
+  const flags = sim.problemFlags(u.structures, u.resources, sim.storageCaps(u));
+  assert.deepEqual(flags.get(byType(u, 'life-support').uid), ['o2']);
+  assert.deepEqual(flags.get(byType(u, 'greenhouse').uid), ['bağsız']);
 });
 
 test('olaylar: geri sayımlı ön uyarılar', () => {

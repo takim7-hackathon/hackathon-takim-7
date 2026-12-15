@@ -5,6 +5,7 @@ export { createInitialState, cloneState, maxCount, makeStructure, serializeState
 export {
   canPlace, canMove, computeOperational, computeEfficiencies, adjacencyEffect, sizeHours,
   cellKey, neighborCells, manhattan, isConnector,
+  doorCell, connectorFits, autoRotation, orientDoors, problemFlags,
 } from './layout.js';
 export {
   computeDailyRates, storageCaps, regionOf, eventsOnDay, activeEventIds, eventWarnings,

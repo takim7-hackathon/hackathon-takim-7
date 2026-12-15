@@ -1,6 +1,8 @@
 import { GAME, STRUCTURES, MISSIONS, RESUPPLY } from './balance.js';
 import { cloneState } from './state.js';
-import { canPlace, canMove, sizeHours, computeOperational } from './layout.js';
+import {
+  canPlace, canMove, sizeHours, computeOperational, autoRotation, orientDoors,
+} from './layout.js';
 import { computeDailyRates, storageCaps, activeEventIds } from './rates.js';
 import { computeScore } from './score.js';
 import { clamp, round1, round2 } from './util.js';
@@ -40,17 +42,20 @@ export function advanceTime(state, hours) {
 }
 
 // İnşaatı başlat: seçilen kareye koyar, saat ücretini düşer, kuyruğa ekler (inşaat halinde yer kaplar, çalışmaz).
-export function place(state, type, x, z, rot = 0) {
+// Yön verilmezse kapı kendiliğinden komşu uygun bağlantı düğümüne çevrilir (kapı kuralı).
+export function place(state, type, x, z, rot) {
   const check = canPlace(state, type, x, z);
   if (!check.ok) return fail(state, check.reason);
+  const finalRot = rot === undefined ? autoRotation(state.structures, type, x, z) : rot;
   const next = cloneState(state);
   passTime(next, check.cost);
   const spec = STRUCTURES[type];
   const uid = `s${next.nextUid++}`;
   next.structures.push({
-    uid, type, x, z, rot: ((rot % 4) + 4) % 4,
+    uid, type, x, z, rot: ((finalRot % 4) + 4) % 4,
     status: 'building', remainingHours: spec.buildHours, usesToday: 0,
   });
+  orientDoors(next.structures); // yeni düğüm konduysa komşu kapılar ona döner
   return { ok: true, state: next, uid, cost: check.cost };
 }
 
@@ -70,7 +75,7 @@ export function dismantle(state, uid) {
   if (state.hoursLeft < cost) return fail(state, `Bugün yeterli saat yok (gereken ${cost} saat).`);
   const next = cloneState(state);
   passTime(next, cost);
-  next.structures = next.structures.filter((it) => it.uid !== uid);
+  next.structures = orientDoors(next.structures.filter((it) => it.uid !== uid));
   clampResourcesToCaps(next);
   return { ok: true, state: next, cost };
 }
@@ -84,7 +89,10 @@ export function moveStructure(state, uid, x, z, rot) {
   const s = next.structures.find((it) => it.uid === uid);
   s.x = x;
   s.z = z;
-  if (rot !== undefined) s.rot = ((rot % 4) + 4) % 4;
+  const others = next.structures.filter((it) => it.uid !== uid);
+  const finalRot = rot === undefined ? autoRotation(others, s.type, x, z, s.rot || 0) : rot;
+  s.rot = ((finalRot % 4) + 4) % 4;
+  orientDoors(next.structures);
   return { ok: true, state: next, cost: check.cost };
 }
 

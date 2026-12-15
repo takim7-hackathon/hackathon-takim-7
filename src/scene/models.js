@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Teknik sınır (CLAUDE.md kural 9), denge sayısı değil: model başına üçgen hedefi.
-const TRIANGLE_LIMIT = 25000;
-// Vitrinde her model bu boyda bir kutuya sığdırılır (sahne birimi).
-const SLOT_SIZE = 1.6;
+// Modeller `public/models/<dosya>` altından yüklenir (Faz 3). Dosya yoksa sahne geçici blok gösterir.
+const TRIANGLE_LIMIT = 25000; // CLAUDE.md kural 9 (performans hedefi)
+export const SLOT_SIZE = 0.72; // bir ızgara karesine sığacak model boyu (sahne birimi)
 
 const loader = new GLTFLoader();
+const assetCache = new Map();
 
-function countTriangles(object) {
+export const MODEL_TRIANGLE_LIMIT = TRIANGLE_LIMIT;
+
+export function countTriangles(object) {
   let count = 0;
   object.traverse((child) => {
     if (!child.isMesh) return;
@@ -18,45 +20,62 @@ function countTriangles(object) {
   return Math.round(count);
 }
 
-// Modeli SLOT_SIZE kutusuna sığdırır, tabanını y=0'a oturtur.
-function fitToSlot(object) {
-  const box = new THREE.Box3().setFromObject(object);
-  const size = box.getSize(new THREE.Vector3());
-  const scale = SLOT_SIZE / Math.max(size.x, size.y, size.z);
-  object.scale.setScalar(scale);
-  const fitted = new THREE.Box3().setFromObject(object);
-  const center = fitted.getCenter(new THREE.Vector3());
-  object.position.set(-center.x, -fitted.min.y, -center.z);
-  const wrapper = new THREE.Group();
-  wrapper.add(object);
-  return wrapper;
-}
-
-// Geçici blok (kit Faz 3 yedek planı): model gelene kadar kategori renginde küp.
-export function makePlaceholder(color) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(SLOT_SIZE * 0.7, SLOT_SIZE * 0.5, SLOT_SIZE * 0.7),
-    new THREE.MeshStandardMaterial({ color, roughness: 0.8, transparent: true, opacity: 0.55 })
-  );
-  mesh.position.y = SLOT_SIZE * 0.25;
+// Geçici blok (kit Faz 3 yedek planı): kategori renginde küp + taban plakası.
+export function makePlaceholder(color = 0x5fb3e8) {
   const group = new THREE.Group();
-  group.add(mesh);
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5, 0.36, 0.5),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.22 }),
+  );
+  body.position.y = 0.2;
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(0.62, 0.035, 0.62),
+    new THREE.MeshStandardMaterial({ color: 0x26333e, roughness: 0.95 }),
+  );
+  base.position.y = 0.02;
+  group.add(base, body);
+  group.userData.isPlaceholder = true;
   return group;
 }
 
-// entry.model doluysa GLB'yi yükler; yoksa ya da yüklenemezse geçici blok döner.
-export async function loadEntry(entry, color) {
-  if (!entry.model) return { object: makePlaceholder(color), status: 'geçici' };
-  try {
-    const url = `${import.meta.env.BASE_URL}models/${entry.model}`;
-    const gltf = await loader.loadAsync(url);
-    const triangles = countTriangles(gltf.scene);
-    if (triangles > TRIANGLE_LIMIT) {
-      console.warn(`${entry.name}: ${triangles} üçgen, hedef ${TRIANGLE_LIMIT}.`);
-    }
-    return { object: fitToSlot(gltf.scene), status: 'model', triangles };
-  } catch (err) {
-    console.error(`${entry.name}: model yüklenemedi (${entry.model}).`, err);
-    return { object: makePlaceholder(color), status: 'hata' };
+// GLB'yi bir kez yükler (önbellek); hata olursa null döner, çağıran geçici blokta kalır.
+export function loadModelAsset(file) {
+  if (!assetCache.has(file)) {
+    const url = `${import.meta.env.BASE_URL}models/${file}`;
+    assetCache.set(file, loader.loadAsync(url).then((gltf) => {
+      const triangles = countTriangles(gltf.scene);
+      if (triangles > TRIANGLE_LIMIT) {
+        console.warn(`${file}: ${triangles} üçgen, hedef ${TRIANGLE_LIMIT}.`);
+      }
+      return gltf.scene;
+    }).catch((err) => {
+      console.error(`Model yüklenemedi (${file}).`, err);
+      return null;
+    }));
   }
+  return assetCache.get(file);
+}
+
+// Yüklenen modeli kareye sığdırır: klonlar (materyaller ayrı), ölçekler, tabanı y=0'a oturtur.
+export function instantiateModel(source) {
+  const clone = source.clone(true);
+  clone.position.set(0, 0, 0);
+  clone.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+  });
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 1e-6);
+  clone.scale.multiplyScalar(SLOT_SIZE / maxDim);
+  clone.updateMatrixWorld(true);
+  const fitted = new THREE.Box3().setFromObject(clone);
+  const center = fitted.getCenter(new THREE.Vector3());
+  clone.position.x -= center.x;
+  clone.position.z -= center.z;
+  clone.position.y -= fitted.min.y;
+  const wrapper = new THREE.Group();
+  wrapper.add(clone);
+  wrapper.userData.isModel = true;
+  return wrapper;
 }

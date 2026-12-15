@@ -49,7 +49,8 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 |---|---|---|---|
 | Bağlan ya da çalışma | Modüller koridor ya da hava kilidiyle bağlanır. Bağlı olmayan modül gri görünür ve çalışmaz | NASA | Modüller düğüm ve hava kilidiyle bağlanır; üs tek küme olmak zorunda değildir |
 | Komşuluk etkisi | Yan yana gelen modüller birbirinin verimini değiştirir, ±%20 | Oyun | Aşağıdaki 7 satır; temiz/kirli alan ilkesi NASA (NextSTEP) |
-| Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | Oyun | NASA'da fisyon reaktörü habitattan ~1 km bilgisi teyit bekliyor; oyun ölçeği 3 kare |
+| Kapı kuralı (K-038) | Her yapının bir kapısı var; bağlantı düğümü kapı karesinde olmalı. Kapı yerleştirirken ve yeni düğüm konunca kendiliğinden komşu uygun düğüme döner; "Döndür" kapı yönünü değiştirir | Oyun | Site Faz 4 "bitti sayılır": koridorlar yapıların kapısına bağlanır |
+| Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | NASA (ilke) · Oyun (3 kare) | NTRS 20220004670: fisyon reaktörü kullanıcılardan en az 1 km uzakta (çalışma varsayımı); oyun ölçeği 3 kare |
 | İniş alanı mesafesi | İniş alanı yaşam alanından en az 3 kare uzakta | NASA (ilke) · Oyun (3 kare) | Apollo 12 inişinde savrulan toz/taş ~160 m ötedeki Surveyor 3'ü aşındırdı (LPI Apollo 12); oyun ölçeği 3 kare (K-012) |
 
 Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/gıda deposu, bilim · kirli alan: hijyen, egzersiz):
@@ -110,7 +111,22 @@ Kitin Faz 4 başı kartları, kullanıcının "yönergeye/kitteki gibi düzgün 
 | Bölge çarpanları (K-025) | Slater 1.00/1.00/1.00 · Malapert 1.30/0.80/0.90 · Nobile Rim 1 1.15/0.95/1.00 · Cabeus B 0.70/1.40/1.20 (güneş/su/ısı) |
 | Atlananlar (K-029) | 1x/2x, toz fırtınası, astronot adı/hareketi, aşınma-bakım, kütle bütçesi |
 
-Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çekirdek: `src/sim/` (saf JS; three.js ve DOM bilmez). Test: `npm test` (20 test; 10 günlük denge senaryosu: zorunlu 24/24 yapı, puan 95.4, hedef %80). Arayüz Faz 5'te bağlanacak.
+Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çekirdek: `src/sim/` (saf JS; three.js ve DOM bilmez). Test: `npm test` (21 test; 10 günlük denge senaryosu kapı kuralıyla: zorunlu 24/24 yapı, hedef %80 aşılıyor). Gerçek veri kopyası: `src/data/nasa-snapshot.js`.
+
+## 8b. Faz 5 kararları (K-030–K-042)
+
+| Konu | Seçim |
+|---|---|
+| Ana menü (K-030) | A: Başla/Devam, Bilgi ve kaynaklar, Ayarlar; Kaydet oyun içinde |
+| Açılış sahnesi · mini harita (K-031, K-032) | Olmasın · olmasın |
+| Bölge özet kartı (K-033) | A: güneş, su erişimi, ısı ihtiyacı, risk çubukları (Oyun, çarpanlardan türetilir, K-041) |
+| Gün sonu özeti (K-034) | A: en fazla 5 sayı, rozetli, "gün sonunda duraklat" |
+| Yönlendirme · bilgi notları (K-035, K-036) | "Sıradaki işler" listesi · NASA yapılarında "Gerçek bilgi" notu |
+| Canlılık (K-037) | Işık (bölge güneşi), gün-gece (uzun gece), yapı ışığı, iniş tozu |
+| Göstergeler (K-039) | 3 grup; %20 altı kırmızı yanıp söner + sorunlu yapıda ⚠; göstergeye tıklayınca üretim/tüketim kırılımı; sağ tık vazgeç |
+| Veri etiketi | "KAYITLI · 15.12.2026" (src/data kopyası); mürettebat tüketimi doğrulanana kadar "Oyun" rozeti |
+
+Nihai ekran tasarımı: `arayuz-rehberi.md` (arayüz tasarımcısı).
 
 ## 9. Karar bağımlılıkları
 
@@ -121,5 +137,7 @@ Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çeki
 | Görev sistemi C olmazsa | Astronot hareketi kartı Faz 3'te sorulmaz | Astronot hareketi (model duran kalır) |
 | Zaman modeli A seçilirse | "Günü bitir" düğmesi; zaman kendiliğinden akmaz | 1x / 2x hız ayarı |
 | İnşaat saati A seçilirse | İnşaat yalnız kuyrukta ilerler | Başlatma, taşıma, sökme saat değerleri |
+| K-031 · Açılış sahnesi yok | Menüde "Açılışı izle" yok | — |
+| K-032 · Mini harita yok | Harita göstergesi yok | Harita açıklaması (dolu, kesikli, gri, yerleştirilemez) |
 
 Kaynak: `kit/2-GOREV-VE-CEKIRDEK.md` §12.

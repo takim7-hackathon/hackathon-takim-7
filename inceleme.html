@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model inceleme · İlk Kalıcı Üs</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b131b; color: #dfe7ec; font: 14px/1.4 system-ui, sans-serif; }
+      #inspect { display: grid; grid-template-columns: 280px 1fr; height: 100%; }
+      aside { overflow: auto; border-right: 1px solid #22313d; padding: 12px; }
+      aside h1 { font-size: 15px; margin: 0 0 4px; }
+      aside p { margin: 0 0 10px; color: #8fa3b1; font-size: 12px; }
+      button.item { display: flex; justify-content: space-between; width: 100%; padding: 7px 9px; margin: 2px 0; border: 1px solid #22313d; border-radius: 5px; background: #111c25; color: inherit; cursor: pointer; text-align: left; }
+      button.item.sel { border-color: #e9b44c; }
+      .st { font-size: 11px; color: #8fa3b1; }
+      .st.ok { color: #7cc79a; } .st.bad { color: #e66b5f; }
+      main { position: relative; }
+      #view { position: absolute; inset: 0; }
+      #info { position: absolute; left: 12px; bottom: 12px; padding: 8px 10px; background: rgba(0,0,0,.45); border-radius: 6px; font-size: 12.5px; }
+    </style>
+  </head>
+  <body>
+    <div id="inspect">
+      <aside>
+        <h1>Model inceleme</h1>
+        <p>Faz 3: her GLB'yi döndürüp yakınlaştırarak kontrol et (kopuk, delik, cam). Model yoksa geçici blok görünür. Kayıt: varliklar/KAYITLAR.md</p>
+        <div id="list"></div>
+      </aside>
+      <main><div id="view"></div><div id="info"></div></main>
+    </div>
+    <script type="module" src="/src/scene/inspect.js"></script>
+  </body>
+</html>

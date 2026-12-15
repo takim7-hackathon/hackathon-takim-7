@@ -1,6 +1,6 @@
 import {
   STRUCTURES, GAME, HABITAT_TYPES, PRESSURIZED_CONNECTORS, DISTANCE_SENSITIVE, MIN_DISTANCE,
-  ADJACENCY, ADJACENCY_STEP, EFFICIENCY_MIN, EFFICIENCY_MAX, SIZE_HOURS,
+  ADJACENCY, ADJACENCY_STEP, EFFICIENCY_MIN, EFFICIENCY_MAX, SIZE_HOURS, DOOR_DIRS, LOW_RESOURCE_RATIO,
 } from './balance.js';
 import { maxCount } from './state.js';
 import { clamp } from './util.js';
@@ -25,9 +25,50 @@ export function activeMap(structures) {
   return map;
 }
 
+// Kapı karesi: yapının yönüne (rot) göre kapısının baktığı komşu kare.
+export function doorCell(x, z, rot = 0) {
+  const [dx, dz] = DOOR_DIRS[((rot % 4) + 4) % 4];
+  return [x + dx, z + dz];
+}
+
+// Bu tür yapı için bu komşu bağlantı düğümü uygun mu? (basınçlı modül → basınçlı düğüm)
+export function connectorFits(type, neighborType) {
+  if (!isConnector(neighborType)) return false;
+  return HABITAT_TYPES.has(type) ? PRESSURIZED_CONNECTORS.has(neighborType) : true;
+}
+
+// Yerleştirirken kapıyı kendiliğinden uygun bir düğüme çevir (inşaattaki düğümler de sayılır).
+// Uygun düğüm yoksa varsayılan yön döner; oyuncu sonra süresiz döndürebilir.
+export function autoRotation(structures, type, x, z, fallback = 0) {
+  if (isConnector(type)) return fallback;
+  const byCell = new Map(structures.map((s) => [cellKey(s.x, s.z), s]));
+  for (let i = 0; i < 4; i++) {
+    const rot = (fallback + i) % 4;
+    const [cx, cz] = doorCell(x, z, rot);
+    const n = byCell.get(cellKey(cx, cz));
+    if (n && connectorFits(type, n.type)) return rot;
+  }
+  return fallback;
+}
+
+// Kapıları hizala: kapısı uygun bir düğüme bakmayan yapıyı, komşusunda uygun düğüm varsa ona çevirir
+// (yeni koridor/yol konunca kapı ona döner). Kapısı zaten uygun düğüme bakan yapıya dokunmaz,
+// böylece oyuncunun seçtiği yön korunur. Girdi dizisini değiştirir ve geri döndürür.
+export function orientDoors(structures) {
+  const byCell = new Map(structures.map((s) => [cellKey(s.x, s.z), s]));
+  for (const s of structures) {
+    if (isConnector(s.type)) continue;
+    const [cx, cz] = doorCell(s.x, s.z, s.rot || 0);
+    const n = byCell.get(cellKey(cx, cz));
+    if (n && connectorFits(s.type, n.type)) continue;
+    s.rot = autoRotation(structures, s.type, s.x, s.z, s.rot || 0);
+  }
+  return structures;
+}
+
 // Bağlan ya da çalışma: koridor/hava kilidi/merkez yapı basınçlı modülleri bağlar;
 // dış yapılar (güç, lojistik, sanayi, koruma) yol, elektrik rölesi ya da menzil genişleticiyle bağlanır.
-// Bağlantı düğümlerinin kendisi (koridor, yol, röle...) çalışır sayılır.
+// Bağlantı düğümü yapının KAPI karesinde olmalıdır (kapı kuralı). Düğümlerin kendisi çalışır sayılır.
 export function computeOperational(structures) {
   const active = activeMap(structures);
   const operational = new Set();
@@ -39,17 +80,33 @@ export function computeOperational(structures) {
       operational.add(s.uid);
       continue;
     }
-    const needsPressurized = HABITAT_TYPES.has(s.type);
-    for (const [nx, nz] of neighborCells(s.x, s.z)) {
-      const n = active.get(cellKey(nx, nz));
-      if (!n || !isConnector(n.type)) continue;
-      if (needsPressurized ? PRESSURIZED_CONNECTORS.has(n.type) : true) {
-        operational.add(s.uid);
-        break;
-      }
-    }
+    const [dx, dz] = doorCell(s.x, s.z, s.rot || 0);
+    const n = active.get(cellKey(dx, dz));
+    if (n && connectorFits(s.type, n.type)) operational.add(s.uid);
   }
   return operational;
+}
+
+// Sorunlu yapılar (kit §6): bağsız yapı ve deposu %20'nin altına düşen kaynağın üreticileri/depoları.
+// Dönen harita: uid → ['bağsız' | 'o2' | 'water' | 'food' | 'energy', ...]
+export function problemFlags(structures, resources, caps) {
+  const operational = computeOperational(structures);
+  const low = new Set();
+  for (const key of ['o2', 'water', 'food', 'energy']) {
+    if (caps[key] > 0 && resources[key] / caps[key] < LOW_RESOURCE_RATIO) low.add(key);
+  }
+  const flags = new Map();
+  for (const s of structures) {
+    if (s.status !== 'active') continue;
+    const spec = STRUCTURES[s.type];
+    const list = [];
+    if (!operational.has(s.uid)) list.push('bağsız');
+    for (const key of low) {
+      if ((spec.outputs && key in spec.outputs) || (spec.storage && key in spec.storage)) list.push(key);
+    }
+    if (list.length) flags.set(s.uid, list);
+  }
+  return flags;
 }
 
 const pairKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);

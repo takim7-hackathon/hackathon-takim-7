@@ -37,7 +37,8 @@ Kullanılan su → su geri kazanım (%98) → içme suyu ve sera.
 
 ## Açık noktalar
 - Kütle dengesi tablosunun birincil NASA belgesi (bağlantı) bulunacak.
-- "Reaktör habitattan 1 km'den uzak" kuralının birincil kaynağı bulunacak. Bulunamazsa ekranda "Oyun" rozetiyle çıkar.
+- ~~"Reaktör habitattan 1 km'den uzak" kuralının birincil kaynağı~~ → bulundu (15.12): NTRS 20220004670, "A Deployable 40 kWe Lunar Fission Surface Power Concept" (NETS-2022): reaktör kullanıcılardan en az 1 km uzakta (çalışma varsayımı).
+- Kütle dengesi için aday belge: NTRS 20230013896 (AIAA ASCEND 2023, BVAD 2022'ye dayanır). PDF metni okunamadı; değerler birebir doğrulanana kadar ekranda "Oyun" rozeti.
 - 4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.
 
 Bağlantılar: `karar-gunlugu.md` → "Veri kaynakları" tablosu.

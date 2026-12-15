@@ -1,3 +1,5 @@
+import { RECORDS } from '../data/nasa-snapshot.js';
+
 // Oyun dengesiyle ilgili TÜM sayılar burada (CLAUDE.md kural 3).
 // "Oyun" işaretli değerler örnek oyun değeridir; ekranda "Oyun" rozetiyle gösterilir.
 // Kitteki NASA kütle dengesi (birincil bağlantı teyit bekliyor) ayrıca işaretlendi.
@@ -12,8 +14,11 @@ export const GAME = {
   mandatoryCount: 24, // K-008, K-011 · Oyun
 };
 
-// kg/kişi/gün · kitteki NASA kütle dengesi (birincil bağlantı teyit bekliyor; o zamana kadar Oyun rozeti)
-export const CREW_DAILY = { o2: 0.89, water: 2.79, food: 1.76 };
+// kg/kişi/gün · kitteki NASA kütle dengesi; değer src/data kopyasından gelir
+// (birincil bağlantı teyit bekliyor; verified=false iken ekranda Oyun rozeti)
+const crew = RECORDS.crewDaily.values;
+export const CREW_DAILY = { o2: crew.o2, water: crew.water, food: crew.food };
+export const CREW_DAILY_VERIFIED = RECORDS.crewDaily.verified;
 
 // Başlangıç stokları ve taban depolar (Oyun)
 export const START = { o2: 35, water: 85, food: 55, energy: 60, science: 0, morale: 70 };
@@ -21,7 +26,7 @@ export const BASE_CAPS = { o2: 60, water: 120, food: 80, energy: 80 };
 
 export const SOLAR_BASE = 30; // kWh/gün · güneşli gün, bölge güneş çarpanı 1 iken (Oyun)
 export const SIZE_HOURS = { small: 1, medium: 2, large: 4 }; // K-017 · başlatma/taşıma/sökme saatleri (Oyun)
-export const WATER_RECOVERY_RATIO = 0.98; // NASA · ISS su geri kazanımı
+export const WATER_RECOVERY_RATIO = RECORDS.waterRecovery.values.ratio; // NASA · ISS su geri kazanımı (src/data)
 
 export const MORALE = {
   start: START.morale,
@@ -47,6 +52,27 @@ export const REGIONS = {
   'peak-near-cabeus-b': { name: 'Peak near Cabeus B', solar: 0.7, water: 1.4, heat: 1.2 },
 };
 export const DEFAULT_REGION = 'slater-plain';
+
+// Bölge kartındaki 4 kademeli çubuklar (Oyun): çarpanlardan türetilir, ayrı sayı uydurulmaz.
+// Risk = (1 − güneş) + (ısı − 1): güneş azaldıkça ve ısı ihtiyacı arttıkça risk artar.
+export const REGION_TIERS = {
+  solar: [0.9, 1.05, 1.2],
+  water: [0.9, 1.05, 1.2],
+  heat: [0.95, 1.05, 1.15],
+  risk: [-0.1, 0.05, 0.3],
+};
+export function regionRisk(r) {
+  return (1 - r.solar) + (r.heat - 1);
+}
+
+// Kapı kuralı (site Faz 4 "bitti sayılır": koridorlar yapıların kapısına bağlanır · Oyun).
+// Her yapının bir kapısı vardır; yön (rot) kapının baktığı yanı belirler. Bağlantı düğümü
+// (koridor, hava kilidi, yol...) kapı karesinde olmalıdır. Düğümler her yandan bağlanır.
+// rot 0: +z · 1: +x · 2: −z · 3: −x
+export const DOOR_DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+
+// Sorun ikonu eşiği: kaynak deposu bu oranın altına inince ilgili üretici yapının üstünde ikon çıkar (kit §6).
+export const LOW_RESOURCE_RATIO = 0.2;
 
 // K-020 · olaylar (Ay). Geri sayımlı ön uyarı warnFromDay'de başlar.
 export const EVENTS = {
