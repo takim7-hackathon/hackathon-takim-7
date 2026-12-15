@@ -1,4 +1,4 @@
-# Devir notu · Takım: <ad>
+# Devir notu · Takım: Takım 7
 
 ## Faz 0 · 2026-12-15
 Ne yapıldı: Kit dosyaları `main/` köküne kondu; `5-CLAUDE.md` → `CLAUDE.md`, diğer dördü `kit/` klasörüne taşındı; `eskizler/`, `varliklar/`, `src/sim,scene,ui,data,content` klasörleri ve `karar-gunlugu.md`/`devir-notu.md` oluşturuldu.

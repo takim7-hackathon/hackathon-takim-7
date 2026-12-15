@@ -21,8 +21,9 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 |---|---|---|---|
 | Günlük akış | Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir | Oyun | Çekirdek kural 2. Dengede kullanılan tüketim sayıları Faz 4'te NASA kütle dengesi tablosuyla; tablo teyit bekliyor, bulunana kadar "Oyun" rozetiyle |
 | Sıfır kaynağı | Biri sıfıra inerse başarı yüzdesi hızla düşer; oksijen/su/gıda sıfırlanırsa oyun erken biter | Oyun | K-013 |
+| Günlük tüketim (kişi başı) | O2 0,89 · su 2,79 · yiyecek 1,76 · CO2 1,08 kg/gün | NASA (teyit bekliyor) | Kitteki NASA kütle dengesi tablosu (`arastirma.md`); birincil bağlantı bulunana kadar ekranda "Oyun" rozeti |
 | Su geri kazanımı | %98 | NASA | NASA · ISS su geri kazanımı (`arastirma.md`) |
-| Kapalı döngü | Buz → su rafinerisi → su → elektroliz → oksijen → yaşam desteği → su geri kazanım | NASA | NTRS 20150001237 / 20205008303 zinciri (`arastirma.md`) |
+| Kapalı döngü | Buz → su rafinerisi → su → elektroliz → oksijen → yaşam desteği → su geri kazanım | NASA | NTRS 20205008303 (Kutup suyuyla Ay ISRU) + NASA · ISS su geri kazanımı (`arastirma.md`) |
 | Moral | 0–100. Uyku/özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür | Oyun | Çekirdek kural 6 |
 
 ## 3. İnşaat ve zaman
@@ -49,7 +50,7 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 | Bağlan ya da çalışma | Modüller koridor ya da hava kilidiyle bağlanır. Bağlı olmayan modül gri görünür ve çalışmaz | NASA | Modüller düğüm ve hava kilidiyle bağlanır; üs tek küme olmak zorunda değildir |
 | Komşuluk etkisi | Yan yana gelen modüller birbirinin verimini değiştirir, ±%20 | Oyun | Aşağıdaki 7 satır; temiz/kirli alan ilkesi NASA (NextSTEP) |
 | Reaktör mesafesi | Reaktör yaşam alanından en az 3 kare uzakta | Oyun | NASA'da fisyon reaktörü habitattan ~1 km bilgisi teyit bekliyor; oyun ölçeği 3 kare |
-| İniş alanı mesafesi | İniş alanı yaşam alanından uzakta | NASA | Apollo 12 inişinde savrulan toz/taş ~160 m ötedeki Surveyor 3'ü aşındırdı |
+| İniş alanı mesafesi | İniş alanı yaşam alanından en az 3 kare uzakta | NASA (ilke) · Oyun (3 kare) | Apollo 12 inişinde savrulan toz/taş ~160 m ötedeki Surveyor 3'ü aşındırdı (LPI Apollo 12); oyun ölçeği 3 kare (K-012) |
 
 Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/gıda deposu, bilim · kirli alan: hijyen, egzersiz):
 
@@ -76,7 +77,7 @@ Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/g
 
 | Kural | Değer / açıklama | Türü | Kaynak / not |
 |---|---|---|---|
-| Bölge çarpanları | Seçilen bölge güneş verimini, su erişimini ve ısı kaybını değiştirir | NASA | Çekirdek kural 5 |
+| Bölge çarpanları | Seçilen bölge güneş verimini, su erişimini ve ısı kaybını değiştirir | NASA (yön) · Oyun (çarpan sayıları) | Çekirdek kural 5; çarpanlar Faz 4'te `src/sim/balance.js`'e yazılır |
 | Güneşli sırt / krater kenarı | Güneş yüksek, su uzak; paneller güneşli sırtlara kurulur | NASA | NASA Ay üssü planı |
 | Kalıcı gölge | Buz bol, güneş yok, ısı kaybı yüksek | NASA | Cabeus su buzu: NASA LCROSS |
 | Başlangıç bölgesi | Slater Plain (düz ova, ilk oyun için kolay) | NASA | K-004 · arazi ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) Moon Trek'ten alınacak |
