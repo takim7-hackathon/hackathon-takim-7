@@ -92,12 +92,25 @@ Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/g
 | Oyun sonu raporu | "Zorunlu 24'ten X yapı tamamlandı", eksik yapılar ve kaybettirdiği puan; erken bitti ise ne bitti, neden | Oyun |
 | Etiket | Ekranda "yüzdeler oyun puanıdır" notu bulunur | — |
 
-## 8. Henüz seçilmedi — Faz 4 başında sorulacak
+## 8. Faz 4 kararları (K-016–K-029 · 15 Aralık 2026)
 
-Olaylar (öneri: güneş patlaması; Ay'da "uzun gece" de olur), zaman modeli, inşaat saati,
-gün sonu sorusu, görev sistemi ve görev türleri, astronot adı, faktör kuralları,
-depolama kapasitesi, gece-gündüz döngüsü, yerleştirilemez alan kartları.
-(`CLAUDE.md` kapsam sınırı + `kit/3-FAZLAR.md` Faz 4 başı eksik kart kontrolü)
+Kitin Faz 4 başı kartları, kullanıcının "yönergeye/kitteki gibi düzgün yap" talimatıyla kit önerilerine göre kapatıldı. Ayrıntı: `karar-gunlugu.md`.
+
+| Konu | Seçim |
+|---|---|
+| Zaman modeli (K-016) | A · 24 saatlik gün + "Günü bitir"; zaman kendiliğinden akmaz (1x/2x yok) |
+| İnşaat saati (K-017) | B · Açık: başlatma/taşıma/sökme küçük 1, orta 2, büyük 4 saat |
+| İnşaat kuyruğu | Aynı anda en fazla 2 inşaat ilerler; sıradakiler bekler |
+| Gün sonu sorusu (K-018) | Kalan saat ≤ 2 ya da kuyruk boş + günlük yaşam karşılanması ≥ %80 |
+| Görev sistemi (K-019) | B · Yapı eylemleri: Sera toplama, Bilim ölçümü, Oksijen takviyesi (saat + enerji, günde 1) |
+| Olaylar (K-020) | Güneş patlaması (6. gün; sığınak yoksa üretim ×0.75, moral −15) + Uzun gece (7–8. gün; güneş 0) |
+| Kütle bütçesi · aşınma | Kapalı (K-021) · atlandı (K-008 zorunlu 24) |
+| Depolama (K-022) | Taban O2 60, su 120, yiyecek 80, enerji 80; batarya +120 kWh, sıvı deposu +70 su, kargo +45 yiyecek, mutfak +25 yiyecek |
+| Gece-gündüz · yerleştirilemez alan | Uzun gece olayı yeterli (K-023) · tüm ızgara açık (K-024) |
+| Bölge çarpanları (K-025) | Slater 1.00/1.00/1.00 · Malapert 1.30/0.80/0.90 · Nobile Rim 1 1.15/0.95/1.00 · Cabeus B 0.70/1.40/1.20 (güneş/su/ısı) |
+| Atlananlar (K-029) | 1x/2x, toz fırtınası, astronot adı/hareketi, aşınma-bakım, kütle bütçesi |
+
+Denge sayıları (örnek Oyun değerleri) tek yerde: `src/sim/balance.js`. Çekirdek: `src/sim/` (saf JS; three.js ve DOM bilmez). Test: `npm test` (20 test; 10 günlük denge senaryosu: zorunlu 24/24 yapı, puan 95.4, hedef %80). Arayüz Faz 5'te bağlanacak.
 
 ## 9. Karar bağımlılıkları
 

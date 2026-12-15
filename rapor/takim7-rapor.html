@@ -16,11 +16,12 @@
 <p><b>Yarışma:</b> EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması<br>
 <b>Ürün:</b> Tarayıcıda çalışan 3D Ay üssü habitat simülasyonu (Vite + three.js)<br>
 <b>Depo:</b> github.com/takim7-hackathon/hackathon-takim-7<br>
-<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son içerik commit'i:</b> c205303</p>
+<b>Son güncelleme:</b> 15 Aralık 2026 · <b>Son içerik commit'i:</b> 809668d</p>
 
 <h2>1. Şu anki durum</h2>
-<p><b>Faz 0, 1 ve 2 tamamlandı. Faz 3 sürüyor: kod editörü tarafı hazır, 3D modeller bekleniyor.</b><br>
+<p><b>Faz 0, 1 ve 2 tamamlandı. Faz 3 sürüyor: kod editörü tarafı hazır, 3D modeller bekleniyor. Faz 4 çekirdeği (simülasyon mantığı) yazıldı ve test edildi.</b><br>
 Sahnede 24 yapı + 4 astronot için vitrin kuruldu: model dosyası (GLB) gelince yüklenir, gelene kadar geçici blok görünür. 3D ekibinden 28 model bekleniyor (K-015).<br>
+Faz 4: <code>src/sim/</code> altında saf JavaScript çekirdek (yerleştirme, bağlantı, komşuluk, enerji, olaylar, görevler, başarı formülü); 20 test geçiyor; 10 günlük denge senaryosu: zorunlu 24/24 yapı kuruluyor, puan 95.4 (hedef %80). Arayüz Faz 5'te bağlanacak.<br>
 Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astronot için en az ~20 USD; kredi kararı 3D ekibinde.</p>
 
 <h2>2. Faz ilerlemesi</h2>
@@ -30,7 +31,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <tr><td>1 · Anlama ve araştırma</td><td>✅ Bitti</td><td>arastirma.md; 8 kaynak + TÜBİTAK UZAY; gezegen, 4 bölge, hikâye seçildi (K-001–K-007).</td></tr>
 <tr><td>2 · Planlama</td><td>✅ Bitti</td><td>kurallar.md (NASA/Oyun ayrı sütunlarda), eskizler/ekran-taslagi.md; K-008–K-013 (K-014 atlandı).</td></tr>
 <tr><td>3 · Varlıklar (3D modeller)</td><td>⏳ Sürüyor (kod tarafı hazır)</td><td>24 yapı + 4 astronot listeleri (<code>structures.json</code>, <code>crew.json</code>), model vitrini ve geçici bloklar (<code>showcase.js</code>, <code>models.js</code>), kayıt dosyası (<code>varliklar/KAYITLAR.md</code>) hazır; 0/28 model. Üretim 3D ekibinde (K-015).</td></tr>
-<tr><td>4 · Çekirdek</td><td>Bekliyor</td><td>Simülasyon mantığı; başta eksik kartlar sorulacak.</td></tr>
+<tr><td>4 · Çekirdek</td><td>✅ Çekirdek tamam (arayüz Faz 5'te)</td><td><code>src/sim/</code>: balance, state, layout, rates, score, actions, preview. K-016–K-029 kit önerileriyle kapatıldı. 20 test geçiyor; 10 günlük denge testi: 24/24 yapı, puan 95.4, kazanma var. Arayüz bağlantısı Faz 5'te.</td></tr>
 <tr><td>5 · Arayüz</td><td>Bekliyor</td><td>Gösterge paneli (Yaşam, Enerji, Görev).</td></tr>
 <tr><td>6 · Test ve cila</td><td>Bekliyor</td><td>Takım dışından 2 kişiyle test.</td></tr>
 <tr><td>7 · Yayın ve sunum</td><td>Bekliyor</td><td>GitHub Pages, yedek demo, 60 sn kayıt, veri sayfası, PDF sunum.</td></tr>
@@ -54,6 +55,20 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <tr><td>K-013</td><td>2</td><td>Başarı formülü</td><td>Kitteki örnek formül</td><td>Yaşam %30 + tamamlama %30 + mürettebat %15 + enerji %15 + az ikmal %10; hedef %80; O2/su/gıda sıfırsa erken bitiş.</td></tr>
 <tr><td>K-014</td><td>2</td><td>Serbest kart</td><td>Atlandı</td><td>Kart sunuldu, yanıt verilmedi; Faz 3'e geçildi.</td></tr>
 <tr><td>K-015</td><td>3</td><td>Faz 3 iş bölümü</td><td>Görsel + Tripo üretimi 3D ekibinde; kayıt, sahne birleştirme, geçici blok kod editöründe</td><td>Kullanıcı: "Tripo benim işim değil, 3D'ciler halleder". Tripo kredisi ve Faz 3 kartları 3D ekibinde.</td></tr>
+<tr><td>K-016</td><td>4</td><td>Zaman modeli</td><td>A · 24 saat + "Günü bitir"</td><td>Zaman kendiliğinden akmaz; 1x/2x atlandı.</td></tr>
+<tr><td>K-017</td><td>4</td><td>İnşaat saati</td><td>B · Açık</td><td>Başlatma/taşıma/sökme: küçük 1, orta 2, büyük 4 saat.</td></tr>
+<tr><td>K-018</td><td>4</td><td>Gün sonu sorusu</td><td>C · İkisi</td><td>Kalan saat ≤ 2 ya da kuyruk boş + yaşam karşılanması ≥ %80.</td></tr>
+<tr><td>K-019</td><td>4</td><td>Görev sistemi</td><td>B · Yapı eylemleri</td><td>3 tür: Sera toplama, Bilim ölçümü, Oksijen takviyesi; saat + enerji; astronot duran model.</td></tr>
+<tr><td>K-020</td><td>4</td><td>Olaylar</td><td>Güneş patlaması + uzun gece</td><td>6. gün güneş patlaması; 7–8. gün uzun gece; geri sayımlı ön uyarı.</td></tr>
+<tr><td>K-021</td><td>4</td><td>Kütle bütçesi</td><td>Kapalı</td><td>Kit önerisi.</td></tr>
+<tr><td>K-022</td><td>4</td><td>Depolama</td><td>Açık</td><td>Batarya +120 kWh, sıvı deposu +70 su, kargo +45 yiyecek, mutfak +25 yiyecek.</td></tr>
+<tr><td>K-023</td><td>4</td><td>Gece-gündüz</td><td>Uzun gece olayı yeterli</td><td>Normal günler güneşli; uzun gecede güneş 0.</td></tr>
+<tr><td>K-024</td><td>4</td><td>Yerleştirilemez alan</td><td>Yok</td><td>Tüm ızgara açık.</td></tr>
+<tr><td>K-025</td><td>4</td><td>Bölge çarpanları</td><td>Örnek Oyun değerleri</td><td>Slater 1.00/1.00/1.00 · Malapert 1.30/0.80/0.90 · Nobile 1.15/0.95/1.00 · Cabeus B 0.70/1.40/1.20 (güneş/su/ısı).</td></tr>
+<tr><td>K-026</td><td>4</td><td>Faktör kuralları</td><td>A · Kaynaklı faktörler</td><td>Her gruptan en az bir faktör, 2–3 kapalı döngü.</td></tr>
+<tr><td>K-027</td><td>4</td><td>Diğer kural setleri</td><td>Kitteki gibi</td><td>Açılma günü, yapım süresi, adet sınırı, sökme/taşıma/yön, tamamlama ağırlığı %30.</td></tr>
+<tr><td>K-028</td><td>4</td><td>Denge sayıları</td><td>Örnek Oyun değerleri</td><td><code>src/sim/balance.js</code>; denge testiyle ayarlanır.</td></tr>
+<tr><td>K-029</td><td>4</td><td>Atlanan kartlar</td><td>Atlandı</td><td>1x/2x, toz fırtınası, astronot adı/hareketi, aşınma/bakım, kütle bütçesi.</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -111,7 +126,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <li><b>Başarı:</b> yaşam %30 + tamamlama %30 + mürettebat %15 + enerji %15 + az ikmal %10; hedef 10. günde %80. (Oyun puanı)</li>
 <li><b>Ekran:</b> 3 grup (Yaşam, Enerji, Görev); her sayının yanında NASA ya da Oyun rozeti; kaynak %20 altında kırmızı yanıp söner.</li>
 </ul>
-<p><b>Faz 4 başında sorulacak kartlar:</b> olaylar, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi ve türleri, astronot adı, faktör kuralları, depolama, gece-gündüz, yerleştirilemez alan.</p>
+<p><b>Faz 4 kararları (K-016–K-029):</b> zaman modeli A ("Günü bitir"), inşaat saati B (küçük 1 / orta 2 / büyük 4 saat), görev sistemi B (Sera toplama, Bilim ölçümü, Oksijen takviyesi), olaylar güneş patlaması (6. gün) + uzun gece (7–8. gün), depolama açık, kütle bütçesi kapalı, uzun gece dışında ayrı gündüz-gece döngüsü yok. Ayrıntı: <code>kurallar.md</code> §8.</p>
 
 <h2>7. Yapılar ve 3D model durumu (zorunlu 24 + 4 astronot)</h2>
 <table>
@@ -154,6 +169,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <ul>
 <li>Tripo bakiyesi (1000 kredi ≈ 10 USD) kit tahmininin (en az 20 USD) altında; ek kredi kararı 3D ekibinde.</li>
 <li>3D ekibinden 24 yapı + 4 astronot GLB'si bekleniyor; gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak.</li>
+<li>Faz 4 çekirdeği tamam (<code>src/sim/</code>, 20 test); Faz 5 arayüzüne (gösterge paneli, "Günü bitir", inşaat kuyruğu, yerleştirme önizlemesi) henüz bağlanmadı. Faz 5 karar kartları (ana menü, açılış sahnesi, mini harita, gün sonu özeti, yönlendirme, bilgi notları, canlılık öğeleri, renkler) henüz sorulmadı.</li>
 <li>NASA kütle dengesi tablosunun birincil bağlantısı bulunacak.</li>
 <li>"Reaktör habitattan 1 km" bilgisinin kaynağı bulunacak; yoksa "Oyun" rozeti.</li>
 <li>4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.</li>
@@ -172,6 +188,7 @@ Tripo girişi tamam, bakiye 1000 kredi (10 USD). Kit tahmini zorunlu 24 + 4 astr
 <ul>
 <li>15 Aralık 2026 · İlk rapor: Faz 0–2 tamamlandı, Faz 3 öncesi durum.</li>
 <li>15 Aralık 2026 · Faz 3 ara güncelleme: listeler, model vitrini, geçici bloklar ve kayıt dosyası eklendi (commit 6d8de71, c15518d, c205303); K-014, K-015 işlendi; 28 model bekleniyor. Google Doküman kopyası eşitlendi.</li>
+<li>15 Aralık 2026 · Faz 4 çekirdeği: kit önerileriyle K-016–K-029 kapatıldı; <code>src/sim/</code> yazıldı; 20 test ve 10 günlük denge senaryosu (24/24 yapı, puan 95.4) geçti (commit 809668d). Faz 3 modelleri bekleniyor.</li>
 </ul>
 
 </body>
