@@ -5,7 +5,7 @@
 #   .\scripts\tripo-uret.ps1 -Sadece reactor            # yalnızca tek model (taslak deneme)
 #   .\scripts\tripo-uret.ps1 -Butce 300 -Planla         # yalnızca tahmin, hiçbir şey üretmez
 # Kurallar: onaysız üretmez, bütçeyi aşmaz, bozuk modeli kendiliğinden yeniden üretmez,
-# ilk modelden sonra durup onay ister (taslak deneme), harcamayı varliklar\kredi-kaydi.csv dosyasına yazar.
+# ilk modelden sonra durup onay ister (taslak deneme), harcamayı varliklar\kredi-kaydi-kisi<N>.csv dosyasına yazar (her kişi ayrı dosya, git çakışması olmaz).
 # Gizli bilgi okumaz: yalnızca "tripo balance" ve "tripo make" çalıştırır.
 
 param(
@@ -75,7 +75,7 @@ $yanit = Read-Host "`nBu planı onaylıyor musunuz? Üretim kredi harcar. Onay i
 if ($yanit -ne 'E') { Write-Host 'İptal edildi; kredi harcanmadı.'; return }
 
 # 3. Üretim
-$kayit = 'varliklar\kredi-kaydi.csv'
+$kayit = "varliklar\kredi-kaydi-kisi$Kisi.csv"
 if (-not (Test-Path $kayit)) { 'tarih,id,model,doku,harcanan_kredi,kalan_kredi' | Out-File $kayit -Encoding utf8 }
 $harcanan = 0; $n = 0
 foreach ($it in $plan) {
