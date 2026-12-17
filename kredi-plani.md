@@ -64,6 +64,7 @@ Sıra krediye göre bilinçli seçildi: kredi biterse eksik kalanlar en az önem
 4. Önce tek model denenir (Aşama 1); olmadan toplu üretime geçilmez.
 5. Her üretim ayrıca kullanıcı onayıyla başlar; onaysız Tripo'da model üretilmez.
 6. Zayıf görsel Tripo'ya gönderilmez: 3-4 görsel üretilip en temizi seçilir (`ortak-prompt.md` kontrol listesi).
+7. Hoca önerisi (basit geometri, taslak deneme, grup üretimi): `--dry-run` denemesinde üçgen sayısı fiyatı değiştirmedi; **v3.1 modeli tahminen 30 kredi** (P2: 110). Kalite denenmeden karar verilmez; ilk model v3.1 ile üretilip vitrinde karşılaştırılır. Ayrıntı: `varliklar/paylasim-promptlar.md`.
 
 ## 5. Karar (K-049)
 
