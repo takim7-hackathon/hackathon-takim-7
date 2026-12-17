@@ -21,7 +21,7 @@ Bölge bölge sayılar Moon Trek / LRO verisinden alınacak. Doğrulanmayan say�
 
 | # | Grup | Kaynak | Doğrulanan bilgi | Oyunda |
 |---|---|---|---|---|
-| 1 | Yaşamsal | NASA BVAD (Life Support Baseline Values and Assumptions) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün | Günlük tüketim kuralları (K-032). *Kitteki 0,89/2,79/1,76/1,08 birincil kaynakta bulunamadı.* |
+| 1 | Yaşamsal | NASA BVAD 2018 sürümü (Anderson ve ark. 2018) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/kişi/gün; içme suyu 2,0 (BVAD Rev 2) | Günlük tüketim kuralları (K-032, K-051, K-052). *Kitteki 0,89 ve 1,08 BVAD Rev 2'de var (O2 0,895 · CO2 1,085); farklı sürüm.* |
 | 2 | Yaşamsal | NASA · ISS su geri kazanım | ECLSS toplam su geri kazanımı %98 (öncesi %93–94) | Su geri kazanım yapısı: kullanılan suyun %98'i döner |
 | 3 | Yaşamsal | NTRS 20205008303 · Kutup suyuyla Ay ISRU | Buz gölgeli kraterde kazılır, aydınlık sırtta işlenir; elektroliz, su çıkarma ve sıvılaştırma her biri ~20 kW | Kapalı döngü: buzlu regolit → su rafinerisi → su → elektroliz → oksijen. ISRU en büyük güç tüketicisi |
 | 4 | Çevresel | NASA Moon Facts | Ay, bizden bakınca 29 günde bir döner; yüzeyin bir kısmı aydınlık, bir kısmı karanlıktır | Gece-gündüz döngüsü; gece güneş paneli üretmez, batarya devreye girer. *"~14 gün gece" bu döngünün yarısı; kutupta süre değişir* |

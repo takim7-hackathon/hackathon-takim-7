@@ -14,7 +14,7 @@ export const GAME = {
   mandatoryCount: 24, // K-008, K-011 · Oyun
 };
 
-// kg/kişi/gün · NASA BVAD (NASA/TP-2015-218570/REV2; K-032). Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız.
+// kg/kişi/gün · NASA BVAD 2018 sürümü (Anderson ve ark. 2018; K-032, K-051). Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız.
 // Değer src/data kopyasından gelir. CO2 (1,04 kg/kişi/gün) şimdilik simülasyonda kullanılmıyor.
 const crew = RECORDS.crewDaily.values;
 export const CREW_DAILY = { o2: crew.o2, water: crew.water, food: crew.food };

@@ -8,13 +8,14 @@ export const SNAPSHOT = {
     "crewDaily": {
       "label": "Mürettebat günlük tüketimi (kg/kişi/gün)",
       "values": { "o2": 0.82, "water": 4.35, "food": 1.51, "co2": 1.04 },
-      "source": "NASA BVAD · NASA/TP-2015-218570/REV2 (K-032)",
-      "url": "https://ntrs.nasa.gov/citations/20210024855",
+      "source": "NASA BVAD · 2018 sürümü (Anderson ve ark. 2018; K-032, K-051)",
+      "url": "https://www.frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full",
+      "compareRev2": "https://ntrs.nasa.gov/citations/20210024855",
       "readVia": "https://www.frontiersin.org/journals/space-technologies/articles/10.3389/frspt.2024.1461389/full",
       "fetchedAt": "2026-12-15",
       "license": "ABD hükümeti eseri, kamu malı (NASA)",
       "verified": true,
-      "note": "Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız. Sayılar Frontiers 2025 makalesi üzerinden okundu (BVAD 2018). CO2 simülasyonda kullanılmıyor. Kitteki eski tablo (0,89 · 2,79 · 1,76) birincil kaynakta bulunamadığı için bırakıldı."
+      "note": "Su = toplam su (içme + hijyen vb.), yiyecek = ambalajsız. Sayılar Frontiers 2025 makalesi üzerinden okundu (BVAD 2018). CO2 simülasyonda kullanılmıyor. O2, CO2 ve su makalede birebir okundu; yiyecek 1,51 yalnızca özet düzeyinde doğrulandı. BVAD Rev 2 (Şub 2022) Tablo 3-31 farklı değerler verir (O2 0,895 · CO2 1,085 · içilebilir su 3,217 · yiyecek 0,800 kuru); kitteki 0,89 ve 1,08 bu sürümdendir (K-051)."
     },
     "resupplyDelay": {
       "label": "İkmal gecikmesi (dayanak)",

@@ -21,7 +21,7 @@ Yüzdeler ve çarpanlar oyun puanıdır; ekranda "oyun kuralı" diye yazılır.
 |---|---|---|---|
 | Günlük akış | Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir | Oyun | Çekirdek kural 2. Dengede kullanılan tüketim sayıları Faz 4'te NASA BVAD sayılarıyla (K-032) |
 | Sıfır kaynağı | Biri sıfıra inerse başarı yüzdesi hızla düşer; oksijen/su/gıda sıfırlanırsa oyun erken biter | Oyun | K-013 |
-| Günlük tüketim (kişi başı) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/gün · içme suyu 2,0 kg | NASA · içme suyu Oyun (teyit bekliyor) | K-032 · NASA BVAD (Anderson ve ark. 2018). Kitteki 0,89/2,79/1,76/1,08 birincil kaynakta bulunamadı |
+| Günlük tüketim (kişi başı) | O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 (ambalajsız) kg/gün · içme suyu 2,0 kg | NASA (içme suyu 2,0 kg dahil, K-052) | K-032, K-051 · NASA BVAD **2018 sürümü** (Anderson ve ark. 2018). İçme suyu 2,0: BVAD Rev 2 (2022) Tablo 3-31/4-20. Kitteki 0,89 ve 1,08 BVAD Rev 2'dendir (O2 0,895 · CO2 1,085) |
 | Su geri kazanımı | %98 | NASA | NASA · ISS su geri kazanımı (`arastirma.md`) |
 | Kapalı döngü | Buz → su rafinerisi → su → elektroliz → oksijen → yaşam desteği → su geri kazanım | NASA | NTRS 20205008303 (Kutup suyuyla Ay ISRU) + NASA · ISS su geri kazanımı (`arastirma.md`) |
 | Moral | 0–100. Uyku/özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür | Oyun | Çekirdek kural 6 |
