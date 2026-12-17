@@ -133,7 +133,7 @@ Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, 
 **18. Astronot**: konsept eki yok; kitteki hazır prompt aynen kullanılır (yalnızca `astronaut-1` Tripo ile üretilir).
 
 ## Kodla çizilecek yapılar
-Koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu ve menzil genişletici kodla çizilir. Aynı halka ölçüsünü ve renkleri kullanırlar; koridor ve hava kilidi iki ucunda bu halkayı taşır. Kategori rengi (Güç turuncu, Yaşam alanı mavi…) promptta değil sahnede kodla verilir.
+Koridor, yol, araç park, sıvı deposu, rover garajı ve kargo deposu kodla çizilir; menzil genişletici elektrik rölesi modelinden türetilir (`kredi-plani.md`). Aynı halka ölçüsünü ve renkleri kullanırlar; koridor ve hava kilidi iki ucunda bu halkayı taşır. Kategori rengi (Güç turuncu, Yaşam alanı mavi…) promptta değil sahnede kodla verilir.
 
 ## Görsel seçerken kontrol listesi
 - Silüet uzaktan okunuyor mu?
