@@ -26,8 +26,8 @@ Dil: **M** metal modül (hizmet eden) · **R** regolit kabuk (hizmet edilen) · 
 ### Aşama 1 · Deneme üçlüsü (330 kredi)
 | # | id | Yapı | Etiket | Dil |
 |---|---|---|---|---|
-| 1 | reactor | Reaktör | NASA | M (görsel hazır: `eskizler/reactor.webp`) |
-| 2 | sleep-quarters | Uyku alanı | NASA | R (görsel seçildi: `eskizler/sleep-quarters.webp`) |
+| 1 | reactor | Reaktör | NASA | M (referans görsel: `eskizler/reactor.webp`) |
+| 2 | sleep-quarters | Uyku alanı | NASA | R (referans görsel: `eskizler/sleep-quarters.webp`) |
 | 3 | central-hub | Merkez yapı | Oyun | G (4 koridor ağızlı görsel bekleniyor; ızgaraya uyum için) |
 
 Üçü vitrinde yan yana görülür; konsept tutmuyorsa ortak ekler düzeltilir, sonra devam edilir.

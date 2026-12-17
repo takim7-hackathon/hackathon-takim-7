@@ -42,7 +42,10 @@ Her prompt kitteki hazır promptun [MALZEME] ve ek cümleyle uyarlanmış hâlid
 
 ### Güç ve sanayi (M · metal)
 
-**1. Reaktör** · görsel `eskizler/reactor.webp` hazır, konsepte uyuyor, yeniden üretilmez.
+**1. Reaktör** (örnek görsel: `eskizler/reactor.webp`; herkes kendi promptunu üretir, örnek yalnız referans)
+```
+Tek bir reaktör, izometrik görünüm, dikey silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte radyatör kanatları, taban tankları), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
 
 **2. Soğutma**
 ```

@@ -1,13 +1,18 @@
-# Takım 7 · Görsel promptları (3 kişi, sırayla)
+# Takım 7 · Görsel promptları (28 model, 3 kişi)
 
-Her prompt başka bir yapay zekaya (görsel üretici) verilir. Her yapı için 3-4 görsel üretin, en temizini seçin. Kontrol listesi en altta. Reaktör ve uyku alanı görselleri hazır; merkez yapı 4 koridor ağızlı olarak 2. kişide.
+24 yapı + 4 astronot = 28 prompt. Herkes kendi bölümündekileri görsel üretici bir yapay zekaya verir. Her yapı için 3-4 görsel üretin, kontrol listesine göre en temizini seçin (liste en altta).
 
-Akış: görseli üret → kontrol listesine göre seç → 3D ekibine gönder (Claude Code eskizler/ klasörüne kaydeder, --dry-run ile kredi tahmini alır, onayla üretir).
-Her yapı için dosya adı: `eskizler/<id>.webp`.
+Akış: görseli üret → seç → dosya adı `<id>.webp` (örnek: `reactor.webp`) → 3D ekibine gönder. Claude Code görseli `eskizler/` içine kaydeder, `--dry-run` ile kredi tahmini alır; Tripo'da üretim yalnızca onayla başlar.
+Konsept: kapsül üs + regolit kabuk (K-048). Metal yapılar ve regolit yapılar farklı dilde yazıldı; promptları değiştirmeyin, yalnız detay eklemek gerekirse 3-4 detayı aşmayın.
 
 ---
 
-## 1. KİŞİ · Güç ve sanayi (metal modüller)
+## 1. KİŞİ · Güç ve sanayi (metal modüller) · 10 prompt
+
+**Reaktör** (`reactor`)
+```
+Tek bir reaktör, izometrik görünüm, dikey silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte radyatör kanatları, taban tankları), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
 
 **Soğutma** (`cooling`)
 ```
@@ -56,7 +61,12 @@ Tek bir sıvı deposu, izometrik görünüm, yalıtımlı tank, mat beyaz-gri me
 
 ---
 
-## 2. KİŞİ · Yaşam alanı, koruma ve geçiş (regolit kabuk + geçiş)
+## 2. KİŞİ · Yaşam alanı, koruma ve geçiş (regolit kabuk) · 9 prompt
+
+**Uyku alanı** (`sleep-quarters`)
+```
+Tek bir uyku alanı, izometrik görünüm, yuvarlak kapsül kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (yuvarlak pencereler), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
 
 **Mutfak ve gıda deposu** (`galley`)
 ```
@@ -98,14 +108,14 @@ Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri met
 Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çift kapı, basınç kolu), modüler kapsül mantığı: gövdesinin iki karşı yanında yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
 
+---
+
+## 3. KİŞİ · Lojistik ve astronotlar · 9 prompt
+
 **Koridor** (`corridor`)
 ```
 Tek bir koridor, izometrik görünüm, düz silindirik tünel parçası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (iki ucunda kalın halka flanş, perçinli gövde, küçük yuvarlak pencere), modüler kapsül mantığı: iki ucunda yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
-
----
-
-## 3. KİŞİ · Lojistik ve astronotlar
 
 **Yol** (`road`)
 ```
@@ -153,9 +163,9 @@ Tek bir astronot figürü, izometrik görünüm, ayakta, uzay giysisi, mat beyaz
 
 - Yapı tam görünüyor, kadrajdan taşmıyor
 - Düz açık gri arka plan; zemin, gölge, arazi yok
-- Yazı, logo, bayrak, ölçü oku, çizim çizgisi yok (ör. "NITROUS…" yazılı çizimler olmaz)
-- Kalın, büyük formlar; ince merdiven, korkuluk, küçük boru yok
+- Yazı, logo, bayrak, ölçü oku, çizim çizgisi yok ("NITROUS…" gibi yazılı çizimler olmaz)
+- Kalın, büyük formlar; ince merdiven, korkuluk, küçük boru az
 - Metal yapılarda tek yuvarlak bağlantı halkası net; regolit yapılarda katmanlı yumuşak doku, yuvarlak pencere, sıcak ışık
 - Merkez yapıda tam 4 koridor ağzı (ön, arka, sol, sağ)
-- Hazır örnekler: `eskizler/reactor.webp` (metal), `eskizler/sleep-quarters.webp` (regolit); yeni görseller bunlara benzemeli
+- Örnek referanslar GitHub'da: `eskizler/reactor.webp` (metal), `eskizler/sleep-quarters.webp` (regolit)
 
