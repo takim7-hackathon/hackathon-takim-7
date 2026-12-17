@@ -3,3 +3,7 @@ dist/
 .claude/settings.local.json
 .env
 .env.*
+
+# Tripo local output and context
+tripo-out/
+.tripo/

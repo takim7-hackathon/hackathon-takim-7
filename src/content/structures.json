@@ -8,7 +8,7 @@
     { "id": "protection", "name": "Koruma ve bilim", "color": "#e8655f" }
   ],
   "structures": [
-    { "id": "reactor", "name": "Reaktör", "category": "power", "tag": "NASA", "model": null,
+    { "id": "reactor", "name": "Reaktör", "category": "power", "tag": "NASA", "model": "reactor.glb",
       "fact": { "text": "NASA'nın fisyon yüzey gücü çalışmasında reaktör kullanıcılardan en az 1 km uzağa konur; fazla ısı radyatörle atılır.", "source": "NTRS 20220004670 · NASA Fission Surface Power" } },
     { "id": "battery", "name": "Batarya", "category": "power", "tag": "NASA", "model": null,
       "fact": { "text": "Ay üssünde enerji depolama, gece ve kesintide gücü sürdürmek için planlanır.", "source": "NTRS 20220005105" } },

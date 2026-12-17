@@ -89,6 +89,7 @@ Seçim: **B**. Kredi sınırı ayrıca belirlenecek (öneri 37 dolar). `karar-gu
 |---|---|---|---|
 | 2026-12-15 | Başlangıç bakiyesi | 0 | 1000 |
 | 2026-12-17 | Reaktör, uyku alanı, merkez yapı için yalnız `--dry-run` (üretim yok) | 0 | 1000 |
+| 2026-12-18 | Reaktör üretildi (v3.1, dokulu, 10 bin üçgen; tahmin 30, gerçek 30) | 30 | 970 |
 
 ## 8. Karar günlüğünde bulunan sayı hatası
 

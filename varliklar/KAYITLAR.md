@@ -17,7 +17,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
 |---|---|---|---|---|---|---|---|---|---|
-| reactor | Reaktör | bekliyor | | | | | | | |
+| reactor | Reaktör | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 43e1e4ec) | 2026-12-18 | `eskizler/reactor-sade.webp` | `varliklar/ortak-prompt.md` #1 (görsel başka yapay zekayla, "basit geometri" eki) | ≤10000 (ayar) | 30 | Kendi görselimizden Tripo ile üretildi |
 | battery | Batarya | bekliyor | | | | | | | |
 | power-relay | Elektrik rölesi | bekliyor | | | | | | | |
 | range-extender | Menzil genişletici | bekliyor | | | | | | | |
