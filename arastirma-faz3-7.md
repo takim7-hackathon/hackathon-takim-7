@@ -12,7 +12,9 @@ Karşılaştırma (aynı konuda, farklı tanım): ICES 2022 bildirisi egzersizli
 
 **Takıma öneri (karar kartı gerekir):** içme suyu 2,0 kg'ın etiketi "Oyun" yerine "NASA BVAD" olabilir. Oyun sayısı değişmez, yalnız etiket. Karar takımındır.
 
-**Dikkat, ayrı bir tutarsızlık (kontrol edilmeli):** K-032'deki sayıların (O₂ 0,82 · CO₂ 1,04 · toplam su 4,35 · yiyecek 1,51) **BVAD Rev 2 Tablo 3-31'de görünmedi.** Tabloda şunlar var: O₂ tüketimi 0,895 · CO₂ yükü 1,085 · yiyecek katı kütlesi 0,800 (kuru) · toplam içilebilir su 3,217 kg/kişi-gün. K-032'nin sayıları BVAD'ın başka bir tablosundan ya da başka bir sürümünden gelmiş olabilir. Hangi tablo/sürüm olduğunu K-032'yi yazan kişi `kurallar.md`'ye kaynak olarak (tablo numarasıyla) eklemeli. Bunu çözmeden "NASA" rozetini bu dört sayıda tutmak veri dürüstlüğü kuralını riske atar. (Ben 4,35 sayısını BVAD'da yalnızca hijyen/yemek hazırlama satırlarında buldum, "toplam su" olarak değil.)
+**ÇÖZÜLDÜ (18.12, K-051/K-052):** K-032'nin dört sayısı BVAD'ın **2018 sürümündendir** (Anderson ve ark. 2018); Frontiers 2025 makalesinde O₂ 0,818 · CO₂ 1,040 · su 4,350 birebir görüldü, yiyecek 1,510 yalnız özet düzeyinde. Günlükteki "Rev 2" bağlantısı yanlıştı; kaynak etiketi düzeltildi, sayılar değişmedi. Kitteki 0,89 ve 1,08, Rev 2'de var (0,895 ve 1,085). İçme suyu rozeti "NASA" yapıldı. Aşağıdaki paragraf ilk bulgunun kaydıdır.
+
+**Dikkat, ayrı bir tutarsızlık (kontrol edilmeli; aşağıda çözüldü):** K-032'deki sayıların (O₂ 0,82 · CO₂ 1,04 · toplam su 4,35 · yiyecek 1,51) **BVAD Rev 2 Tablo 3-31'de görünmedi.** Tabloda şunlar var: O₂ tüketimi 0,895 · CO₂ yükü 1,085 · yiyecek katı kütlesi 0,800 (kuru) · toplam içilebilir su 3,217 kg/kişi-gün. K-032'nin sayıları BVAD'ın başka bir tablosundan ya da başka bir sürümünden gelmiş olabilir. Hangi tablo/sürüm olduğunu K-032'yi yazan kişi `kurallar.md`'ye kaynak olarak (tablo numarasıyla) eklemeli. Bunu çözmeden "NASA" rozetini bu dört sayıda tutmak veri dürüstlüğü kuralını riske atar. (Ben 4,35 sayısını BVAD'da yalnızca hijyen/yemek hazırlama satırlarında buldum, "toplam su" olarak değil.)
 
 ## B. Dört bölge: ölçüt sayıları
 
@@ -65,6 +67,20 @@ NASA'nın Moon Base sistemleri sayfası ve RadWorks makalesi **çoğu yapı içi
 - **Faz 7 tek sayfa "Hangi veriyi neden kullandık":** kolonlar: Veri · Kaynak adı · Alındığı tarih · Oyunda neye dönüştü. Başlangıç satırları bu dosyadan: içme suyu 2,0 (BVAD Tablo 4-20/3-31 → günlük su tüketimi) · reaktör 1 km (NASA Glenn FSP → yapı yerleşim kuralı) · 9 aday bölge (NASA 2024 → bölge seçim ekranı) · kalış ~6 gün (LPSC 2026 → "ilk kalış" notu).
 - **Yedek demo (internet yok):** bu dosyadaki sayılar `src/data/` içine kaynak/tarih/lisansla kopyalanmalı; ekranda "KAYITLI · tarih" etiketi.
 - **Sunum (PDF, 8–10 slayt):** kaynak olarak `karar-gunlugu.md`, `varliklar/KAYITLAR.md`, `arastirma.md` ve bu dosya.
+
+## H. NASA Moon Base mimari rehberi (takımın ekran görüntüleri, 18.12)
+Rehber PDF'i aracımızla indirilemedi (10 MB üstü); takım ekran görüntülerini paylaştı. Sayfa numarası görünmüyor; alıntı kaynağı "NASA Moon Base architecture user's guide (ekran görüntüsü)". Görüntülerde okunanlar:
+- **Güç:** hedef 5 kW üretim ve depolama, **120+ saat karanlıkta hayatta kalma**; gece için RTG (radyoizotop ısı üreteci) gösterimi. İşlevsel boşluklar: güç üret, depola, dağıt (güney kutbunda). Güneş enerjisi için aydınlanma bilgisi ve panel performansı gerekli.
+- **Konut:** kısa (gün–hafta) ve orta (ay+) süreli basınçlı ortam; hijyen, egzersiz, beslenme, tıbbi destek, atık yönetimi; mürettebatsız dönemde işletme.
+- **Hareketlilik:** küçük faydalı roverlar ve zıplayıcılar; büyük mürettebatlı/mürettebatsız roverlar **10 km/saat**; PSR (kalıcı gölge) içinde basınçsız hareket ayrı boşluk.
+- **Lojistik:** basınçlı malzeme, su ve gazların habitata aktarımı; basınçlı yapıların birbirine bağlanması.
+- **Kargo taşıma:** güney kutbuna **2 ton** kargo kapasiteli inişçi hedefi.
+- **Haberleşme:** ikinci yörünge röle takımyıldızı, **>500 Mbps**; konum, seyrüsefer ve zaman servisi.
+- **Otonom/robotik:** 10 kg yük elleme gösterimi; saha hazırlığı; kabloların uzaktan takılıp sökülmesi.
+- **Toz ve çevre:** toz aşındırıcı ve statik elektrikli; toza dayanıklı elektrik bağlantıları ve basınçlı bağlantı noktaları gerekli; iniş sırasında roket egzozunun yüzeyi savurması (PSI) bilgi boşluğu.
+- **Mars bağlantısı:** nükleer güç, bağımsız işletme, insan faktörleri, lojistik stratejiler.
+
+**Oyunda ne işe yarar (öneri, karar takımın):** batarya yapısı için "120 saat karanlık" dayanak olabilir (oyundaki "uzun gece" olayı Oyun değeri kalır, bu yalnız gerçek bilgi notu); rover/araç park notu için 10 km/saat; iniş alanı notu için 2 ton kargo; kablo/elektrik rölesi notu için "toza dayanıklı bağlantı". Her notun yanında kaynak adı yazılmalı.
 
 ## G. Kaynaklar (okunan belgeler)
 - NASA BVAD, NASA/TP-2015-218570 Rev 2 (Şubat 2022): ntrs.nasa.gov/citations/20210024855

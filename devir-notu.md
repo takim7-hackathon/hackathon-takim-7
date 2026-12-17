@@ -60,3 +60,9 @@ Ne yapıldı: Açılış sahnesi kararı değişti: K-047 (Olsun, Esc ile geçil
 Kararlar: K-047. Sahne içeriği/süresi tasarımcıya bırakıldı (`arayuz-rehberi.md` 2.1).
 Açık işler: (1) K-032'deki O2 0,82 · CO2 1,04 · su 4,35 · yiyecek 1,51 sayıları BVAD Rev 2 Tablo 3-31'de görünmedi (orada 0,895 · 1,085 · 3,217 · 0,800 kuru); K-032'yi yazan kişi kaynak tabloyu `kurallar.md`'ye yazmalı, yoksa `balance.js` ve rozetler gözden geçirilmeli. (2) Moon Trek 4 bölge × 5 ölçüt. (3) İçme suyu rozeti kararı. (4) Sahne kodu henüz yok; tasarım gelince yazılır.
 Sıradaki adım: Tasarımcı sahne içeriğini seçer; K-032 kaynağı netleşir.
+
+## Rapor yeniden düzenlendi ve veri düzeltmeleri · 2026-12-18
+Ne yapıldı: Takım raporu (`rapor/takim7-rapor.html`) en üste 7 fazlık genel ilerleme özeti (%56) ve faz bazlı detaylı raporlar eklenerek yeniden düzenlendi, eski bölümler korundu. K-051 (K-032 kaynak etiketi: BVAD 2018 sürümü, sayılar aynı), K-052 (içme suyu 2,0 kg rozeti NASA), K-053 (K-011 sayımı 16 NASA / 8 Oyun) işlendi. Moon Base rehberi bulguları `arastirma-faz3-7.md` bölüm H'ye yazıldı.
+Kararlar: K-051, K-052, K-053. Bölge çubukları (A gerçek veri / B Oyun / C karma) grup anketine bırakıldı.
+Açık işler: 28 modelin hiçbiri üretilmedi (kredi 1000, harcanan 0); kredi sınırı takım kararı bekliyor; yiyecek 1,51 birebir doğrulama; Moon Trek (anket sonucuna göre); açılış sahnesi kodu (K-047); nihai arayüz tasarımı.
+Sıradaki adım: Reaktör ile tek model denemesi (v3.1), gelen GLB'lerin kaydı; tasarımcı ekranı.
