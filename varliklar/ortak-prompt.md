@@ -1,43 +1,147 @@
-# Ortak prompt (K-033 · "Kapsül üs" konsepti)
+# Ortak prompt (K-033 + K-048 · "Kapsül üs + regolit kabuk")
 
-Tüm Tripo görsel promptlarına eklenen ortak dil. Amaç: 17 yapının aynı üssün parçaları gibi görünmesi.
+Tripo görsel promptlarının ortak dili. Amaç: 17 yapının aynı üssün parçaları gibi görünmesi ve "yalnızca yapı değil, yaşam" fikrini göstermesi.
 
 ## Konsept
-- **Metabolizma kapsülleri** (Kisho Kurokawa, Kenzo Tange ilhamı): üs, merkez yapıya takılan kapsül modüllerle büyür. Her kapsülde aynı bağlantı halkası (flanş) görünür; koridor ve hava kilidi bu halkaya takılır.
-- **Hizmet eden / hizmet edilen mekân** (Louis Kahn ilhamı): teknik yapılar ağır ve sert, yaşam alanları yumuşak ve aydınlık görünür.
-- Bunlar mimari ilhamdır, NASA verisi değildir ("Oyun" rozeti).
+Hocanın bülteni (EarthBase Uzay Gündemi No: 03, "Ayda yaşam tasarlamak") beş yaklaşım gösteriyor. Üssümüze karşılıkları:
+
+| Yaklaşım | Fikir | Modellemede |
+|---|---|---|
+| Ariel Ekblaw | Modüler, akıllı yapı sistemleri | Teknik yapılar metal kapsül modül; hepsinde aynı bağlantı halkası |
+| Nader Khalili | Ay'ın yerel malzemesiyle (regolit) yapılaşma | Yaşam alanları açık gri regolit, katmanlı 3B baskı yüzey |
+| Foster + Partners | Zorlu koşullara karşı koruyucu kabuk | Yaşam alanları ve radyasyon sığınağı kabukla örtülü kubbe |
+| SOM / Moon Village | Sürdürülebilir yerleşim ve topluluk | Merkez yapı ortak meydan: cam çatılı, geniş, davetkar |
+| Melodie Yashar | İnsan odaklı yaşam alanları | Yaşam alanlarında yuvarlak pencere, sıcak ışık, yeşil (sera) |
+
+Ek ilham: Kisho Kurokawa ve Kenzo Tange (Metabolizma kapsülleri), Louis Kahn (hizmet eden / hizmet edilen mekân). Hepsi mimari ilhamdır, NASA verisi değildir ("Oyun" rozeti). Bülten görseli Tripo'ya verilmez (marka içerir), yalnızca ilham alınır.
 
 ## Kalıp (kitteki, değişmedi)
 ```
-Tek bir [YAPI], izometrik görünüm, [ŞEKİL], mat beyaz-gri metal, işlevini gösteren 3-4 detay ([DETAY]), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+Tek bir [YAPI], izometrik görünüm, [ŞEKİL], [MALZEME], işlevini gösteren 3-4 detay ([DETAY]), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+Kitte [MALZEME] hep "mat beyaz-gri metal"dir. Biz grup başına değiştiriyoruz.
+
+## Üç dil
+
+**M · Metal modül** (hizmet eden, teknik): malzeme `mat beyaz-gri metal`, ek:
+```
+modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar
 ```
 
-## Ortak ek (hepsine, [DETAY] parantezinden sonra, "düz açık gri arka plan"dan önce)
+**R · Regolit kabuk** (hizmet edilen, yaşam): malzeme `açık gri regolit, katmanlı 3B baskı yüzey`, ek:
 ```
-modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler
+modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık
 ```
+Kabuk yapının kendisidir; zemin ya da arazi çizilmez ("çevresinde arazi yok" kuralı sürer).
 
-## Gruba özel ek (ortak ekin yanına)
-| Grup | Yapılar | Ek cümle |
-|---|---|---|
-| Hizmet eden (teknik) | reactor, cooling, battery, power-relay, life-support, water-recovery, water-refinery, radiation-shelter, landing-pad | `ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar` |
-| Hizmet edilen (yaşam) | sleep-quarters, galley, hygiene-exercise, medbay, greenhouse, science-station | `yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi` |
-| Geçiş | central-hub, airlock | `çevresinde 3-4 bağlantı halkası` |
-| Astronot | astronaut-1 | Konsept eki yok; kitteki hazır prompt aynen kullanılır |
+**G · Geçiş** (merkez yapı, hava kilidi): metal ve regolit karışık ya da metal; ek cümle yapıya özeldir (aşağıda).
 
-Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı bağlantı halkası ölçüsünü ve renkleri kullanır; sahnede `src/scene/` tarafında ayarlanır.
+## 17 yapı için hazır promptlar
 
-## Örnekler
-**Reaktör** (hizmet eden): görsel `eskizler/reactor.webp` zaten üretildi, konsepte uyuyor, yeniden üretilmez.
+Her prompt kitteki hazır promptun [MALZEME] ve ek cümleyle uyarlanmış hâlidir. Göndermeden önce detay sayısını 3-4'te tutun. Önerilen sıra: kredi planındaki gibi. **İlk deneme üçlüsü: Reaktör, Merkez yapı, Uyku alanı.**
 
-**Uyku alanı** (hizmet edilen):
+### Güç ve sanayi (M · metal)
+
+**1. Reaktör** · görsel `eskizler/reactor.webp` hazır, konsepte uyuyor, yeniden üretilmez.
+
+**2. Soğutma**
 ```
-Tek bir uyku alanı, izometrik görünüm, yuvarlak kapsül, mat beyaz-gri metal, işlevini gösteren 3-4 detay (yuvarlak pencereler), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+Tek bir soğutma, izometrik görünüm, katlanır radyatör panelleri, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, gömülü ısı kanalı), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
 
-**Su rafinerisi** (hizmet eden): kitteki hazır promptun [DETAY] parantezinden sonra ortak ek + `ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar` eklenir.
+**3. Batarya**
+```
+Tek bir batarya, izometrik görünüm, 3-4 hücre, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısı kanatları, bağlantı rafı), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
 
-**Merkez yapı** (geçiş): kitteki hazır promptun [DETAY] parantezinden sonra ortak ek + `çevresinde 3-4 bağlantı halkası` eklenir.
+**4. Elektrik rölesi**
+```
+Tek bir elektrik rölesi, izometrik görünüm, kısa direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (alıcı çanak, taban plakası), modüler kapsül mantığı: taban plakasında tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**5. Yaşam desteği**
+```
+Tek bir yaşam desteği, izometrik görünüm, kutu gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (mavi silindir tanklar), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**6. Su geri kazanım**
+```
+Tek bir su geri kazanım, izometrik görünüm, tank sırası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, platform), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**7. Su rafinerisi**
+```
+Tek bir su rafinerisi, izometrik görünüm, eritme kazanı, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısıtıcı, boru, toplama tankı), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**8. İniş alanı**
+```
+Tek bir iniş alanı, izometrik görünüm, yuvarlak platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (merkez halka, rampa), modüler kapsül mantığı: kenarında tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+### Yaşam alanı ve bilim (R · regolit kabuk)
+
+**9. Uyku alanı**
+```
+Tek bir uyku alanı, izometrik görünüm, yuvarlak kapsül kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (yuvarlak pencereler), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**10. Mutfak ve gıda deposu**
+```
+Tek bir mutfak ve gıda deposu, izometrik görünüm, uzun kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (rampa, yan kapı), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**11. Hijyen ve egzersiz**
+```
+Tek bir hijyen ve egzersiz, izometrik görünüm, geniş yuvarlak kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (borular, yan kapı), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**12. Revir**
+```
+Tek bir revir, izometrik görünüm, kapsül kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (geniş kapı, tıbbi cihaz rafı), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**13. Sera** (Yashar: yaşamı gösteren ana yapı; yeşil yalnız bitkilerde)
+```
+Tek bir sera, izometrik görünüm, yarısı cam cepheli kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (içeride yeşil bitki yatakları, cam cephe), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**14. Bilim istasyonu**
+```
+Tek bir bilim istasyonu, izometrik görünüm, sekizgen taban kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (metal çanak anten, kol), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+### Koruma (Foster: koruyucu kabuk)
+
+**15. Radyasyon sığınağı**
+```
+Tek bir radyasyon sığınağı, izometrik görünüm, kalın regolit kabukla örtülü koruyucu kubbe, açık gri regolit, katmanlı 3B baskı yüzey, işlevini gösteren 3-4 detay (rampa, kalın kapı, kalın duvar), modüler kapsül mantığı: gövdede tek bir yuvarlak metal bağlantı halkası (flanş) net görünür, pencere yok, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+### Geçiş (G)
+
+**16. Merkez yapı** (SOM / Moon Village: topluluk meydanı)
+```
+Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri metal halka ve açık gri regolit kabuklu kubbe, işlevini gösteren 3-4 detay (çevresinde 4-6 koridor ağzı ve bağlantı halkası, ortada cam çatılı ortak alan, anten), geniş ve davetkar topluluk meydanı gibi, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**17. Hava kilidi**
+```
+Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çift kapı, basınç kolu), modüler kapsül mantığı: gövdesinin iki karşı yanında yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**18. Astronot**: konsept eki yok; kitteki hazır prompt aynen kullanılır (yalnızca `astronaut-1` Tripo ile üretilir).
+
+## Kodla çizilecek yapılar
+Koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu ve menzil genişletici kodla çizilir. Aynı halka ölçüsünü ve renkleri kullanırlar; koridor ve hava kilidi iki ucunda bu halkayı taşır. Kategori rengi (Güç turuncu, Yaşam alanı mavi…) promptta değil sahnede kodla verilir.
+
+## Görsel seçerken kontrol listesi
+- Silüet uzaktan okunuyor mu?
+- Tek bir bağlantı halkası net görünüyor mu?
+- Arka plan düz açık gri mi; yazı, logo, zemin yok mu?
+- 3-4 büyük detay var mı (ince merdiven, korkuluk gibi şeyler 25 bin üçgende yumuşar)?
+- Yapı kadrajda tam mı, kenarlardan kesilmemiş mi?
+- Her yapı için 3-4 görsel üretip en iyisini seçin: yeniden deneme payı yoktur (`kredi-plani.md`).
 
 ## Not
-Prompt uzunluğu kredi maliyetini değiştirmez; maliyet üretim adımına bağlıdır (tahmin 110 kredi/model, bkz. `kredi-plani.md`).
+Prompt uzunluğu kredi maliyetini değiştirmez (tahmin 110 kredi/model, bkz. `kredi-plani.md`). Metal ve regolit kabuk ayrımı Tripo'da denenmedi: üçlü denemede (Reaktör, Merkez yapı, Uyku alanı) sonucu vitrinde yan yana görüp ekleri gerekirse düzeltin.

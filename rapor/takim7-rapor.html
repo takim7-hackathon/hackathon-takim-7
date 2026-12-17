@@ -24,7 +24,7 @@ Oyun tarayıcıda baştan sona oynanıyor: ana menü, bölge seçimi, gösterge 
 Faz 1 gözden geçirmesi yapıldı (K-030–K-032): kaynak alanı genişledi, günlük tüketim sayıları NASA BVAD'e geçti, reaktör 1 km kuralı ve 4 bölge NASA kaynaklarıyla doğrulandı; ikmal gemisi 7. güne gecikiyor (K-031).<br>
 Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek veriler <code>src/data/</code> kopyasına alındı ve ekranda "KAYITLI · 15.12.2026" etiketi var; kapı kuralı, sağ tıkla vazgeç, sorunlu yapıda ⚠ eklendi; 22 test geçiyor. Tasarımcı için <code>arayuz-rehberi.md</code> yazıldı.<br>
 <b>Tripo kredisi:</b> bakiye 1000 kredi (10 USD). Bir model ≈110 kredi (ekibin denemesi, tahmin); 28 model ≈3080 kredi (30,80 USD) eder. Veri araştırması ekibi <b>en fazla 20 USD (18 model)</b> sınırıyla bir dağılım önerdi (<code>kredi-plani.md</code>, bölüm 8); takım onayı bekliyor. Reaktör için yapılan Tripo <code>--dry-run</code> da 110 krediyi gösterdi (henüz üretilmedi).<br>
-<b>Üs konsepti:</b> "Kapsül üs" seçildi (K-033, bölüm 7b); tüm Tripo promptlarına ortak ek yazılıyor, kredi etkisi yok.</p>
+<b>Üs konsepti:</b> "Kapsül üs" seçildi (K-033), hocanın bülteni (Ayda yaşam tasarlamak) doğrultusunda "Kapsül üs + regolit kabuk" olarak genişletildi (K-048, bölüm 7b); 17 yapı için hazır promptlar <code>varliklar/ortak-prompt.md</code> dosyasında; kredi etkisi yok.</p>
 
 <h2>2. Faz ilerlemesi</h2>
 <table>
@@ -74,7 +74,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>K-030</td><td>1 (gözden geçirme)</td><td>Veri nereden gelsin (K-002 düzeltmesi)</td><td>B · NASA + TUA + doğrulanabilir bilinen kaynaklar</td><td>Düzeltme Kartı: ESA, JAXA, CSA, USGS, LRO/LROC, Moon Trek, TÜBİTAK UZAY, hakemli yayınlar. Süre/kredi etkisi yok.</td></tr>
 <tr><td>K-031</td><td>1 (gözden geçirme)</td><td>Hikâye ayrıntısı (K-005'e ek)</td><td>İkmal gemisi gecikiyor</td><td>Gerginlik ve "az ikmal %10" puanıyla uyumlu. Dayanak: NASA OIG IG-15-023, IG-18-016. Gecikme süresi Oyun değeri; ikmal olayı kartı bekliyor.</td></tr>
 <tr><td>K-032</td><td>1 (gözden geçirme)</td><td>Kütle dengesi sayıları</td><td>A · NASA BVAD</td><td>Kit sayıları birincil kaynakta bulunamadı. Yeni: O2 0,82 · CO2 1,04 · toplam su 4,35 · yiyecek 1,51 kg/kişi/gün. <code>balance.js</code>'e uygulandı; 20/20 test geçti.</td></tr>
-<tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
+<tr><td>K-033</td><td>3</td><td>Üs konsepti ve ortak model promptu (<b>genişletildi → K-048</b>)</td><td>A · "Kapsül üs": Metabolizma kapsülleri + Kahn'ın hizmet eden / hizmet edilen ayrımı</td><td>Üs, merkez yapıya takılan kapsüllerle büyür; teknik yapılar ağır, yaşam alanları yumuşak görünür. Mimari ilhamdır, NASA verisi değildir (Oyun). Ayrıntı: bölüm 7b.</td></tr>
 <tr><td>K-034</td><td>5</td><td>Ana menü</td><td>A · Başla/Devam, Bilgi ve kaynaklar, Ayarlar</td><td>Kit önerisi; "Açılışı izle" yok.</td></tr>
 <tr><td>K-035</td><td>5</td><td>Açılış sahnesi</td><td>Olmasın (<b>değişti → K-047</b>)</td><td>Eski karar; geçerli olan K-047.</td></tr>
 <tr><td>K-036</td><td>5</td><td>Mini harita</td><td>Olmasın</td><td>3B alan ileride büyütülecek.</td></tr>
@@ -89,6 +89,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>K-045</td><td>5</td><td>Bölge risk çubuğu</td><td>Değişti: çarpanlardan türetilir</td><td>Dayanaksız tehdit sayıları kaldırıldı.</td></tr>
 <tr><td>K-046</td><td>5</td><td>Model inceleme sayfası</td><td><code>inceleme.html</code></td><td>Site Faz 3 maddesi; oyun yine tek sayfa.</td></tr>
 <tr><td>K-047</td><td>5</td><td>Açılış sahnesi (Düzeltme Kartı)</td><td>Olsun (Esc ile geçilir)</td><td>Kullanıcı: "açılış sahnesi de olsun". K-035 yerine; menüye "Açılışı izle" geri gelir (K-034). İçerik ve süreyi takım/tasarımcı seçer.</td></tr>
+<tr><td>K-048</td><td>3</td><td>Üs konsepti genişletildi (Düzeltme Kartı, K-033'e ek)</td><td>A · "Kapsül üs + regolit kabuk"</td><td>Hocanın bülteninden beş yaklaşım: Ekblaw (modüler sistem) → metal kapsül modüller; Khalili (yerel malzeme) ve Foster + Partners (koruyucu kabuk) → yaşam alanları ve radyasyon sığınağı regolit kabuklu kubbe; SOM / Moon Village (topluluk) → merkez yapı ortak meydan; Yashar (insan odaklı) → yaşam alanlarında pencere, ışık, yeşil. Reaktör değişmez. Yalnız prompt ekleri değişir, kredi etkisi yok. Mimari ilhamdır, NASA verisi değildir (Oyun).</td></tr>
 </table>
 
 <h2>4. Bölgeler (hepsi NASA Artemis III aday bölgesi)</h2>
@@ -188,17 +189,26 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 </table>
 <p><b>Model durumu:</b> 0/24 yapı, 0/4 astronot hazır. Sahne altyapısı hazır: model dosyası gelince yüklenip aynı boya getiriliyor, gelmeyen yer geçici blokla duruyor. Her model <code>inceleme.html</code> sayfasında döndürülüp kontrol edilir (üçgen sayısı gösterilir). Kapı modelin +z yüzünde varsayılır. Kayıt tablosu: <code>varliklar/KAYITLAR.md</code>.</p>
 
-<h2>7b. Üs konsepti ve ortak model promptu (K-033)</h2>
-<p><b>Konsept: "Kapsül üs".</b> Metabolizma akımından (Kisho Kurokawa, Kenzo Tange) ilhamla üs, merkez yapıya takılan kapsül modüllerle büyür; her kapsülde aynı bağlantı halkası (flanş) görünür ve koridor ile hava kilidi bu halkaya takılır. Louis Kahn'ın "hizmet eden / hizmet edilen mekân" ayrımıyla teknik yapılar ağır ve sert, yaşam alanları yumuşak ve aydınlık görünür. Oyundaki karşılığı: bağlanma kuralı (bağsız modül çalışmaz), temiz/kirli komşuluk ilkesi ve reaktörün yaşam alanından en az 3 kare uzakta durması. Bunlar mimari ilhamdır, NASA verisi değildir (Oyun).</p>
-<p><b>Ortak ek</b> (her Tripo görsel promptunda, işlev detaylarından sonra): <i>modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler</i></p>
+<h2>7b. Üs konsepti ve ortak model promptu (K-033, K-048)</h2>
+<p><b>Konsept: "Kapsül üs + regolit kabuk".</b> Hocanın bülteni (Ayda yaşam tasarlamak: "Ay'da yalnızca bir yapı mı, yoksa bir yaşam mı tasarlıyoruz?") beş yaklaşım gösteriyor; üssümüzdeki karşılıkları:</p>
 <table>
-<tr><th>Grup</th><th>Yapılar</th><th>Gruba özel ek cümle</th></tr>
-<tr><td>Hizmet eden (teknik)</td><td>Reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, radyasyon sığınağı, iniş alanı</td><td>ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar</td></tr>
-<tr><td>Hizmet edilen (yaşam)</td><td>Uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, sera, bilim istasyonu</td><td>yumuşak yuvarlak hatlar, yuvarlak pencereler, ince mavi aydınlatma şeridi</td></tr>
-<tr><td>Geçiş</td><td>Merkez yapı, hava kilidi</td><td>çevresinde 3-4 bağlantı halkası</td></tr>
+<tr><th>Yaklaşım</th><th>Fikir</th><th>Modellemede</th></tr>
+<tr><td>Ariel Ekblaw</td><td>Modüler, akıllı yapı sistemleri</td><td>Teknik yapılar metal kapsül modül; hepsinde aynı bağlantı halkası (flanş)</td></tr>
+<tr><td>Nader Khalili</td><td>Ay'ın yerel malzemesiyle (regolit) yapılaşma</td><td>Yaşam alanları açık gri regolit, katmanlı 3B baskı yüzey</td></tr>
+<tr><td>Foster + Partners</td><td>Zorlu koşullara karşı koruyucu kabuk</td><td>Yaşam alanları ve radyasyon sığınağı kabukla örtülü kubbe</td></tr>
+<tr><td>SOM / Moon Village</td><td>Sürdürülebilir yerleşim ve topluluk</td><td>Merkez yapı ortak meydan: cam çatılı, geniş, davetkar</td></tr>
+<tr><td>Melodie Yashar</td><td>İnsan odaklı yaşam alanları</td><td>Yaşam alanlarında yuvarlak pencere, sıcak ışık, sera ile yeşil</td></tr>
+</table>
+<p>Ek ilham: Kisho Kurokawa ve Kenzo Tange (Metabolizma kapsülleri), Louis Kahn (hizmet eden / hizmet edilen mekân). Oyundaki karşılığı: bağlanma kuralı (bağsız modül çalışmaz), temiz/kirli komşuluk ilkesi ve reaktörün yaşam alanından en az 3 kare uzakta durması. Bunlar mimari ilhamdır, NASA verisi değildir (Oyun). Bülten görseli Tripo'ya verilmez (marka içerir).</p>
+<table>
+<tr><th>Dil</th><th>Yapılar</th><th>Malzeme ve ek cümle</th></tr>
+<tr><td>M · Metal modül (hizmet eden)</td><td>Reaktör, soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, iniş alanı</td><td>mat beyaz-gri metal; tek yuvarlak bağlantı halkası, perçinli panel, ağır ve sert görünüm, açıkta borular ve tanklar</td></tr>
+<tr><td>R · Regolit kabuk (hizmet edilen)</td><td>Uyku alanı, mutfak ve gıda deposu, hijyen ve egzersiz, revir, sera, bilim istasyonu</td><td>açık gri regolit, katmanlı 3B baskı yüzey; kabukla örtülü yumuşak kubbe, yuvarlak pencereler, ince sıcak ışık; sera yarı camlı, içinde yeşil bitki</td></tr>
+<tr><td>Koruyucu kabuk</td><td>Radyasyon sığınağı</td><td>kalın regolit kabukla örtülü kubbe, pencere yok</td></tr>
+<tr><td>G · Geçiş</td><td>Merkez yapı, hava kilidi</td><td>Merkez yapı: metal halka + regolit kabuklu kubbe, 4-6 koridor ağzı, cam çatılı ortak alan; hava kilidi: metal, iki karşı yanda halka</td></tr>
 <tr><td>Astronot</td><td>Astronot modeli</td><td>Konsept eki yok; kitteki hazır prompt kullanılır</td></tr>
 </table>
-<p>Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı halka ölçüsünü ve renkleri kullanır. Reaktör görseli (<code>eskizler/reactor.webp</code>) konsepte zaten uyduğu için yeniden üretilmez. Prompt uzunluğu Tripo kredisini değiştirmez. Tam metin ve örnekler: <code>varliklar/ortak-prompt.md</code>.</p>
+<p>İlk deneme üçlüsü: Reaktör (metal), Merkez yapı (karışık), Uyku alanı (regolit); sonuç vitrinde yan yana görülüp ekler gerekirse düzeltilir. Kodla çizilecek yapılar (koridor, yol, araç park, sıvı deposu, rover garajı, kargo deposu) aynı halka ölçüsünü ve renkleri kullanır. Reaktör görseli (<code>eskizler/reactor.webp</code>) konsepte zaten uyduğu için yeniden üretilmez. Prompt uzunluğu Tripo kredisini değiştirmez. 17 yapının tam promptları: <code>varliklar/ortak-prompt.md</code>.</p>
 
 <h2>8. Araçlar ve Tripo kredi planı</h2>
 <ul>
@@ -253,6 +263,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>15 Aralık 2026 · Kit denetimi ve Faz 5 arayüz taslağı: veri kopyası ve KAYITLI etiketi, kapı kuralı, sağ tık vazgeç, ⚠ ikonu, bölge kartı, Gerçek bilgi notları, canlılık, model inceleme sayfası; K-034–K-046 (ilk yazımda K-030–K-042); tasarımcı rehberi yazıldı; gh kuruldu (commit ce237f4).</li>
 <li>15 Aralık 2026 · Birleştirme: takımın uzak depodaki işi (Faz 1 gözden geçirmesi, BVAD, ikmal gecikmesi, kredi planı, kapsül üs) yerel Faz 5 işiyle birleştirildi; Faz 5 karar numaraları K-034–K-046'ya kaydırıldı; BVAD sayıları veri kopyasına geçti (NASA rozeti), ikmal gecikmesi arayüze bağlandı; 22 test geçiyor (commit b1560d9).</li>
 <li>15 Aralık 2026 · Açılış sahnesi kararı değişti (K-047, K-035 yerine); yeni araştırma dosyası <code>arastirma-faz3-7.md</code>: içme suyu 2,0 kg BVAD'da doğrulandı, K-032 sayıları için kaynak uyarısı, bölge sayıları Moon Trek bekliyor, reaktör 1 km/5 rem kaynağı, model referansları ve sınırları, Faz 6–7 hazırlığı.</li>
+<li>17 Aralık 2026 · Üs konsepti genişletildi (K-048, K-033 "genişletildi"): hocanın bülteninden beş yaklaşım (Ekblaw, Khalili, Foster + Partners, SOM / Moon Village, Yashar) işlendi; yaşam alanları ve radyasyon sığınağı regolit kabuklu, teknik yapılar metal kapsül modül olacak; 17 yapı için hazır promptlar <code>varliklar/ortak-prompt.md</code> dosyasında. Kredi etkisi yok; Tripo üretimi henüz başlamadı.</li>
 </ul>
 
 </body>
