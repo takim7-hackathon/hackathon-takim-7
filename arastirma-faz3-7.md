@@ -23,6 +23,8 @@ NASA'nın **28 Ekim 2024** duyurusu ve LPSC 2026 özeti (T. George ve ark.) şun
 - Yüzeyde kalış süresi göreve göre yaklaşık **5,75–6,25 gün**; güney kutbunda aydınlanma koşulları yılda yaklaşık **2–3 hafta** kayıyor. (LPSC 2026)
 - Seçim ölçütleri: eğim değişkenliği, kaya/krater tehlikesi, Dünya ile haberleşme görünürlüğü, aydınlanma, görev takvimi uygunluğu.
 
+**KARAR (18.12, K-054):** takım anketi, 7 oy B: çubuklar "Oyun" kalır, ekranda "NASA'nın seçim ölçütlerinden esinlenmiştir" notu var; Moon Trek okuması yapılmayacak. Aşağıdaki "açık iş" artık kapalı.
+
 **Bulunamadı:** bu üç belgede (NASA duyurusu, SVS 5013, LPSC özeti) dört bölge için **sayısal** eğim, aydınlanma yüzdesi, buz yakınlığı, kaya sıklığı ya da düz alan değeri **yok.** Bu sayılar yalnızca NASA Moon Trek (LRO verisi) aracından alınabilir; o araç etkileşimli harita olduğu için burada sorgulanamadı. **Açık iş (veri ekibi):** Moon Trek'te 4 bölge × 5 ölçüt elle okunacak. O zamana kadar bölge kartlarındaki çubuklar "Oyun" kalır (K-045 zaten böyle).
 
 Ek not: iniş görevinin Artemis III mi Artemis IV mü olduğu NASA'dan bu araştırmada teyit edilmedi; ifade "Artemis aday iniş bölgeleri" kalsın.

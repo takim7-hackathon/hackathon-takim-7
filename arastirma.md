@@ -40,8 +40,8 @@ NASA OIG raporlarına göre ISS kargo uçuşları kazalar ve incelemeler yüzün
 Oyunda ikmal gemisi gecikir: planlanan 5. gün yerine 7. gün gelir (2 gün); gecikme süresi Oyun değeridir.
 
 ## Açık noktalar
-- İçme suyu 2,0 kg/kişi/gün değeri BVAD'in kendisinden teyit edilecek (şimdilik Oyun).
-- 4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak (Faz 4'ten önce).
+- ~~İçme suyu 2,0 kg/kişi/gün değeri BVAD'in kendisinden teyit edilecek.~~ Kapandı (18.12, K-052): BVAD Rev 2 Tablo 3-31 ve 4-20'de var, rozet NASA.
+- ~~4 bölgenin 5 ölçüt sayısı Moon Trek'ten alınacak.~~ Kapandı (18.12, K-054): takım anketi 7 oy B; çubuklar Oyun kalır, kartta "NASA'nın seçim ölçütlerinden esinlenmiştir" notu var. Moon Trek okuması yapılmayacak.
 - ~~Kütle dengesi kaynağı~~ → K-032 · ~~1 km reaktör kaynağı~~ → bulundu (Faz 1 gözden geçirmesi, 2026-12-15): NTRS 20220004670, "A Deployable 40 kWe Lunar Fission Surface Power Concept" (NETS-2022), reaktör kullanıcılardan en az 1 km uzakta (çalışma varsayımı). Faz 5 denetimi aynı sonuca ayrıca ulaştı.
 
 Bağlantılar: `karar-gunlugu.md` → "Veri kaynakları" tablosu.

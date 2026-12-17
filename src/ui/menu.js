@@ -44,7 +44,7 @@ export function renderMenu({ draftRegion = 'slater-plain', saved = null } = {}) 
       <section class="region-pick" aria-label="Bölge seçimi">
         <div class="section-head">
           <h2>Bölge seç</h2>
-          <p>Dört aday da NASA Artemis III bölgesi · çubuklar ve çarpanlar oyun değeridir</p>
+          <p>Dört aday da NASA Artemis III bölgesi · çubuklar ve çarpanlar oyun değeridir; NASA'nın seçim ölçütlerinden (eğim, aydınlanma, buz, kaya, düz alan) esinlenmiştir</p>
         </div>
         <div class="region-grid">${cards}</div>
       </section>
@@ -77,7 +77,7 @@ export function infoModalHtml() {
       </ul>
       <h3 class="sub-h">Veri kayıtları ${dataChip()}</h3>
       <ul class="source-list">${sourceRecordsHtml()}</ul>
-      <div class="modal-note">Yüzdeler ve çarpanlar oyun puanıdır; gerçek NASA verisi değildir. NASA adı yalnızca veri kaynağı olarak geçer; logo, bayrak veya görev yaması kullanılmamıştır. Bölge ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) doğrulanmadığı için gösterilmez; bölge çarpanları örnek oyun değeridir.</div>
+      <div class="modal-note">Yüzdeler ve çarpanlar oyun puanıdır; gerçek NASA verisi değildir. NASA adı yalnızca veri kaynağı olarak geçer; logo, bayrak veya görev yaması kullanılmamıştır. Bölge ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) gösterilmez; bölge çubukları ve çarpanları örnek oyun değeridir ve NASA'nın seçim ölçütlerinden esinlenmiştir (K-054).</div>
       <div class="modal-actions">
         <button class="btn btn-primary" data-action="close-modal">Kapat</button>
       </div>

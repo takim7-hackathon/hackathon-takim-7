@@ -36,10 +36,10 @@
 
 <h3>Faz 1 - Anlama ve araştırma | Güncel Rapor (18 Aralık 2026)</h3>
 <ul>
-<li><b>Planlama vs. Gerçekleşen:</b> Hedef: görevi anlamak, en az 3 kaynak seçmek, bölge ve hikâye seçmek. Gerçekleşen: Ay, dört NASA Artemis III aday bölgesi, "İlk kalıcı üs" hikâyesi, 17'den fazla kaynak (K-001–K-007). Gözden geçirmede veri alanı genişledi (K-030), ikmal gecikmesi eklendi (K-031), günlük tüketim sayıları NASA BVAD'e bağlandı (K-032). 18 Aralık: K-032 kaynak etiketi düzeltildi (BVAD 2018 sürümü, K-051); içme suyu 2,0 kg BVAD Rev 2'de doğrulandı ve rozeti "NASA" yapıldı (K-052). Açık: dört bölgenin 5 ölçüt sayısı yalnızca Moon Trek'ten alınabilir; çubukların gerçek veriye mi "Oyun"a mı bağlanacağı grup anketinde.</li>
+<li><b>Planlama vs. Gerçekleşen:</b> Hedef: görevi anlamak, en az 3 kaynak seçmek, bölge ve hikâye seçmek. Gerçekleşen: Ay, dört NASA Artemis III aday bölgesi, "İlk kalıcı üs" hikâyesi, 17'den fazla kaynak (K-001–K-007). Gözden geçirmede veri alanı genişledi (K-030), ikmal gecikmesi eklendi (K-031), günlük tüketim sayıları NASA BVAD'e bağlandı (K-032). 18 Aralık: K-032 kaynak etiketi düzeltildi (BVAD 2018 sürümü, K-051); içme suyu 2,0 kg BVAD Rev 2'de doğrulandı ve rozeti "NASA" yapıldı (K-052). Bölge çubukları: takım anketiyle (7 oy B) "Oyun" kalmasına karar verildi, ekranda "NASA'nın seçim ölçütlerinden esinlenmiştir" notu var (K-054); Moon Trek okuması yapılmayacak.</li>
 <li><b>Takımın Özgün Konseptleri:</b> "İlk kalıcı üs" hikâyesi (2030'ların sonu, buzdan su ve oksijen, uzun geceyi atlatma); ikmal gemisinin 2 gün gecikmesi gerilimi (K-031); dört bölge farklı arazi türleriyle (düz ova, güneşli sırt, krater kenarı, buz zengini gölge yakını).</li>
 <li><b>Teknik ve Bütçe Notları:</b> Tripo kullanılmadı, kredi harcanmadı. Veri dürüstlüğü: her sayı NASA kaynak adıyla ya da "Oyun" rozetiyle. Ayrıntılı araştırma: <code>arastirma.md</code>, <code>arastirma-faz3-7.md</code>.</li>
-<li><b>Bir Sonraki Faz İçin Hazırlık:</b> Öncelik: bölge çubuğu kararı (anket) ve Moon Trek okuması isteniyorsa kimin yapacağı. Risk: zaman (teslime 8 gün); gerçek bölge sayıları alınamazsa çubuklar "Oyun" kalır.</li>
+<li><b>Bir Sonraki Faz İçin Hazırlık:</b> Faz 1 açık işi kalmadı: bölge çubuğu kararı verildi (K-054), yiyecek 1,51 birebir doğrulaması küçük iş olarak açık. Risk: zaman (teslime 8 gün).</li>
 </ul>
 
 <h3>Faz 2 - Planlama | Güncel Rapor (18 Aralık 2026)</h3>
@@ -166,6 +166,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>K-050</td><td>3</td><td>Tripo kredi tasarrufu (hocanın önerisi)</td><td>Basit geometri + taslak deneme + grup grup üretim; ilk deneme v3.1 ile</td><td>Hoca önerisi. Promptlara "basit geometri" eklendi; face_limit=10000, standart doku, PBR kapalı. <code>--dry-run</code> tahmini: P2 110 kredi/model, v3.1 ≈30 (üçgen sayısı fiyatı değiştirmiyor). 1. kişinin 10 modeli: P2 1100, v3.1 ≈300 kredi; 28 model v3.1 ile ≈840. Kalite denenmedi: önce reaktör v3.1 ile denenir, kötüyse P2. Takım onayı bekliyor.</td></tr>
 <tr><td>K-051</td><td>1 (gözden geçirme)</td><td>K-032 kaynak etiketi (Düzeltme)</td><td>Sayılar aynı, kaynak "BVAD 2018 sürümü (Anderson ve ark. 2018)"</td><td>O₂ 0,818 · CO₂ 1,040 · su 4,350 Frontiers 2025 makalesinde birebir görüldü; yiyecek 1,510 yalnız özet düzeyinde. Günlükteki "REV2 (2022)" bağlantısı yanlıştı: Rev 2 Tablo 3-31 O₂ 0,895 · CO₂ 1,085 · içilebilir su 3,217 · yiyecek 0,800 (kuru) verir. Kitteki 0,89 ve 1,08 Rev 2'dedir.</td></tr>
 <tr><td>K-052</td><td>1 (gözden geçirme)</td><td>İçme suyu 2,0 kg rozeti</td><td>"Oyun" yerine "NASA"</td><td>BVAD Rev 2 Tablo 3-31 ve 4-20 (kaynak: NASA HIDH 2014). Sayı değişmez, yalnız etiket.</td></tr>
+<tr><td>K-054</td><td>1, 5</td><td>Bölge çubukları: gerçek veri mi, Oyun mu</td><td>B · Çubuklar "Oyun" kalır; kartta "NASA'nın seçim ölçütlerinden esinlenmiştir" notu</td><td>Takım anketi: 7 oy B. NASA duyurusu, SVS ve LPSC özetinde sayısal değer yok; Moon Trek okuması yapılmayacak. K-025/K-045 aynen geçerli. Ekranda not eklendi.</td></tr>
 <tr><td>K-053</td><td>2</td><td>K-011 sayım düzeltmesi</td><td>16 NASA, 8 Oyun</td><td>Kit §4 tablosu sayıldı; Oyun etiketli 8 yapı: Menzil genişletici, Sera, Rover garajı, Araç park, Yol, Kargo deposu, Sıvı deposu, Merkez yapı.</td></tr>
 </table>
 
@@ -177,7 +178,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <tr><td>Nobile Rim 1</td><td>Krater kenarı</td><td>NASA aday bölgesi</td><td>Aydınlık sırt ile gölgeli krater arası</td></tr>
 <tr><td>Peak near Cabeus B</td><td>Kalıcı gölge yakını</td><td>LCROSS 2009'da Cabeus'ta su buzu buldu</td><td>Buz zengini, aydınlanma zor</td></tr>
 </table>
-<p>LPSC 2026 bildirisi 9 aday bölgeyi doğruladı; dört bölgemiz listede. İfade "Artemis aday iniş bölgeleri" olarak kullanılır (iniş görevi Artemis IV'e kaymış olabilir; NASA'dan teyit edilmedi). Karşılaştırma ölçütleri: eğim, aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. <b>Bölge sayıları Moon Trek'ten henüz alınmadı.</b></p>
+<p>LPSC 2026 bildirisi 9 aday bölgeyi doğruladı; dört bölgemiz listede. İfade "Artemis aday iniş bölgeleri" olarak kullanılır (iniş görevi Artemis IV'e kaymış olabilir; NASA'dan teyit edilmedi). Karşılaştırma ölçütleri: eğim, aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. <b>Bölge ölçüt sayıları alınmayacak (K-054): çubuklar Oyun değeridir, kartta "NASA'nın seçim ölçütlerinden esinlenmiştir" yazar.</b></p>
 <p><b>Veri kopyası:</b> bütün gerçek veriler <code>src/data/nasa-snapshot.js</code> içinde (kaynak, bağlantı, alınma tarihi, lisans). Oyun dış istek yapmaz; ekranda "KAYITLI · 15.12.2026" yazar.</p>
 
 <h2>5. Kullanılan veriler</h2>
@@ -318,7 +319,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>3D ekibinden GLB bekleniyor (24 yapı + 4 astronot = 28 model); gelen her model <code>varliklar/</code> + <code>public/models/</code> klasörüne, kaydı <code>KAYITLAR.md</code>'ye ve <code>model</code> alanına yazılacak; <code>inceleme.html</code>'de kontrol edilecek.</li>
 <li>Arayüzün nihai tasarımı arayüz tasarımcısında (<code>arayuz-rehberi.md</code>); gelince kod ekibi uygulayacak. 3B alan büyütülecek, zemin gerçek Ay bölgesi olacak.</li>
 <li>Yiyecek 1,51 yalnız makale özetinde görüldü; birebir doğrulama ya da yiyecek satırının "Oyun"a çevrilmesi seçeneği açık (küçük iş).</li>
-<li>Bölge çubukları: seçenekler A) 4 bölge × 5 ölçüt Moon Trek'ten elle okunur, B) çubuklar "Oyun" kalır ve kartta "NASA ölçütlerinden esinlenmiştir" yazar (önerilen), C) yalnız aydınlanma gerçek veri. Karar grup anketiyle verilecek.</li>
+<li>Kapandı (18 Aralık, K-054): bölge çubukları "Oyun" kalır, kartta "NASA'nın seçim ölçütlerinden esinlenmiştir" notu var (takım anketi, 7 oy B). Moon Trek okuması yapılmayacak.</li>
 <li>Açılış sahnesi kodu ve menüde "Açılışı izle" düğmesi henüz yok (K-047, tasarımcı bekleniyor).</li>
 <li>Açılış sahnesi (K-047): içerik ve süre seçimi tasarımcıda; kullanılabilir doğrulanmış gerçekler <code>arastirma-faz3-7.md</code> bölüm D'de.</li>
 <li>NASA Moon Base kullanıcı rehberi PDF'i (10 MB üstü) ve kutup ISRU belgesi (bağlantı 404) okunamadı; su rafinerisi yapısı için kaynak aranacak.</li>
@@ -351,6 +352,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>17 Aralık 2026 · Tripo kredi tasarrufu (K-050, hocanın önerisi): basit geometri, taslak deneme, grup üretimi; v3.1 tahminen 30 kredi/model. 1. kişinin 6 eskizi (10 yapı) eklendi; kalite denemesi ve takım onayı bekleniyor.</li>
 <li>17 Aralık 2026 · Kredi korumalı üretim betiği eklendi (<code>scripts/tripo-uret.ps1</code>): önce tahmin, onay, bütçe sınırı, ilk modelden sonra durma; 1. kişinin 10 modeli v3.1 ile ≈300 kredi (dokusuz ≈200). Üretim henüz yapılmadı.</li>
 <li>18 Aralık 2026 · Rapor yeniden düzenlendi: 7 fazlık genel ilerleme özeti (%56) ve faz bazlı detaylı raporlar en üste eklendi; mevcut bölümler korundu. K-051 (K-032 kaynak etiketi: BVAD 2018 sürümü), K-052 (içme suyu rozeti NASA), K-053 (K-011 sayımı 16/8) işlendi; Moon Base rehberi bulguları araştırma dosyasına, bölge çubuğu seçenekleri anket için açık işlere eklendi. Tripo bakiyesi 1000 kredi (10,00 $), harcanan 0 (<code>tripo balance</code>).</li>
+<li>18 Aralık 2026 · Bölge çubukları kararı (K-054): takım anketi 7 oy B; çubuklar Oyun kalır, bölge seçimi başlığı, bölge kartı ve Bilgi ve kaynaklar penceresine "NASA'nın seçim ölçütlerinden esinlenmiştir" notu eklendi; Moon Trek okuması iptal. Faz 1 açık işi kapandı.</li>
 </ul>
 
 </body>

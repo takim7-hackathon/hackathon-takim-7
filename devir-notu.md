@@ -66,3 +66,8 @@ Ne yapıldı: Takım raporu (`rapor/takim7-rapor.html`) en üste 7 fazlık genel
 Kararlar: K-051, K-052, K-053. Bölge çubukları (A gerçek veri / B Oyun / C karma) grup anketine bırakıldı.
 Açık işler: 28 modelin hiçbiri üretilmedi (kredi 1000, harcanan 0); kredi sınırı takım kararı bekliyor; yiyecek 1,51 birebir doğrulama; Moon Trek (anket sonucuna göre); açılış sahnesi kodu (K-047); nihai arayüz tasarımı.
 Sıradaki adım: Reaktör ile tek model denemesi (v3.1), gelen GLB'lerin kaydı; tasarımcı ekranı.
+
+## Bölge çubukları kararı · 2026-12-18
+Ne yapıldı: Takım anketi 7 oy B: bölge çubukları "Oyun" kalır, "NASA'nın seçim ölçütlerinden esinlenmiştir" notu eklendi (`src/ui/menu.js`, `src/ui/panels.js`). Moon Trek okuması iptal. K-054 günlüğe, `kurallar.md`, `arastirma.md`, `arastirma-faz3-7.md` ve rapora işlendi.
+Açık işler: 28 model 0/28; kredi sınırı; yiyecek 1,51 birebir doğrulama; açılış sahnesi kodu (K-047); nihai arayüz tasarımı.
+Sıradaki adım: Reaktör ile tek model denemesi (v3.1); gelen GLB'lerin kaydı.

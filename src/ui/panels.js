@@ -201,7 +201,7 @@ function regionCardHtml(state) {
     <div class="insp-card">
       <div class="insp-kicker">Bölge · ${r.name} ${badge('Oyun')}</div>
       <div class="region-bars">${bars}</div>
-      <p class="insp-note">${REGION_INFO[state.regionId].desc}. Çubuklar oyun çarpanlarından türetilir.</p>
+      <p class="insp-note">${REGION_INFO[state.regionId].desc}. Çubuklar oyun çarpanlarından türetilir; NASA'nın seçim ölçütlerinden esinlenmiştir (Oyun).</p>
     </div>`;
 }
 

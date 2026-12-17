@@ -81,7 +81,7 @@ Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/g
 | Bölge çarpanları | Seçilen bölge güneş verimini, su erişimini ve ısı kaybını değiştirir | NASA (yön) · Oyun (çarpan sayıları) | Çekirdek kural 5; çarpanlar Faz 4'te `src/sim/balance.js`'e yazılır |
 | Güneşli sırt / krater kenarı | Güneş yüksek, su uzak; paneller güneşli sırtlara kurulur | NASA | NASA Ay üssü planı |
 | Kalıcı gölge | Buz bol, güneş yok, ısı kaybı yüksek | NASA | Cabeus su buzu: NASA LCROSS |
-| Başlangıç bölgesi | Slater Plain (düz ova, ilk oyun için kolay) | NASA | K-004 · arazi ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) Moon Trek'ten alınacak |
+| Başlangıç bölgesi | Slater Plain (düz ova, ilk oyun için kolay) | NASA | K-004 · arazi ölçüt sayıları (eğim, aydınlanma, buz olasılığı, iri kaya, düz alan) alınmayacak: K-054 (takım anketi, 7 oy B) ile bölge çubukları Oyun kalır, "NASA'nın seçim ölçütlerinden esinlenmiştir" notu eklendi |
 
 ## 7. Başarı ve oyun sonu (K-013)
 
