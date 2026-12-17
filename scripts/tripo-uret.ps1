@@ -1,6 +1,6 @@
 ﻿# Tripo kredi korumalı toplu üretim (Takım 7)
 # Kullanım (proje klasöründe, PowerShell):
-#   .\scripts\tripo-uret.ps1 -Butce 350                 # 1. kişi: 10 model, en çok 350 kredi, dokulu v3.1
+#   .\scripts\tripo-uret.ps1 -Kisi 2 -Butce 300         # 2. kişi (3. kişi için -Kisi 3); görseller eskizler\<id>.png/.webp adıyla olmalı`r`n#   .\scripts\tripo-uret.ps1 -Butce 350                 # 1. kişi: 10 model, en çok 350 kredi, dokulu v3.1
 #   .\scripts\tripo-uret.ps1 -Butce 250 -Dokusuz        # daha ucuz: dokusuz (model başı ~20 kredi)
 #   .\scripts\tripo-uret.ps1 -Sadece reactor            # yalnızca tek model (taslak deneme)
 #   .\scripts\tripo-uret.ps1 -Butce 300 -Planla         # yalnızca tahmin, hiçbir şey üretmez
@@ -9,6 +9,7 @@
 # Gizli bilgi okumaz: yalnızca "tripo balance" ve "tripo make" çalıştırır.
 
 param(
+  [ValidateSet(1,2,3)][int]$Kisi = 1,           # 1, 2 ya da 3. kişinin hazır yapı listesi
   [int]$Butce = 350,                  # bu çalıştırmada harcanabilecek en çok kredi
   [int]$MaksModelBasi = 50,           # tek model bundan pahalıya mal olursa durur
   [string]$Model = 'tripo-v3.1',      # en ucuz denenen model (tahmin ~30 kredi)
@@ -34,6 +35,10 @@ $liste = [ordered]@{
   'landing-pad'    = 'eskizler\landing-pad.png'
   'range-extender' = 'eskizler\range-extender.png'
   'liquid-storage' = 'eskizler\liquid-storage.webp'
+}
+if ($Kisi -ne 1 -and $Sadece.Count -eq 0) {
+  $ids = if ($Kisi -eq 2) { 'sleep-quarters','galley','hygiene-exercise','medbay','greenhouse','science-station','radiation-shelter','central-hub','airlock' } else { 'corridor','road','vehicle-park','rover-garage','cargo-storage','astronaut-1','astronaut-2','astronaut-3','astronaut-4' }
+  $liste = [ordered]@{}; foreach ($id in $ids) { $f = Get-ChildItem eskizler -Filter "$id.*" -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { $liste[$id] = "eskizler\$($f.Name)" } else { Write-Host "Görsel henüz yok (atlanacak): eskizler\$id.png/.webp" -ForegroundColor Yellow } }
 }
 if ($Sadece.Count -gt 0) { $liste = [ordered]@{}; foreach ($id in $Sadece) { $f = Get-ChildItem eskizler -Filter "$id.*" | Select-Object -First 1; if (-not $f) { throw "Görsel yok: eskizler\$id.*" }; $liste[$id] = "eskizler\$($f.Name)" } }
 
