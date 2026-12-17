@@ -1,113 +1,93 @@
-# Tripo kredi planı (Faz 3 · öneri, takım onayı bekliyor)
+# Tripo kredi planı (Faz 3 · revize: 24 yapı + 4 astronot, hepsi Tripo)
 
-Hazırlayan: veri araştırması ekibi · Tarih: 2026-12-15
-Hedef: Tripo harcaması **en fazla 20 dolar (2000 kredi)**. Aşılmayacak.
+İlk öneri: veri araştırması ekibi, 2026-12-15 (en fazla 20 dolar, 18 model; git geçmişinde commit `c407a68`).
+Revizyon: 2026-12-17 · 3D ekibinin isteği: "yönergede 4 astronot ve 24 yapı olarak revize et" (K-049). 18 modelli öneri **geçersiz**; kit (zorunlu 24 yapı) ve K-010 (4 ayrı astronot modeli) geçerli.
 
-## 1. Neden bu plan?
+## 1. Hesap
 
 | Veri | Değer | Kaynak |
 |---|---|---|
-| Bir model, tahmini maliyet | 110 kredi | Ekibin yaptığı deneme (tahmin; gerçek değer `--dry-run` ile görülür) |
+| Gereken model sayısı | **28** (24 yapı + 4 astronot) | K-008, K-010, kit Faz 3 |
+| Bir model, tahmini maliyet | 110 kredi | `--dry-run` (reaktör, uyku alanı, merkez yapı: üçü de 110; 2026-12-17) |
 | 1 kredi | yaklaşık 0,01 dolar | `kit/3-FAZLAR.md` (Tripo API blogu) |
-| Gereken model sayısı | 28 (24 yapı + 4 astronot) | K-008, K-010 |
-| 28 modelin maliyeti | 3080 kredi = 30,80 dolar | 28 × 110 |
-| 20 dolarlık sınır | 2000 kredi = **en çok 18 model** | 2000 / 110 |
-| Hesaptaki bakiye (2026-12-15) | 1000 kredi = 10 dolar = 9 model | `tripo balance` |
-| Eksik kredi | ~1000 kredi (10 dolar) yüklenmeli | 1980 − 1000 |
+| 28 modelin maliyeti | **3080 kredi = 30,80 dolar** | 28 × 110 |
+| Yeniden deneme payı (öneri %20) | ≈ 620 kredi ≈ 6,20 dolar | Bozuk çıkan modeli yeniden üretmek için |
+| Önerilen toplam kredi | **≈ 3700 kredi ≈ 37 dolar** | 3080 + 620 |
+| Hesaptaki bakiye (2026-12-17) | 1000 kredi = 10 dolar = 9 model | `tripo balance` |
+| Eksik kredi | **≈ 2100 kredi (≈ 21 dolar)** payla birlikte ≈ 2700 kredi (≈ 27 dolar) yüklenmeli | 3080 − 1000; 3700 − 1000 |
 
-28 modelin hepsini Tripo'ya yaptırmak sınırı aşar. Çözüm: yalnızca şekli birbirinden farklı, NASA dayanağı olan yapıları Tripo ile üretmek; basit şekilleri kodla çizmek; benzerleri yeniden kullanmak.
+Kit tahmini ("en az 20, önerilen 30 dolar; astronotlar +2 ile +6 dolar") ile tutarlıdır. Astronotlar yapılardan ucuz çıkabilir; ilk astronotta `--dry-run` ile doğrulanır.
+**Kredi sınırı:** takım belirler (kural: günlükteki sınır aşılmaz). Önerim 37 dolar (payla birlikte). Sınır kararı karar günlüğüne yazılana kadar her üretim ayrıca onay ister.
 
-## 2. Önerilen dağılım
+## 2. Üretim listesi (28 model)
 
-### A. Tripo ile üretilecek: 18 model (≈1980 kredi ≈ 19,80 dolar)
+Dil: **M** metal modül (hizmet eden) · **R** regolit kabuk (hizmet edilen) · **G** geçiş (K-048, `varliklar/ortak-prompt.md`). Hazır promptlar o dosyadadır.
 
-| # | id | Yapı | Etiket | NASA dayanağı (`kit/4-VERI-KAYNAKLARI.md`) |
+### Aşama 1 · Deneme üçlüsü (330 kredi)
+| # | id | Yapı | Etiket | Dil |
 |---|---|---|---|---|
-| 1 | reactor | Reaktör | NASA | Fisyon yüzey gücü |
-| 2 | cooling | Soğutma | NASA | Radyatörle ısı atımı |
-| 3 | battery | Batarya | NASA | Enerji depolama · NTRS 20220005105 |
-| 4 | power-relay | Elektrik rölesi | NASA | Güç iletimi · NTRS 20220005105 |
-| 5 | life-support | Yaşam desteği | NASA | ISS yaşam destek sistemi |
-| 6 | water-recovery | Su geri kazanım | NASA | ISS su geri kazanımı (%98) |
-| 7 | sleep-quarters | Uyku alanı | NASA | NASA-STD-3001 Cilt 2 |
-| 8 | galley | Mutfak ve gıda deposu | NASA | NASA-STD-3001 Cilt 2 |
-| 9 | hygiene-exercise | Hijyen ve egzersiz | NASA | NASA-STD-3001 Cilt 2 |
-| 10 | medbay | Revir | NASA | NASA-STD-3001 Cilt 2 |
-| 11 | airlock | Hava kilidi | NASA | NASA Moon Base sistemleri |
-| 12 | landing-pad | İniş alanı | NASA | NASA Moon Base sistemleri |
-| 13 | radiation-shelter | Radyasyon sığınağı | NASA | NTRS 20150001237 |
-| 14 | water-refinery | Su rafinerisi | NASA | NTRS 20205008303 |
-| 15 | science-station | Bilim istasyonu | NASA | NASA "Building the Moon Base" |
-| 16 | central-hub | Merkez yapı | Oyun | Üssün ana düğümü; görsel olarak en önemli yapı |
-| 17 | greenhouse | Sera | Oyun | Kapalı döngünün parçası; şekli diğerlerinden farklı |
-| 18 | astronaut-1 | Astronot (tek model) | — | Mürettebat; 4 kez kullanılır (bkz. C) |
+| 1 | reactor | Reaktör | NASA | M (görsel hazır: `eskizler/reactor.webp`) |
+| 2 | sleep-quarters | Uyku alanı | NASA | R (görsel seçildi: `eskizler/sleep-quarters.webp`) |
+| 3 | central-hub | Merkez yapı | Oyun | G (4 koridor ağızlı görsel bekleniyor; ızgaraya uyum için) |
 
-### B. Kredi harcamadan çözülecek: 7 yapı (kodla çizilir ya da yeniden kullanılır)
+Üçü vitrinde yan yana görülür; konsept tutmuyorsa ortak ekler düzeltilir, sonra devam edilir.
 
-| id | Yapı | Etiket | Yöntem |
-|---|---|---|---|
-| range-extender | Menzil genişletici | Oyun | `power-relay` modeli uzatılıp renklendirilir |
-| corridor | Koridor | NASA | Kodla: silindir tünel + halka flanş (düz / köşe / T parça) |
-| road | Yol | Oyun | Kodla: düz yüzey + kenar işaretleri |
-| vehicle-park | Araç park | Oyun | Kodla: açık platform + şarj direkleri |
-| liquid-storage | Sıvı deposu | Oyun | Kodla: yalıtımlı silindir tank + borular |
-| rover-garage | Rover garajı | Oyun | Kodla: yarım silindir hangar |
-| cargo-storage | Kargo deposu | Oyun | Kodla: konteyner yığını |
+### Aşama 2 · NASA etiketli yapılar (14 model)
+cooling (M) · battery (M) · power-relay (M) · life-support (M) · water-recovery (M) · water-refinery (M) · landing-pad (M) · galley (R) · hygiene-exercise (R) · medbay (R) · science-station (R) · radiation-shelter (koruyucu kabuk) · airlock (G) · corridor (G)
 
-(Sayım: 24 yapının 17'si Tripo ile (A tablosu, 1–17), 7'si bu şekilde çözülür. Astronot A tablosunda 18. modeldir.)
+### Aşama 3 · Oyun etiketli yapılar (7 model)
+greenhouse (R) · range-extender (M) · rover-garage (M) · vehicle-park (M) · road (M) · cargo-storage (M) · liquid-storage (M)
 
-### C. Astronotlar
+### Aşama 4 · Astronotlar (4 model)
+astronaut-1 · astronaut-2 · astronaut-3 · astronaut-4: her biri ayrı model (K-010). Kitteki hazır prompt; ayırt etmek için yalnız kask ve omuzdaki ince şerit rengi değişir (ortak-prompt.md).
 
-`astronaut-1` Tripo ile üretilir. `astronaut-2`, `astronaut-3`, `astronaut-4` aynı modelin renk ve ölçü farkıyla kullanılır (kodda). Böylece 3 model (330 kredi) tasarruf edilir.
+Sıra krediye göre bilinçli seçildi: kredi biterse eksik kalanlar en az önemli olanlardır (basit şekilli lojistik yapılar ve astronotlar). Model gelmeyen yer sahnede geçici blokla durur (vitrin hazır).
 
 ## 3. Hesap özeti
 
 | Kalem | Model | Kredi | Dolar |
 |---|---|---|---|
-| Tripo modelleri (A) | 18 | 1980 | 19,80 |
-| Kodla / yeniden kullanım (B: 7 yapı, C: 3 astronot) | 10 | 0 | 0 |
-| **Toplam** | **28 model karşılandı** | **1980** | **19,80** |
+| Aşama 1 (deneme) | 3 | 330 | 3,30 |
+| Aşama 2 (NASA yapıları) | 14 | 1540 | 15,40 |
+| Aşama 3 (Oyun yapıları) | 7 | 770 | 7,70 |
+| Aşama 4 (astronotlar) | 4 | 440 | 4,40 |
+| **Toplam** | **28** | **3080** | **30,80** |
 | Mevcut bakiye | | 1000 | 10,00 |
-| **Yüklenmesi gereken** | | **≈1000** | **≈10,00** |
+| **Yüklenmesi gereken (paysız)** | | **2080** | **20,80** |
+| Önerilen yükleme (%20 paylı) | | ≈ 2700 | ≈ 27 |
 
-## 4. Dikkat: yeniden deneme payı yok
+## 4. Önlemler (üretimden önce)
 
-18 model tam sınıra denk geliyor. Bozuk çıkıp yeniden üretilen her model +110 kredi demek ve sınırı aşar. Önlemler:
+1. İlk modelde `--dry-run` çalıştırın; 110 kredinin neyden oluştuğuna bakın (doku kalitesi, poligon). Kit: "önce standart doku; HD doku yalnızca son modellerde". Komutun güncel seçenekleri için `tripo docs --topic commands/make`.
+2. Model başı maliyet ~90 krediye inerse 28 model ≈ 2520 kredi eder (yaklaşık 25 dolar).
+3. Her üretimden önce `--dry-run`, her üretimden sonra `tripo balance`. Kalan kredi 7. bölümdeki tabloya yazılır.
+4. Önce tek model denenir (Aşama 1); olmadan toplu üretime geçilmez.
+5. Her üretim ayrıca kullanıcı onayıyla başlar; onaysız Tripo'da model üretilmez.
+6. Zayıf görsel Tripo'ya gönderilmez: 3-4 görsel üretilip en temizi seçilir (`ortak-prompt.md` kontrol listesi).
 
-1. **İlk modelde `--dry-run` çalıştırın ve 110 kredinin neyden oluştuğuna bakın** (doku kalitesi, poligon, seçenekler). Kit: "önce standart doku; HD doku yalnızca son modellerde". Komutun güncel seçenekleri için `tripo docs --topic commands/make`.
-2. Model başı maliyet ~90 krediye inerse aynı bütçeye 22 model sığar ve yeniden deneme payı doğar.
-3. Her üretimden önce `--dry-run`, her üretimden sonra `tripo balance`. Kalan kredi bu dosyanın altındaki tabloya yazılır.
-4. Önce tek model denenir; olmadan toplu üretime geçilmez.
-5. Sıra: önce **NASA etiketli yapılar** (1–15), sonra merkez yapı, sera, astronot. Kredi biterse eksik kalacak olanlar en az önemli olanlardır.
-
-## 5. Karar kartı (Düzeltme Kartı)
-
-Bu plan kitten ve bazı kararlardan sapar. `CLAUDE.md` gereği takım onaylamadan uygulanmaz.
+## 5. Karar (K-049)
 
 ```
-KARAR: Tripo kredi sınırı (en fazla 20 dolar) ve model dağılımı
-Etkilenen kararlar: K-010 (4 astronot modeli), kit Faz 3 ("yapıların hepsi Tripo ile üretilir")
-Seçenek A (önerim): 18 model Tripo, 7 yapı + 3 astronot kodla ya da yeniden kullanım (bu dosya)
-Seçenek B: Sınırı yükselt (30 dolar), 28 modelin hepsi Tripo
-Seçenek C: Önce ilk model maliyetini gör (dry-run), plana ondan sonra karar ver
-Kendi seçeneğini yazabilirsin.
+KARAR: Tripo model dağılımı
+Seçenek A: 18 model Tripo, 7 yapı + 3 astronot kodla ya da yeniden kullanım (eski öneri, en fazla 20 dolar)
+Seçenek B (seçildi): 24 yapı + 4 astronot, hepsi Tripo (28 model, ≈ 30,80 dolar, payla ≈ 37 dolar)
+Seçenek C: Önce ilk modellerin maliyetini gör, sonra karar ver
 ```
-
-Karar verilince `karar-gunlugu.md`'ye yazılır; eski kararlar "değişti" diye işaretlenir.
+Seçim: **B**. Kredi sınırı ayrıca belirlenecek (öneri 37 dolar). `karar-gunlugu.md` K-049.
 
 ## 6. 3D ekibi için pratik adımlar
 
-1. Karar kartını takımla netleştirin (A, B ya da C).
-2. `tripo balance` çalıştırın; sonucu aşağıdaki tabloya yazın.
-3. Listedeki ilk modeli (reactor) `eskizler/reactor.png` görseliyle `--dry-run` ile deneyin; gerçek krediyi tabloya yazın.
-4. Maliyet uygunsa sırayla devam edin. Her modelden sonra `varliklar/KAYITLAR.md` satırını (kredi sütunu dahil) doldurun.
-5. Kodla çizilecek yapılar için `KAYITLAR.md`'de "Üretim" sütununa "kodla" yazılır; kodu kod editörü yazar.
+1. `tripo balance` çalıştırın; sonucu 7. bölüm tablosuna yazın.
+2. Aşama 1: reaktör (`eskizler/reactor.webp`), uyku alanı (`eskizler/sleep-quarters.webp`) ve 4 ağızlı merkez yapı görselini `--dry-run` ile deneyin; her üretim ayrıca onaylanır.
+3. Maliyet uygunsa sırayla devam edin. Her modelden sonra `varliklar/KAYITLAR.md` satırını (kredi sütunu dahil) doldurun.
+4. Kredi yetmezse sıradaki modeller (Aşama 3 ve 4) bekler; sahnede geçici blok görünür.
 
 ## 7. Kredi izleme
 
 | Tarih | Olay | Harcanan | Kalan kredi |
 |---|---|---|---|
 | 2026-12-15 | Başlangıç bakiyesi | 0 | 1000 |
+| 2026-12-17 | Reaktör, uyku alanı, merkez yapı için yalnız `--dry-run` (üretim yok) | 0 | 1000 |
 
 ## 8. Karar günlüğünde bulunan sayı hatası
 

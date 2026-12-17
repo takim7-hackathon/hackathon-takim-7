@@ -1,6 +1,6 @@
 # Ortak prompt (K-033 + K-048 · "Kapsül üs + regolit kabuk")
 
-Tripo görsel promptlarının ortak dili. Amaç: 17 yapının aynı üssün parçaları gibi görünmesi ve "yalnızca yapı değil, yaşam" fikrini göstermesi.
+Tripo görsel promptlarının ortak dili. Amaç: 24 yapının ve 4 astronotun aynı üssün parçaları gibi görünmesi ve "yalnızca yapı değil, yaşam" fikrini göstermesi.
 
 ## Konsept
 Hocanın bülteni (EarthBase Uzay Gündemi No: 03, "Ayda yaşam tasarlamak") beş yaklaşım gösteriyor. Üssümüze karşılıkları:
@@ -36,7 +36,7 @@ Kabuk yapının kendisidir; zemin ya da arazi çizilmez ("çevresinde arazi yok"
 
 **G · Geçiş** (merkez yapı, hava kilidi): metal ve regolit karışık ya da metal; ek cümle yapıya özeldir (aşağıda).
 
-## 17 yapı için hazır promptlar
+## 24 yapı ve 4 astronot için hazır promptlar
 
 Her prompt kitteki hazır promptun [MALZEME] ve ek cümleyle uyarlanmış hâlidir. Göndermeden önce detay sayısını 3-4'te tutun. Önerilen sıra: kredi planındaki gibi. **İlk deneme üçlüsü: Reaktör, Merkez yapı, Uyku alanı.**
 
@@ -122,7 +122,7 @@ Tek bir radyasyon sığınağı, izometrik görünüm, kalın regolit kabukla ö
 
 **16. Merkez yapı** (SOM / Moon Village: topluluk meydanı)
 ```
-Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri metal halka ve açık gri regolit kabuklu kubbe, işlevini gösteren 3-4 detay (çevresinde 4-6 koridor ağzı ve bağlantı halkası, ortada cam çatılı ortak alan, anten), geniş ve davetkar topluluk meydanı gibi, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri metal halka ve açık gri regolit kabuklu kubbe, işlevini gösteren 3-4 detay (çevresinde tam 4 koridor ağzı, 90 derece aralıkla, tam ön, arka, sol ve sağ yönde, her birinin ucunda kalın yuvarlak metal bağlantı halkası; ortada cam çatılı ortak alan; anten), geniş ve davetkar topluluk meydanı gibi, ince sıcak ışık, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
 
 **17. Hava kilidi**
@@ -130,11 +130,56 @@ Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri met
 Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çift kapı, basınç kolu), modüler kapsül mantığı: gövdesinin iki karşı yanında yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
 
-**18. Astronot**: konsept eki yok; kitteki hazır prompt aynen kullanılır (yalnızca `astronaut-1` Tripo ile üretilir).
+### Lojistik ve ulaşım (M · metal; koridor G)
 
-## Kodla çizilecek yapılar
-Koridor, yol, araç park, sıvı deposu, rover garajı ve kargo deposu kodla çizilir; menzil genişletici elektrik rölesi modelinden türetilir (`kredi-plani.md`). Aynı halka ölçüsünü ve renkleri kullanırlar; koridor ve hava kilidi iki ucunda bu halkayı taşır. Kategori rengi (Güç turuncu, Yaşam alanı mavi…) promptta değil sahnede kodla verilir.
+**18. Koridor** (G)
+```
+Tek bir koridor, izometrik görünüm, düz silindirik tünel parçası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (iki ucunda kalın halka flanş, perçinli gövde, küçük yuvarlak pencere), modüler kapsül mantığı: iki ucunda yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
 
+**19. Yol**
+```
+Tek bir yol, izometrik görünüm, düz kare yol parçası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kalın kenar bordürü, kenar işaretleri), modüler döşeme mantığı: sade düz yüzey, perçinli panel çizgileri, ağır ve sert görünüm, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**20. Araç park**
+```
+Tek bir araç park, izometrik görünüm, açık platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (şarj direkleri, çizgili yuvalar), modüler kapsül mantığı: kenarında tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**21. Sıvı deposu**
+```
+Tek bir sıvı deposu, izometrik görünüm, yalıtımlı tank, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, vana), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, açıkta borular ve tanklar, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**22. Rover garajı**
+```
+Tek bir rover garajı, izometrik görünüm, kavisli hangar, mat beyaz-gri metal, işlevini gösteren 3-4 detay (açılır rampa), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**23. Kargo deposu**
+```
+Tek bir kargo deposu, izometrik görünüm, konteyner yığını, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kafes raf), modüler kapsül mantığı: gövdede tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**24. Menzil genişletici**
+```
+Tek bir menzil genişletici, izometrik görünüm, uzun ince kule, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ışık başlığı, anten, üç ayaklı taban), modüler kapsül mantığı: tabanında tek bir yuvarlak bağlantı halkası (flanş) net görünür, perçinli panel çizgileri, sade yüzeyler, ağır ve sert görünüm, kalın zırh paneller, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+## Astronotlar (4 ayrı model, K-010)
+Konsept eki yok; kitteki hazır prompt, yalnız kask ve omuzdaki ince şerit rengi değişir. Önce tek güzel astronot görseli üretin, diğerleri için aynı görsele "aynı astronot, aynı duruş, yalnız şerit rengi [renk]" deyin; böylece dördü aynı aileden görünür.
+```
+Tek bir astronot figürü, izometrik görünüm, ayakta, uzay giysisi, mat beyaz-gri, işlevini gösteren 3-4 detay (kask, sırt çantası, kaskta ve omuzda ince [RENK] şerit), düz açık gri arka plan, gölge yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+| id | [RENK] |
+|---|---|
+| astronaut-1 | turuncu |
+| astronaut-2 | mavi |
+| astronaut-3 | yeşil |
+| astronaut-4 | kırmızı |
+
+Hepsi Tripo ile üretilir (`kredi-plani.md`, K-049); kodla çizilen ya da yeniden kullanılan yapı yoktur. Kategori rengi (Güç turuncu, Yaşam alanı mavi…) yapı promptlarında değil sahnede kodla verilir.
 ## Görsel seçerken kontrol listesi
 - Silüet uzaktan okunuyor mu?
 - Tek bir bağlantı halkası net görünüyor mu?
