@@ -39,8 +39,8 @@ export class Environment {
     this.rim.position.set(8, 5, -9);
     scene.add(this.hemi, this.sun, this.rim);
 
-    this.dayBg = new THREE.Color(0x0b131b);
-    this.nightBg = new THREE.Color(0x05080c);
+    this.dayBg = new THREE.Color(0x030507);
+    this.nightBg = new THREE.Color(0x010203);
 
     this.glowGroup = new THREE.Group();
     scene.add(this.glowGroup);

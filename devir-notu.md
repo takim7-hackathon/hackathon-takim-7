@@ -71,3 +71,9 @@ Sıradaki adım: Reaktör ile tek model denemesi (v3.1), gelen GLB'lerin kaydı;
 Ne yapıldı: Takım anketi 7 oy B: bölge çubukları "Oyun" kalır, "NASA'nın seçim ölçütlerinden esinlenmiştir" notu eklendi (`src/ui/menu.js`, `src/ui/panels.js`). Moon Trek okuması iptal. K-054 günlüğe, `kurallar.md`, `arastirma.md`, `arastirma-faz3-7.md` ve rapora işlendi.
 Açık işler: 28 model 0/28; kredi sınırı; yiyecek 1,51 birebir doğrulama; açılış sahnesi kodu (K-047); nihai arayüz tasarımı.
 Sıradaki adım: Reaktör ile tek model denemesi (v3.1); gelen GLB'lerin kaydı.
+
+## Faz 5 · Ay yüzeyi ve çevresi · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: Geçici koyu zemin yerine gerçek Ay arazisi (K-055): NASA LOLA 40 m/piksel yükseklik haritasından 4 bölgenin her biri için 6×6 km parça (`scripts/arazi-cikar.mjs` → `public/terrain/*.bin`, `src/data/terrain-meta.js`). `src/scene/terrain.js`: arazi ağı, alçak güneş kabartma gölgesi, siyah yıldızlı gökyüzü, ufukta Dünya. Üs sahası (600 m) bölgedeki en düz yere konup düzlendi. "Bilgi ve kaynaklar"a "Ay arazisi" kaydı eklendi. 22/22 test ve build geçiyor; 4 bölge tarayıcıda denendi (Nobile Rim 1'de krater yamacı belirgin, Malapert'te saha tepede).
+Kararlar: K-055.
+Açık işler: Arazi dosyaları `fetch` ile yüklenir; sayfa çift tıklanıp dosyadan (file://) açılırsa düz zemine düşer, yedek demo yerel sunucuyla açılmalı (Faz 7). Arazi kayaları (isteğe bağlı Tripo "regolit kaya", ~30 kredi) eklenmedi.
+Sıradaki adım: Dalı takımla gözden geçirip main'e almak; 27 modelin üretimi.

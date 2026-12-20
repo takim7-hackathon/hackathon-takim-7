@@ -8,6 +8,7 @@ import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
 import { makePlaceholder, loadModelAsset, instantiateModel } from './models.js';
 import { Environment } from './environment.js';
+import { Terrain } from './terrain.js';
 
 const FLAG_TEXT = { 'bağsız': 'bağsız', o2: 'oksijen düşük', water: 'su düşük', food: 'yiyecek düşük', energy: 'enerji düşük' };
 
@@ -48,10 +49,11 @@ export class GameScene {
     container.appendChild(this.labelRenderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x0b131b);
-    this.scene.fog = new THREE.Fog(0x0b131b, 22, 46);
+    this.scene.background = new THREE.Color(0x030507);
+    // Ay'da sis yoktur; yalnız 3 km'lik arazi parçasının kenarını gizlemek için uzakta solma (Oyun)
+    this.scene.fog = new THREE.Fog(0x030507, 55, 95);
 
-    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
     this.camera.position.set(0.7, 11.4, 12.6);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -59,7 +61,7 @@ export class GameScene {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 6;
-    this.controls.maxDistance = 26;
+    this.controls.maxDistance = 34;
     this.controls.maxPolarAngle = Math.PI * 0.46;
     this.controls.minPolarAngle = 0.18;
     this.controls.update();
@@ -93,22 +95,8 @@ export class GameScene {
   }
 
   buildGround() {
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(60, 60),
-      new THREE.MeshStandardMaterial({ color: 0x111b24, roughness: 1, metalness: 0 }),
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.03;
-    this.scene.add(ground);
-
-    // Ufukta hafif Ay yüzeyi izlenimi: ızgaranın dışında kalan geniş halka
-    const halo = new THREE.Mesh(
-      new THREE.RingGeometry(13, 24, 64),
-      new THREE.MeshBasicMaterial({ color: 0x1a2a37, transparent: true, opacity: 0.32, side: THREE.DoubleSide }),
-    );
-    halo.rotation.x = -Math.PI / 2;
-    halo.position.y = -0.02;
-    this.scene.add(halo);
+    // Gerçek Ay arazisi (NASA LOLA) + yıldızlı gökyüzü ve Dünya; bölge update() içinde seçilir
+    this.terrain = new Terrain(this.scene);
   }
 
   buildGrid() {
@@ -296,6 +284,7 @@ export class GameScene {
     const { operational, efficiency } = computeEfficiencies(state.structures);
     const flags = problemFlags(state.structures, state.resources, storageCaps(state));
     this.env.update(state, operational);
+    this.terrain.setRegion(state.regionId);
     const alive = new Set();
     for (const s of state.structures) {
       alive.add(s.uid);

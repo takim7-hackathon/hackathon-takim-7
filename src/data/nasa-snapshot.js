@@ -110,6 +110,16 @@ export const SNAPSHOT = {
       "fetchedAt": "2026-12-15",
       "license": "ABD hükümeti eseri, kamu malı (NASA)",
       "verified": true
+    },
+    "terrain": {
+      "label": "Ay arazisi (yükseklik)",
+      "values": { "resolutionM": 40, "patchKm": 6 },
+      "source": "NASA GSFC PGDA · LRO LOLA güney kutbu yükseklik haritası LDEM_80S_40MPP_ADJ (Barker ve ark. 2023, Planet. Sci. J. 4, 183); bölge merkezleri USGS (McClernan 2024, doi:10.5066/P1MEQ6UK)",
+      "url": "https://pgda.gsfc.nasa.gov/products/90",
+      "fetchedAt": "2026-12-20",
+      "license": "ABD hükümeti eseri, kamu malı (NASA, USGS)",
+      "verified": true,
+      "note": "Her bölge için 6 km × 6 km gerçek arazi (40 m/piksel), yükseklik abartısı yok. Üssün kurulduğu 600 m'lik saha, bölge merkezine 1,25 km içindeki en düz yere konup düzlendi (Oyun: saha hazırlığı). Dünya'nın yönü ve yüksekliği yaklaşık (90° − enlem); gökyüzü ve Dünya görseli kodla çizildi (Oyun)."
     }
   }
 };
