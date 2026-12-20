@@ -77,3 +77,8 @@ Ne yapıldı: Geçici koyu zemin yerine gerçek Ay arazisi (K-055): NASA LOLA 40
 Kararlar: K-055.
 Açık işler: Arazi dosyaları `fetch` ile yüklenir; sayfa çift tıklanıp dosyadan (file://) açılırsa düz zemine düşer, yedek demo yerel sunucuyla açılmalı (Faz 7). Arazi kayaları (isteğe bağlı Tripo "regolit kaya", ~30 kredi) eklenmedi.
 Sıradaki adım: Dalı takımla gözden geçirip main'e almak; 27 modelin üretimi.
+
+## Faz 5 · Ekrana sığma düzeltmesi · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: (1) Olay şeridi gizliyken oyun ekranının satırları kayıyor, alt bar ("Günü bitir") 0 yükseklikli satıra düşüp eziliyordu; satırlar sabitlendi (`src/ui/ui.css`). (2) Üst gösterge şeridi 1366 px'te 67 px taşıyordu; 1280–1500 px'te sıkılaştırıldı, 1280 px altında iki satıra (başlık+düğmeler / üç grup), telefonda alt alta geçiyor. (3) 920 px altında alt bar ekranın altına yapışık: "Günü bitir" kaydırmadan görünür. Ölçüldü: 1920×1080, 1366×768, 1280×720, 1200×800, 1024×768, 768×1024, 375×812'de yatay taşma yok, alt bar görünür; menü, Bilgi, Ayarlar ve kırılım penceresi telefonda taşmıyor. 22/22 test, build geçiyor.
+Açık işler: Telefonda göstergeler ~436 px yer kaplıyor, 3B alan aşağıda başlıyor (oyun sayfa kaydırılarak oynanıyor). Gün sonu özeti ve oyun sonu penceresi telefonda canlı denenmedi (kayıtlı oyunu ilerletmemek için).
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
