@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structuresData from '../content/structures.json';
-import crewData from '../content/crew.json';
 import { GAME, STRUCTURES } from '../sim/balance.js';
 import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
 import { makePlaceholder, loadModelAsset, instantiateModel } from './models.js';
 import { Environment } from './environment.js';
 import { Terrain } from './terrain.js';
+import { CrewView } from './crew.js';
 
 const FLAG_TEXT = { 'bağsız': 'bağsız', o2: 'oksijen düşük', water: 'su düşük', food: 'yiyecek düşük', energy: 'enerji düşük' };
 
@@ -77,7 +77,7 @@ export class GameScene {
     this.scene.add(this.structuresRoot);
     this.buildGhost();
     this.buildSelectionRing();
-    this.buildCrew();
+    this.crew = new CrewView(this.scene); // astronotlar çalıştıkları yapının başında (K-057)
 
     this.raycaster = new THREE.Raycaster();
     this.ndc = new THREE.Vector2();
@@ -92,6 +92,7 @@ export class GameScene {
     this.renderer.setAnimationLoop((t) => {
       this.controls.update();
       this.env.tick(t);
+      this.crew.tick(t);
       this.renderer.render(this.scene, this.camera);
       this.labelRenderer.render(this.scene, this.camera);
     });
@@ -153,48 +154,6 @@ export class GameScene {
     ring.visible = false;
     this.selectionRing = ring;
     this.scene.add(ring);
-  }
-
-  buildCrew() {
-    const group = new THREE.Group();
-    const z = HALF_Z + 0.9;
-    crewData.crew.forEach((c, i) => {
-      const holder = new THREE.Group();
-      holder.position.set((i - 1.5) * 0.8, 0, z);
-      const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.115, 0.2, 4, 10),
-        new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.55, metalness: 0.15 }),
-      );
-      body.position.y = 0.24;
-      const visor = new THREE.Mesh(
-        new THREE.SphereGeometry(0.095, 12, 10),
-        new THREE.MeshStandardMaterial({ color: 0x24384c, roughness: 0.25, metalness: 0.5 }),
-      );
-      visor.position.set(0, 0.455, 0.02);
-      holder.add(body, visor);
-      group.add(holder);
-      if (c.model) {
-        loadModelAsset(c.model).then((src) => {
-          if (!src || !holder.parent) return;
-          holder.clear();
-          holder.add(instantiateModel(src));
-        });
-      }
-    });
-    const pad = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.6, 0.72),
-      new THREE.MeshBasicMaterial({ color: 0x14212c, transparent: true, opacity: 0.75 }),
-    );
-    pad.rotation.x = -Math.PI / 2;
-    pad.position.set(0, 0.002, z);
-    group.add(pad);
-    const labelEl = document.createElement('div');
-    labelEl.className = 'tag3d';
-    labelEl.innerHTML = '<b>Mürettebat</b> <span class="tag-meta">4 kişi</span>';
-    const label = new CSS2DObject(labelEl);
-    label.position.set(0, 0.75, z);
-    group.add(label);
-    this.scene.add(group);
   }
 
   worldPos(gx, gz) {
@@ -290,6 +249,7 @@ export class GameScene {
     const flags = problemFlags(state.structures, state.resources, storageCaps(state));
     this.env.update(state, operational);
     this.terrain.setRegion(state.regionId);
+    this.crew.update(state, operational);
     const alive = new Set();
     for (const s of state.structures) {
       alive.add(s.uid);
