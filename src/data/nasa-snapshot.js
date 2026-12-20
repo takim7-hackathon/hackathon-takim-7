@@ -119,7 +119,7 @@ export const SNAPSHOT = {
       "fetchedAt": "2026-12-20",
       "license": "ABD hükümeti eseri, kamu malı (NASA, USGS)",
       "verified": true,
-      "note": "Her bölge için 6 km × 6 km gerçek arazi (40 m/piksel), yükseklik abartısı yok. Üssün kurulduğu 600 m'lik saha, bölge merkezine 1,25 km içindeki en düz yere konup düzlendi (Oyun: saha hazırlığı). Dünya'nın yönü ve yüksekliği yaklaşık (90° − enlem); gökyüzü ve Dünya görseli kodla çizildi (Oyun)."
+      "note": "Her bölge için 6 km × 6 km gerçek arazi (40 m/piksel), yükseklik abartısı yok. Üssün kurulduğu 600 m'lik saha, bölge merkezine 1,25 km içindeki en düz yere konup düzlendi (Oyun: saha hazırlığı). Dünya'nın yönü ve yüksekliği yaklaşık (90° − enlem); gökyüzü ve Dünya görseli kodla çizildi (Oyun). 40 m'den küçük kraterler, kayalar, zemin renk farkı ve ince doku veride yoktur; görsel ayrıntı olarak bölgeye göre sabit rastgele eklendi (Oyun, K-056). Güneş 10° yükseklikte (gerçekte kutupta ~1,5°; okunurluk için, Oyun); arazinin gölgesi gerçek yükseklikten hesaplanır, üs sahası güneşli kabul edilir."
     }
   }
 };

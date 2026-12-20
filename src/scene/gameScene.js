@@ -41,6 +41,8 @@ export class GameScene {
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = true; // yapı ve kayaların uzun gölgeleri
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.domElement.setAttribute('aria-label', '3B üs sahası: ızgara üzerinde yapılar');
     container.appendChild(this.renderer.domElement);
 
@@ -50,8 +52,9 @@ export class GameScene {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x030507);
-    // Ay'da sis yoktur; yalnız 3 km'lik arazi parçasının kenarını gizlemek için uzakta solma (Oyun)
-    this.scene.fog = new THREE.Fog(0x030507, 55, 95);
+    // Ay'da sis yoktur; çok uzakta hafif solma yalnızca 6 km'lik arazi parçasının kenarını yumuşatır
+    // (kenar ayrıca arazi renginde karartılır). Yakın ve orta mesafedeki tepeler net görünür (Oyun).
+    this.scene.fog = new THREE.Fog(0x030507, 70, 150);
 
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
     this.camera.position.set(0.7, 11.4, 12.6);
@@ -61,7 +64,7 @@ export class GameScene {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 6;
-    this.controls.maxDistance = 34;
+    this.controls.maxDistance = 42;
     this.controls.maxPolarAngle = Math.PI * 0.46;
     this.controls.minPolarAngle = 0.18;
     this.controls.update();
@@ -251,6 +254,8 @@ export class GameScene {
   registerMeshes(record, visual) {
     visual.traverse((o) => {
       if (!o.isMesh) return;
+      o.castShadow = true;
+      o.receiveShadow = true;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       for (const mat of mats) {
         record.meshes.push({ mesh: o, mat, base: mat.color ? mat.color.getHex() : 0xffffff });
