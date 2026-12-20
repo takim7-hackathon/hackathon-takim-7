@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takım 7 · Arkadaş rehberi · İlk Kalıcı Üs</title>
+  <style>
+    :root { --bg: #0b1118; --card: #121b25; --line: #22303e; --ink: #e8edf2; --muted: #9aa9b7; --sun: #e9b44c; --ok: #7cc79a; --blue: #7fb8e6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 22px 16px 60px; }
+    h1 { font-size: 26px; margin: 4px 0 6px; }
+    h2 { font-size: 20px; margin: 34px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+    h3 { font-size: 16px; margin: 18px 0 6px; color: var(--sun); }
+    p, li { color: #d3dbe3; }
+    a { color: var(--blue); }
+    .kicker { color: var(--sun); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    .lead { color: var(--muted); margin: 0 0 16px; }
+    .btn { display: inline-block; background: var(--sun); color: #1a1205; font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 10px; margin: 4px 8px 4px 0; }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+    .box.warn { border-color: #6a4a10; background: #1d1709; }
+    ol li, ul li { margin: 5px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; }
+    .item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; background: #c9ccd0; }
+    .item b { display: block; font-size: 14px; margin-top: 6px; }
+    .item code { font-size: 12px; color: var(--muted); }
+    .item a { font-size: 13px; }
+    .item.done { opacity: .55; }
+    .done-tag { color: var(--ok); font-size: 12px; font-weight: 700; }
+    code { background: #0f1720; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    td { border-top: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+    td:first-child { color: var(--muted); width: 38%; }
+    .toc a { display: inline-block; margin: 3px 10px 3px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Takım 7 · İlk Kalıcı Üs</div>
+  <h1>Takım arkadaşı rehberi</h1>
+  <p class="lead">Claude Code kurmana gerek yok. Senin işin: <b>3D modelleri Tripo sitesinde üretmek</b> ve <b>arayüz için fikir vermek</b>. Kod tarafını Claude'lu bilgisayarda biz bağlıyoruz.</p>
+  <a class="btn" href="./">Oyunu aç</a>
+  <a class="btn ghost" href="https://github.com/takim7-hackathon/hackathon-takim-7">GitHub sayfası</a>
+  <p class="toc"><a href="#modeller">1 · 3D modeller</a><a href="#kim">2 · Kim ne yapıyor</a><a href="#kontrol">3 · Kontrol listesi</a><a href="#arayuz">4 · Arayüz fikri</a><a href="#sss">5 · Sık sorulanlar</a></p>
+
+  <h2 id="modeller">1 · 3D model nasıl üretilir (Tripo sitesi)</h2>
+  <ol>
+    <li><a href="https://www.tripo3d.ai/">tripo3d.ai</a> sitesine <b>kendi hesabınla</b> gir (Google ile giriş yeterli). Ücretsiz plan ayda yaklaşık <b>200 kredi</b> verir; bu kabaca <b>13 model</b> eder, senin listen için yeter.</li>
+    <li>Aşağıdaki <a href="#kim">listede</a> sana düşen yapının <b>çizimini aç</b> ("Çizimi aç" bağlantısı) ve telefona/bilgisayara kaydet.</li>
+    <li>Tripo'da <b>görselden 3D</b> (Image to 3D) seçeneğini seç, çizimi yükle, üret. Ayarları bilmiyorsan varsayılan kalsın; <b>doku (texture) açık</b> olsun.</li>
+    <li>Çıkan modeli parmağınla/fareyle döndür, <a href="#kontrol">kontrol listesine</a> bak. Kötüyse bir kez daha üret (yeni kredi harcar).</li>
+    <li>Beğendiğini <b>GLB</b> biçiminde indir. Dosya adını yapının kodu yap: örnek <code>battery.glb</code> (kodlar listede yazıyor).</li>
+    <li>Dosyayı WhatsApp'tan <b>belge olarak</b> (fotoğraf/video olarak değil) ya da Google Drive ile gönder. Biz oyuna yerleştirip GitHub'a ekleyeceğiz; birkaç dakika sonra oyunun linkinde görünür.</li>
+  </ol>
+  <div class="box warn"><b>Bilmen gereken:</b> Ücretsiz planda üretilen modellerde Tripo'nun adını kaynak olarak yazmamız gerekiyor ve ticari kullanım ücretli planlara açık. Yarışma projesi için sorun değil; kaynakları biz yazıyoruz. Takımın ortak komut satırı kredisini (API) bu yolla harcamazsın; o ayrı bir hesap.</div>
+  <div class="box">Model çok ağırsa (çok ayrıntılı) oyunda yavaşlatabilir. Bunu biz kontrol edip gerekirse sadeleştiriyoruz; sen yalnızca görüntüye bak.</div>
+
+  <h2 id="kim">2 · Kim hangi yapıyı yapıyor</h2>
+  <p>Bölüşüm proje dosyasındaki (<code>scripts/tripo-uret.ps1</code>) üç kişilik listeyle aynı. Kimin hangi numara olduğunu grupta kararlaştırın. Soluk görünenler hazır.</p>
+  <div id="lists"></div>
+  <div class="box">Astronotların modelleri (4 tane) şimdilik <b>yapılmıyor</b>; takım kararı bekliyor. Oyunda şimdilik basit figürler var.</div>
+
+  <h2 id="kontrol">3 · Modeli göndermeden önce kontrol listesi</h2>
+  <ul>
+    <li><b>Tek parça mı?</b> Havada asılı kopuk parça olmasın.</li>
+    <li><b>Delik yok mu?</b> Yüzeyde boşluk, içi görünen yer olmasın.</li>
+    <li><b>Çizime benziyor mu?</b> Ana şekil ve renk çizimdeki gibi olsun.</li>
+    <li><b>Zemin, yazı, logo yok mu?</b> Modelin altında arazi parçası, üstünde yazı ya da bayrak olmasın.</li>
+    <li><b>Dosya adı doğru mu?</b> <code>kod.glb</code> (örnek <code>greenhouse.glb</code>).</li>
+  </ul>
+
+  <h2 id="arayuz">4 · Arayüz için fikir nasıl verilir</h2>
+  <ol>
+    <li>Yukarıdaki <b>Oyunu aç</b> düğmesiyle oyunu telefonda ya da bilgisayarda aç, oyna.</li>
+    <li>Beğenmediğin yerin <b>ekran görüntüsünü</b> al, üstüne kalemle işaretle ya da altına kısa not yaz: "şu küçülsün", "bu sağa gitsin", "bu renk okunmuyor".</li>
+    <li>İstersen kâğıda, Canva'ya ya da Figma'ya kendi tasarımını çiz; fotoğrafını at.</li>
+    <li>Hepsini WhatsApp grubuna gönder. Koda biz dökeriz.</li>
+  </ol>
+  <h3>Değişmeyecek kurallar (yarışma kiti)</h3>
+  <table>
+    <tr><td>Gösterge grupları</td><td>En fazla 3: Yaşam (oksijen, su, yiyecek, moral) · Enerji · Görev (başarı, gün, bilim)</td></tr>
+    <tr><td>Her gösterge</td><td>Çubuk + sayı + günlük artış/azalış (±)</td></tr>
+    <tr><td>Kaynak işareti</td><td>Her sayının yanında NASA ya da Oyun işareti (şu an: mavi uydu = NASA, gri oyun kolu = Oyun)</td></tr>
+    <tr><td>Hep görünür</td><td>"KAYITLI · 15.12.2026" etiketi · "Yüzdeler oyun puanıdır" · Mürettebat ve gün · kalan saat · Günü bitir düğmesi · moral · başarı %</td></tr>
+    <tr><td>Uyarı</td><td>%20'nin altına inen gösterge kırmızı yanıp söner; sorunlu yapıda ⚠</td></tr>
+    <tr><td>Yasak</td><td>NASA logosu, bayrağı, görev yaması</td></tr>
+  </table>
+  <p>Bunların <b>yerini, rengini, boyutunu, şeklini</b> değiştirebilirsin; kaldırmak istiyorsan önce grupta konuşun.</p>
+
+  <h2 id="sss">5 · Sık sorulanlar</h2>
+  <h3>Oyunu açtım ama kaydım yok?</h3>
+  <p>Kayıt her telefonun/tarayıcının kendi içinde tutulur. Herkes kendi oyununu oynar; senin oyunun başkasını bozmaz.</p>
+  <h3>Kredim bitti, ne yapayım?</h3>
+  <p>Kalan yapıları grupta söyle; başka biri üretsin ya da takımın ortak kredisinden biz üretiriz.</p>
+  <h3>Model ikinci denemede de kötü çıktı?</h3>
+  <p>Üçüncü kez deneme. Grupta söyle; çizimi sadeleştirip yeniden deneyelim.</p>
+  <h3>Değişikliğim linke ne zaman yansır?</h3>
+  <p>GitHub'a eklendikten birkaç dakika sonra. Görmezsen sayfayı yenile.</p>
+</main>
+<script>
+  // Üç kişilik bölüşüm (scripts/tripo-uret.ps1 ile aynı). Çizimler GitHub'daki eskizler klasöründen açılır.
+  const RAW = 'https://raw.githubusercontent.com/takim7-hackathon/hackathon-takim-7/main/eskizler/';
+  const PEOPLE = [
+    { title: '1. kişi · Güç ve sanayi', items: [
+      ['reactor', 'Reaktör', 'reactor-sade.webp', true], ['cooling', 'Soğutma', 'cooling.png'], ['battery', 'Batarya', 'battery.png'],
+      ['power-relay', 'Elektrik rölesi', 'power-relay.png'], ['life-support', 'Yaşam desteği', 'life-support.png'],
+      ['water-recovery', 'Su geri kazanım', 'water-recovery.png'], ['water-refinery', 'Su rafinerisi', 'water-refinery.png'],
+      ['landing-pad', 'İniş alanı', 'landing-pad.png'], ['range-extender', 'Menzil genişletici', 'range-extender.png'],
+      ['liquid-storage', 'Sıvı deposu', 'liquid-storage.webp'],
+    ] },
+    { title: '2. kişi · Yaşam alanları', items: [
+      ['sleep-quarters', 'Uyku alanı', 'sleep-quarters.png'], ['galley', 'Mutfak ve gıda deposu', 'galley.png'],
+      ['hygiene-exercise', 'Hijyen ve egzersiz', 'hygiene-exercise.png'], ['medbay', 'Revir', 'medbay.png'],
+      ['greenhouse', 'Sera', 'greenhouse.png'], ['science-station', 'Bilim istasyonu', 'science-station.png'],
+      ['radiation-shelter', 'Radyasyon sığınağı', 'radiation-shelter.png'], ['central-hub', 'Merkez yapı', 'central-hub.png'],
+      ['airlock', 'Hava kilidi', 'airlock.png'],
+    ] },
+    { title: '3. kişi · Bağlantı ve lojistik', items: [
+      ['corridor', 'Koridor', 'corridor.png'], ['road', 'Yol', 'road.png'], ['vehicle-park', 'Araç park', 'vehicle-park.png'],
+      ['rover-garage', 'Rover garajı', 'rover-garage.png'], ['cargo-storage', 'Kargo deposu', 'cargo-storage.png'],
+    ] },
+  ];
+  document.getElementById('lists').innerHTML = PEOPLE.map((p) => {
+    const left = p.items.filter((it) => !it[3]).length;
+    return `<h3>${p.title} · ${left} model</h3><div class="grid">${p.items.map(([id, name, file, done]) => `
+      <div class="item ${done ? 'done' : ''}">
+        <img src="thumbs/${id}.png" alt="${name}" loading="lazy">
+        <b>${name}</b><code>${id}.glb</code><br>
+        ${done ? '<span class="done-tag">✓ hazır</span>' : `<a href="${RAW}${file}" target="_blank" rel="noopener">Çizimi aç</a>`}
+      </div>`).join('')}</div>`;
+  }).join('');
+</script>
+</body>
+</html>
