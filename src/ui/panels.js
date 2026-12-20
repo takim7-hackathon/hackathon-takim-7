@@ -4,6 +4,7 @@ import {
   CATS, CAT, ENTRIES, IDS, ROLE, badge, signed, formatHours, effectLines, missionGainText,
   guidance, limitInfo, startCost, SIZE_LABEL, structureName, regionBars, REGION_INFO,
 } from './format.js';
+import { thumbUrl } from './icons.js';
 
 export function renderPalette(state, view) {
   return CATS.map((cat) => {
@@ -26,16 +27,16 @@ export function renderPalette(state, view) {
       return `
         <button class="pal-item ${selected ? 'selected' : ''} ${locked ? 'locked' : ''} ${!locked && (limitReached || unaffordable) ? 'blocked' : ''}"
           data-action="pick-type" data-type="${id}" data-reason="${reason}" style="--cat:${cat.color}"
-          title="${ROLE[id]}${reason ? ` — ${reason}` : ''}">
-          <span class="pal-strip"></span>
-          <span style="min-width:0">
+          title="${ENTRIES[id].name}: ${ROLE[id]} İnşaat ${formatHours(spec.buildHours)}, başlatma ${cost} saat.${reason ? ` — ${reason}` : ''}">
+          <span class="pal-thumb"><img src="${thumbUrl(id)}" alt="" loading="lazy">${locked ? `<em>G${spec.unlockDay}</em>` : ''}</span>
+          <span class="pal-main">
             <span class="pal-name">${ENTRIES[id].name}</span>
             <span class="pal-sub">${sub}</span>
           </span>
           <span class="pal-right">${right}</span>
         </button>`;
     }).join('');
-    return `<div class="pal-cat" style="--cat:${cat.color}"><i></i>${cat.name}</div>${items}`;
+    return `<div class="pal-cat" style="--cat:${cat.color}"><i></i><span>${cat.name}</span></div>${items}`;
   }).join('');
 }
 
@@ -83,6 +84,7 @@ function placementInspector(state, view) {
     <div class="insp-card">
       <div class="insp-kicker" style="--cat:${cat.color}"><i></i>${cat.name} · yeni yapı</div>
       <div class="insp-title-row">
+        <img class="insp-thumb" src="${thumbUrl(type)}" alt="">
         <h2 class="insp-title">${entry.name}</h2>
         ${badge(entry.tag)}
       </div>
@@ -172,6 +174,7 @@ function structureInspector(state, s, view) {
     <div class="insp-card">
       <div class="insp-kicker" style="--cat:${cat.color}"><i></i>${cat.name} · seçili yapı</div>
       <div class="insp-title-row">
+        <img class="insp-thumb" src="${thumbUrl(s.type)}" alt="">
         <h2 class="insp-title">${entry.name}</h2>
         ${badge(entry.tag)}
       </div>
@@ -216,9 +219,9 @@ function guidanceInspector(state) {
       <div class="insp-kicker">Sıradaki işler</div>
       <ul class="guide-list">${list}</ul>
     </div>
-    <div class="insp-card flat">
-      <div class="insp-kicker">Nasıl oynanır?</div>
-      <p class="insp-note" style="margin-top:0">
+    <details class="insp-card flat howto">
+      <summary class="insp-kicker">Nasıl oynanır?</summary>
+      <p class="insp-note">
         Soldaki paletten bir yapı seç (yanında inşaat süresi yazar), ızgarada yeşil kareye tıkla. Vazgeçmek için sağ tık ya da Esc.
         Yapının kapısı (sarı işaret) koridora/yola bakmalı. İnşaat kuyruğu gün içinde ilerler; saat biterse “Günü bitir”.
         Bir yapıya tıklayarak görev yap, döndür, taşı ya da sök. Kırmızı yanıp sönen kaynak %20’nin altına düştü; ⚠ işareti sorunlu yapıyı gösterir.
@@ -227,7 +230,7 @@ function guidanceInspector(state) {
         ${badge('NASA')}<span>veri kaynaklı kural</span>
         ${badge('Oyun')}<span>takımın oyun değeri</span>
       </div>
-    </div>`;
+    </details>`;
 }
 
 export function renderInspector(state, view) {

@@ -12,6 +12,7 @@ import {
 } from './format.js';
 
 import { loadSettings, saveSettings } from './settings.js';
+import { icon } from './icons.js';
 
 const SAVE_KEY = 'takim7-habitat-save-v1';
 
@@ -46,8 +47,10 @@ export function createApp(root) {
           <header id="hud" class="hud" aria-label="Göstergeler"></header>
           <div id="event-bar" class="event-bar"></div>
           <div class="workspace">
-            <aside class="panel panel-palette" aria-label="Yapı paleti">
-              <div class="panel-head"><h2>Yapılar</h2><span>seç · yerleştir</span></div>
+            <aside class="panel panel-palette" id="panel-palette" aria-label="Yapı paleti">
+              <div class="panel-head"><h2>Yapılar</h2><span>seç · yerleştir</span>
+                <button class="icon-btn panel-toggle" data-action="toggle-panel" data-panel="panel-palette" title="Paneli daralt / genişlet" aria-label="Yapı panelini daralt">${icon('chevL', 15)}</button>
+              </div>
               <div class="panel-scroll" id="palette"></div>
             </aside>
             <section class="viewport" aria-label="Üs sahası">
@@ -55,8 +58,10 @@ export function createApp(root) {
               <div id="mode-pill" class="mode-pill" hidden></div>
               <div class="viewport-hint">Sol tık: seç / yerleştir · Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tık: vazgeç · Sağ tık sürükle: kaydır · Esc: iptal</div>
             </section>
-            <aside class="panel panel-inspector" aria-label="Seçili yapı ve önizleme">
-              <div class="panel-head"><h2>Seçili / Önizleme</h2><span id="insp-sub"></span></div>
+            <aside class="panel panel-inspector" id="panel-inspector" aria-label="Seçili yapı ve önizleme">
+              <div class="panel-head"><h2>Seçili / Önizleme</h2><span id="insp-sub"></span>
+                <button class="icon-btn panel-toggle" data-action="toggle-panel" data-panel="panel-inspector" title="Paneli gizle / göster" aria-label="Bilgi panelini gizle">${icon('chevR', 15)}</button>
+              </div>
               <div class="insp" id="inspector"></div>
             </aside>
           </div>
@@ -85,6 +90,15 @@ export function createApp(root) {
       });
       this.settings = loadSettings();
       this.view.saved = this.loadSaved();
+      // Yüzen paneller üst şerit ve alt barın gerçek yüksekliğine göre yerleşir (CSS değişkenleri)
+      const syncSizes = () => {
+        const g = this.el.game.style;
+        g.setProperty('--hud-h', `${this.el.hud.offsetHeight}px`);
+        g.setProperty('--ev-h', `${this.el.eventBar.offsetHeight}px`);
+        g.setProperty('--bot-h', `${this.el.bottom.offsetHeight}px`);
+      };
+      this.sizeObserver = new ResizeObserver(syncSizes);
+      [this.el.hud, this.el.eventBar, this.el.bottom].forEach((el) => this.sizeObserver.observe(el));
       this.bindEvents();
       this.renderAll();
     },
@@ -154,6 +168,15 @@ export function createApp(root) {
       if (action === 'pick-region') {
         this.view.draftRegion = btn.dataset.region;
         this.renderMenu();
+        return;
+      }
+      if (action === 'toggle-panel') {
+        // Sol panel daralınca yalnız küçük resimler kalır; sağ panel küçük bir sekmeye iner
+        const panel = root.querySelector(`#${btn.dataset.panel}`);
+        const collapsed = panel.classList.toggle('collapsed');
+        const left = btn.dataset.panel === 'panel-palette';
+        btn.innerHTML = icon(left === collapsed ? 'chevR' : 'chevL', 15);
+        btn.setAttribute('aria-expanded', String(!collapsed));
         return;
       }
       if (action === 'start') { this.startGame(this.view.draftRegion); return; }

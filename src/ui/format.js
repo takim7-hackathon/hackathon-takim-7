@@ -5,6 +5,7 @@ import {
   REGION_TIERS, regionRisk, CREW_DAILY_VERIFIED, RESUPPLY,
 } from '../sim/balance.js';
 import { dataStatusLabel } from '../data/nasa-snapshot.js';
+import { srcMark } from './icons.js';
 
 // Mürettebat tüketimi: kaynak kaydı doğrulandıysa NASA, değilse "Oyun" rozeti (altın kural 2).
 export const CREW_TAG = CREW_DAILY_VERIFIED ? 'NASA' : 'Oyun';
@@ -94,8 +95,9 @@ export function regionBars(regionId) {
   ];
 }
 
+// Kit: her sayının yanında NASA ya da Oyun rozeti. Yazı yerine küçük ikon (uydu / oyun kolu) + açıklama ipucu.
 export function badge(tag) {
-  return `<span class="badge ${tag === 'NASA' ? 'badge-nasa' : 'badge-oyun'}">${tag}</span>`;
+  return srcMark(tag);
 }
 
 // Yapı kartındaki "etki" satırları (birim ve günlük değerler)
