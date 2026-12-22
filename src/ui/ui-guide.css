@@ -137,3 +137,29 @@
 .toast.notice small { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: #b9c6cf; }
 .pal-ok { display: inline-grid; color: var(--sage); }
 @media (min-width: 921px) { .mode-pill.coach { max-width: min(560px, calc(100% - 590px)); } }
+
+/* Açılış sahnesi (K-047): yalnız 3B sahne ve yazı görünür */
+.screen-game.cinema { position: fixed; inset: 0; height: auto; display: block; }
+.screen-game.cinema > :not(.workspace), .screen-game.cinema .panel,
+.screen-game.cinema .viewport > :not(#scene), .screen-game.cinema .label-layer { display: none !important; }
+.screen-game.cinema > .workspace, .screen-game.cinema .viewport { position: absolute; inset: 0; display: block; min-height: 0; border: 0; background: #030507; }
+.opening { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.opening[hidden] { display: none; }
+.op-bar { position: absolute; left: 0; right: 0; height: 9vh; background: #000; }
+.op-bar.top { top: 0; }
+.op-bar.bottom { bottom: 0; }
+.op-text {
+  position: absolute; left: clamp(20px, 6vw, 96px); right: 20px; bottom: calc(9vh + clamp(18px, 5vh, 48px)); max-width: 640px;
+  text-shadow: 0 2px 18px #000, 0 0 4px #000;
+}
+.op-text > * { margin: 0; animation: op-in 1s ease-out both; }
+.op-text > p { animation-delay: 0.35s; }
+.op-text h1, .op-text h2 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; line-height: 1.1; }
+.op-text h1 { font-size: clamp(40px, 7vw, 84px); color: var(--ink); justify-content: center; }
+.op-text h2 { font-size: clamp(25px, 3.6vw, 44px); }
+.op-text p { margin-top: 8px; font-size: clamp(15px, 1.5vw, 20px); color: #cfd9df; }
+.op-text .op-load { color: var(--muted); }
+.op-text .op-load b { display: inline-block; min-width: 3.2em; color: var(--sun); font-variant-numeric: tabular-nums; }
+.op-text.shot-3 { left: 0; right: 0; bottom: auto; top: 20vh; max-width: none; text-align: center; }
+.op-skip { position: absolute; right: clamp(14px, 3vw, 40px); bottom: max(12px, calc(4.5vh - 17px)); pointer-events: auto; }
+@keyframes op-in { from { opacity: 0; transform: translateY(12px); } }

@@ -54,6 +54,7 @@ export function renderMenu({ draftRegion = 'slater-plain', saved = null } = {}) 
           <button class="btn btn-primary btn-lg" data-action="start">Göreve başla</button>
           ${savedBtn}
           <button class="btn" data-action="help">Nasıl oynanır?</button>
+          <button class="btn btn-ghost" data-action="opening">Açılışı izle</button>
           <button class="btn btn-ghost" data-action="info">Bilgi ve kaynaklar</button>
           <button class="btn btn-ghost" data-action="settings">Ayarlar</button>
           ${dataChip()}

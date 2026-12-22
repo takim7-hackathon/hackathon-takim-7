@@ -7,6 +7,7 @@ import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
 import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './models.js';
 import { Environment } from './environment.js';
+import { Opening } from './opening.js';
 import { Terrain } from './terrain.js';
 import { CrewView } from './crew.js';
 import { LinkView, PASSAGE_TYPES, makeRailGates } from './links.js';
@@ -42,6 +43,30 @@ const worldZ = (gz) => (gz - (ROWS - 1) / 2) * CELL;
 
 const GHOST_OK = new THREE.Color(0x7cc79a);
 const GHOST_BAD = new THREE.Color(0xe66b5f);
+
+// Yapı konamayan kare: kırmızı çapraz tarama (kit Faz 5)
+function hatchTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(230,107,95,0.2)';
+  g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = 'rgba(240,96,82,0.95)';
+  g.lineWidth = 9;
+  for (let i = -128; i < 256; i += 26) {
+    g.beginPath();
+    g.moveTo(i, 132);
+    g.lineTo(i + 136, -4);
+    g.stroke();
+  }
+  g.lineWidth = 12;
+  g.strokeRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
 
 export class GameScene {
   constructor(container, { onHover, onCellClick, onCancel }) {
@@ -109,7 +134,10 @@ export class GameScene {
     this.resize();
 
     this.renderer.setAnimationLoop((t) => {
-      this.controls.update();
+      const dt = Math.min(0.1, (t - (this.lastTick ?? t)) / 1000);
+      this.lastTick = t;
+      if (this.opening) this.opening.tick(dt);
+      else this.controls.update();
       this.env.tick(t);
       this.crew.tick(t);
       if (this.star) {
@@ -140,7 +168,9 @@ export class GameScene {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
     const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x5f8099, transparent: true, opacity: 0.55 }));
-    this.scene.add(lines);
+    this.grid = new THREE.Group();
+    this.scene.add(this.grid);
+    this.grid.add(lines);
 
     const borderPts = [
       -HALF_X, 0.006, -HALF_Z, HALF_X, 0.006, -HALF_Z,
@@ -150,8 +180,21 @@ export class GameScene {
     ];
     const borderGeo = new THREE.BufferGeometry();
     borderGeo.setAttribute('position', new THREE.Float32BufferAttribute(borderPts, 3));
-    this.scene.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x53728c, transparent: true, opacity: 0.85 })));
+    this.grid.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x53728c, transparent: true, opacity: 0.85 })));
   }
+
+  // Açılış sahnesi (K-047): bitince ya da geçilince stopOpening çağrılır
+  playOpening(callbacks) {
+    this.stopOpening();
+    this.opening = new Opening(this, callbacks);
+  }
+
+  stopOpening() {
+    this.opening?.stop();
+    this.opening = null;
+  }
+
+  setGridVisible(on) { this.grid.visible = on; }
 
   buildGhost() {
     this.ghost = new THREE.Group();
@@ -163,7 +206,8 @@ export class GameScene {
     const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.54, 0.4, 0.54)), boxMat);
     box.position.y = 0.22;
     this.ghost.add(plane, box);
-    this.ghost.userData = { planeMat, boxMat };
+    const badMat = new THREE.MeshBasicMaterial({ map: hatchTexture(), transparent: true, depthWrite: false });
+    this.ghost.userData = { plane, planeMat, badMat, boxMat };
     this.ghost.visible = false;
     this.scene.add(this.ghost);
   }
@@ -380,7 +424,8 @@ export class GameScene {
     this.ghost.visible = true;
     this.ghost.position.set(worldX(cell.x), 0, worldZ(cell.z));
     const c = mode === 'ok' ? GHOST_OK : GHOST_BAD;
-    this.ghost.userData.planeMat.color.copy(c);
+    const { plane, planeMat, badMat } = this.ghost.userData;
+    plane.material = mode === 'ok' ? planeMat : badMat;
     this.ghost.userData.boxMat.color.copy(c);
   }
 

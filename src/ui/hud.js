@@ -23,7 +23,7 @@ function metricHtml({ label, tag, key, ico, value, unit, pct, fill = '', flow, f
     </div>`;
 }
 
-export function renderHud(state) {
+export function renderHud(state, sound = true) {
   const rates = computeDailyRates(state);
   const score = computeScore(state);
   const caps = storageCaps(state);
@@ -107,6 +107,7 @@ export function renderHud(state) {
     <div class="hud-actions">
       <div class="icon-btns">
         ${dataChip()}
+        <button class="icon-btn" data-action="sound" title="${sound ? 'Sesi kapat' : 'Sesi aç'}" aria-label="${sound ? 'Sesi kapat' : 'Sesi aç'}">${icon(sound ? 'soundOn' : 'soundOff', 16)}</button>
         <button class="icon-btn" data-action="save" title="Kaydet: oyunu bu tarayıcıya kaydet" aria-label="Kaydet">${icon('save', 16)}</button>
         <button class="icon-btn" data-action="help" title="Nasıl oynanır?" aria-label="Nasıl oynanır?">${icon('help', 16)}</button>
         <button class="icon-btn" data-action="info" title="Bilgi ve kaynaklar: hangi veriyi neden kullandık?" aria-label="Bilgi">${icon('info', 16)}</button>

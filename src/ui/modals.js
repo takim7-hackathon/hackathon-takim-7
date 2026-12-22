@@ -51,6 +51,10 @@ export function settingsHtml(settings, hasSave) {
         <input type="checkbox" data-action="toggle-guide" ${settings.guide ? 'checked' : ''}>
         <span>Görev rehberi (adım adım öneri göster)</span>
       </label>
+      <label class="setting-row">
+        <input type="checkbox" data-action="toggle-sound" ${settings.sound ? 'checked' : ''}>
+        <span>Oyun sesleri</span>
+      </label>
       <div class="setting-row">
         <span>Kayıtlı oyun: ${hasSave ? 'var' : 'yok'}</span>
         <button class="btn btn-sm btn-danger" data-action="delete-save" ${hasSave ? '' : 'disabled'}>Kaydı sil</button>

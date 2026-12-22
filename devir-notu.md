@@ -133,3 +133,9 @@ Sıradaki adım: Açılış sahnesi (K-047).
 Ne yapıldı: K-062. Tarayıcıda 24 yapının kapısı, köşe/kavşak dizilişleri ve inşaat hali tek tek görüldü; rehberle 10 gün oynandı, konsolda hata yok, yaklaşık 31 kare/sn; 34 test geçiyor (`tests/links.test.js` yeni).
 Açık işler: telefonda hız denenmedi.
 Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Açılış, ses, küçük modeller · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-047 açılış sahnesi (`src/scene/opening.js`, yazılar `src/ui/opening.js`), kırmızı taralı kare, sesler (`src/ui/sound.js`), modeller 8 MB. Rehberle 10 gün oynandı, konsolda hata yok; 36 test geçiyor.
+Dikkat: model değişirse önce `varliklar/` güncellenir, sonra `node scripts/model-kucult.mjs` çalıştırılıp yazdığı adres tarayıcıda açılır.
+Açık işler: gerçek telefonda deneme, takım dışından 2 kişiyle test (Faz 6).
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).

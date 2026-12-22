@@ -13,9 +13,13 @@ import {
 
 import { loadSettings, saveSettings } from './settings.js';
 import { icon } from './icons.js';
+import { playSound } from './sound.js';
+import { CAPTIONS, openingHtml } from './opening.js';
 import { coachHtml, introHtml, placedNotice, stepInfo } from './guide.js';
 import { goodCells, suggestCell } from '../sim/guide.js';
 
+// Kendi sesi olan ya da sessiz kalması gereken düğmeler
+const QUIET_ACTIONS = new Set(['end-day', 'mission', 'sound', 'toggle-sound', 'skip-opening']);
 const SAVE_KEY = 'takim7-habitat-save-v1';
 
 function freshView() {
@@ -69,6 +73,7 @@ export function createApp(root) {
           </div>
           <footer id="bottombar" class="bottombar"></footer>
         </div>
+        <div id="opening" class="opening" hidden></div>
         <div id="modal-root" class="modal-backdrop"></div>
         <div id="toast-root"></div>`;
 
@@ -81,6 +86,7 @@ export function createApp(root) {
       this.el.bottom = root.querySelector('#bottombar');
       this.el.modalRoot = root.querySelector('#modal-root');
       this.el.toastRoot = root.querySelector('#toast-root');
+      this.el.opening = root.querySelector('#opening');
       this.el.modePill = root.querySelector('#mode-pill');
       this.el.inspSub = root.querySelector('#insp-sub');
       this.el.inspHead = root.querySelector('#insp-head');
@@ -104,12 +110,42 @@ export function createApp(root) {
       [this.el.hud, this.el.eventBar, this.el.bottom].forEach((el) => this.sizeObserver.observe(el));
       this.bindEvents();
       this.renderAll();
+      // İlk gelişte açılış sahnesi oynar; hareketi azaltmayı seçenlerde kendiliğinden başlamaz
+      if (!this.settings.openingSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.playOpening();
+    },
+
+    sound(name, delay) { playSound(name, this.settings.sound, delay); },
+
+    playOpening() {
+      this.view.screen = 'opening';
+      this.view.modal = null;
+      this.el.opening.innerHTML = openingHtml();
+      const text = this.el.opening.querySelector('.op-text');
+      this.renderAll();
+      this.scene.resize();
+      this.scene.playOpening({
+        onProgress: (p) => { const b = text.querySelector('.op-load b'); if (b) b.textContent = `%${Math.round(p * 100)}`; },
+        onShot: (i) => { text.className = `op-text shot-${i}`; text.innerHTML = CAPTIONS[i]; },
+        onEnd: () => this.endOpening(),
+      });
+      this.el.opening.querySelector('.op-skip').focus({ preventScroll: true });
+    },
+
+    endOpening() {
+      if (this.view.screen !== 'opening') return;
+      this.scene.stopOpening();
+      this.settings.openingSeen = true;
+      saveSettings(this.settings);
+      this.view.screen = 'menu';
+      this.el.opening.innerHTML = '';
+      this.renderAll();
     },
 
     bindEvents() {
       root.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
+        if (!QUIET_ACTIONS.has(btn.dataset.action)) this.sound('click');
         this.onAction(btn.dataset.action, btn);
       });
       this.el.modalRoot.addEventListener('click', (e) => {
@@ -126,6 +162,7 @@ export function createApp(root) {
         return;
       }
       if (e.key !== 'Escape') return;
+      if (this.view.screen === 'opening') { this.endOpening(); return; }
       if (this.view.modal) {
         if (this.view.modal.type !== 'ending') this.closeModal();
         return;
@@ -186,6 +223,15 @@ export function createApp(root) {
         const left = btn.dataset.panel === 'panel-palette';
         btn.innerHTML = icon(left === collapsed ? 'chevR' : 'chevL', 15);
         btn.setAttribute('aria-expanded', String(!collapsed));
+        return;
+      }
+      if (action === 'opening') { this.playOpening(); return; }
+      if (action === 'skip-opening') { this.endOpening(); return; }
+      if (action === 'sound' || action === 'toggle-sound') {
+        this.settings.sound = action === 'sound' ? !this.settings.sound : btn.checked;
+        saveSettings(this.settings);
+        this.sound('good');
+        if (action === 'sound') this.renderHud();
         return;
       }
       if (action === 'start') { this.startGame(this.view.draftRegion); return; }
@@ -286,6 +332,7 @@ export function createApp(root) {
         if (!res.ok) { this.toast(res.error, 'bad'); return; }
         const gains = Object.entries(res.gains).map(([k, v]) => `${k === 'science' ? 'bilim' : k === 'o2' ? 'oksijen' : k === 'food' ? 'yiyecek' : k} +${num(v)}`).join(', ');
         this.commit(res.state);
+        this.sound('good');
         this.toast(`Görev tamam: ${gains}.`, 'good');
         return;
       }
@@ -345,6 +392,12 @@ export function createApp(root) {
       this.el.toastRoot.innerHTML = ''; // eski bildirimler gün özetinin üstüne binmesin
       this.persist();
       this.resetSelection();
+      if (res.state.phase === 'ended') this.sound(res.state.ending?.win ? 'win' : 'lose');
+      else {
+        this.sound('day');
+        const ev = renderEventBar(res.state);
+        if (ev.show && ev.tone !== 'warn') this.sound('alarm', 0.9); // olay bugün başladı ya da sürüyor
+      }
       if (res.state.phase === 'ended') this.view.modal = { type: 'ending' };
       else if (this.settings.pauseAtDayEnd) this.view.modal = { type: 'summary', report: res.report };
       else this.toast(`Gün ${res.report.day} bitti · Gün ${res.state.day}/${GAME.totalDays}`, 'good');
@@ -397,6 +450,7 @@ export function createApp(root) {
         this.view.moveUid = null;
         this.view.moveCheck = null;
         this.view.selectedUid = uid;
+        this.sound('place');
         this.commit(res.state);
         this.toast(`Taşındı · ${res.cost} saat harcandı.`, 'good');
         return;
@@ -406,6 +460,7 @@ export function createApp(root) {
         const type = this.view.selectedType;
         const res = sim.place(this.state, type, cell.x, cell.z);
         if (!res.ok) { this.toast(res.error, 'bad'); return; }
+        this.sound('place');
         if (this.settings.guide) {
           const note = placedNotice(res.state, type);
           // Sıradaki iş yine aynı yapıysa seçili kalır; değilse seçim bırakılır ve sıradaki öneri görünür
@@ -432,8 +487,11 @@ export function createApp(root) {
     // ---- çizim ----
     renderAll() {
       const inGame = this.view.screen === 'game' && this.state;
-      this.el.menu.classList.toggle('active', !inGame);
-      this.el.game.classList.toggle('active', !!inGame);
+      const opening = this.view.screen === 'opening';
+      this.el.menu.classList.toggle('active', !inGame && !opening);
+      this.el.game.classList.toggle('active', !!inGame || opening);
+      this.el.game.classList.toggle('cinema', opening);
+      this.el.opening.hidden = !opening;
       if (inGame) {
         this.renderHud();
         this.renderEventBar();
@@ -445,7 +503,7 @@ export function createApp(root) {
         this.renderHints();
         this.renderModePill();
         this.updateGhost();
-      } else {
+      } else if (!opening) {
         this.renderMenu();
       }
       this.renderModal();
@@ -456,7 +514,7 @@ export function createApp(root) {
     },
 
     renderHud() {
-      this.el.hud.innerHTML = renderHud(this.state);
+      this.el.hud.innerHTML = renderHud(this.state, this.settings.sound);
     },
 
     renderEventBar() {
@@ -571,6 +629,7 @@ export function createApp(root) {
     },
 
     toast(message, tone = '') {
+      if (tone === 'bad') this.sound('bad');
       const el = document.createElement('div');
       el.className = `toast ${tone}`;
       el.textContent = message;

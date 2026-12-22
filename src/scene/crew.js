@@ -163,6 +163,15 @@ export class CrewView {
       : `<b>Bekleyen</b> <span class="tag-meta">${waiting} kişi</span>`;
   }
 
+  // Herkes yürümeden bekleme yerine döner (açılış sahnesinin başı ve sonu)
+  reset() {
+    for (const m of this.members) {
+      m.holder.position.set(m.home.x, 0, m.home.z);
+      m.holder.rotation.y = Math.PI;
+      m.holder.visible = true;
+    }
+  }
+
   tick(t) {
     const now = t / 1000;
     const dt = this.last === null ? 0 : Math.min(0.1, now - this.last);

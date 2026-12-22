@@ -112,29 +112,37 @@ function regolithTexture() {
 }
 
 function earthTexture() {
-  // Basit, logosuz Dünya: mavi okyanus, yeşil-kahve kara lekeleri, beyaz bulutlar (dosya gerekmez)
+  // Kodla çizilen temsili Dünya (Oyun): gürültüyle kıta, bulut ve kutup buzu; gerçek harita değildir
+  const W = 512; const H = 256;
   const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 128;
+  c.width = W;
+  c.height = H;
   const g = c.getContext('2d');
-  g.fillStyle = '#1d4f91';
-  g.fillRect(0, 0, 256, 128);
-  const blob = (color, n, r) => {
-    g.fillStyle = color;
-    for (let i = 0; i < n; i++) {
-      g.beginPath();
-      g.ellipse(Math.random() * 256, 20 + Math.random() * 88, r * (0.5 + Math.random()), r * (0.3 + Math.random() * 0.6), Math.random() * 3, 0, Math.PI * 2);
-      g.fill();
-    }
+  const img = g.createImageData(W, H);
+  const rand = rng('dunya-1');
+  // Küre üstünde kesintisiz gürültü: 3B konumdan örneklenen sinüs dalgaları (dikiş izi olmaz)
+  const waves = (n, base) => Array.from({ length: n }, (_, i) => {
+    const k = base * 1.55 ** (i / 4);
+    const u = rand() * 2 - 1; const a = rand() * Math.PI * 2; const r = Math.sqrt(1 - u * u);
+    return [Math.cos(a) * r * k, u * k, Math.sin(a) * r * k, rand() * 6.28, base / k];
+  });
+  const land = waves(26, 2.4); const cloud = waves(30, 4.5);
+  const sum = (list, x, y, z) => list.reduce((v, w) => v + Math.sin(x * w[0] + y * w[1] + z * w[2] + w[3]) * w[4], 0) / Math.sqrt(list.length);
+  const put = (o, r, gr, bl, k) => {
+    img.data[o] += (r - img.data[o]) * k; img.data[o + 1] += (gr - img.data[o + 1]) * k; img.data[o + 2] += (bl - img.data[o + 2]) * k;
   };
-  blob('#5b7a3a', 14, 14);
-  blob('#8a7650', 6, 10);
-  g.globalAlpha = 0.75;
-  blob('#f2f5f8', 30, 9);
-  g.globalAlpha = 1;
-  g.fillStyle = '#f2f5f8';
-  g.fillRect(0, 0, 256, 8);
-  g.fillRect(0, 120, 256, 8);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const lat = Math.PI * (0.5 - (j + 0.5) / H); const lon = (i / W) * Math.PI * 2;
+    const x = Math.cos(lat) * Math.cos(lon); const y = Math.sin(lat); const z = Math.cos(lat) * Math.sin(lon);
+    const o = (j * W + i) * 4;
+    img.data[o] = 22; img.data[o + 1] = 62; img.data[o + 2] = 128; img.data[o + 3] = 255;
+    const l = sum(land, x, y, z);
+    const dry = smooth(0.15, 0.5, 1 - Math.abs(Math.abs(y) - 0.38) * 3);
+    put(o, 74 + dry * 70, 98 + dry * 14, 58 + dry * 20, smooth(0.12, 0.24, l));
+    put(o, 236, 242, 247, smooth(0.86, 0.94, Math.abs(y) + l * 0.05));
+    put(o, 246, 249, 252, smooth(0.1, 0.75, sum(cloud, x, y * 2.2, z)) * 0.88);
+  }
+  g.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -374,7 +382,7 @@ export class Terrain {
     if (id === this.regionId) return;
     this.regionId = id;
     this.placeEarth(TERRAIN[id]);
-    this.load(id)
+    this.ready = this.load(id)
       .then((built) => {
         if (!built || this.regionId !== id) return;
         this.mesh.geometry = built.geo;
