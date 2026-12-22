@@ -186,7 +186,9 @@ export class GameScene {
         loadModelAsset(c.model).then((src) => {
           if (!src || !holder.parent) return;
           holder.clear();
-          holder.add(instantiateModel(src));
+          const astronaut = instantiateModel(src);
+          astronaut.scale.setScalar(0.5); // astronot yapılardan küçük görünsün
+          holder.add(astronaut);
         });
       }
     });
@@ -224,10 +226,10 @@ export class GameScene {
     // Kapı işareti (kapı kuralı): yapının +z yüzünde; node döndükçe kapı da döner.
     if (!CONNECTOR_TYPES.has(s.type)) {
       const door = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.26, 0.06),
+        new THREE.BoxGeometry(0.2, 0.025, 0.08),
         new THREE.MeshStandardMaterial({ color: 0xe9b44c, emissive: 0x6a4a10, roughness: 0.5 }),
       );
-      door.position.set(0, 0.14, 0.34);
+      door.position.set(0, 0.015, 0.41); // yerde eşik şeridi: modelin önünü kapatmaz
       node.add(door);
     }
 
