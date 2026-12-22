@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 720 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 750 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -33,7 +33,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | rover-garage | Rover garajı | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 4dc16773) | 2026-12-22 | `eskizler/rover-garage.png` | görselden (image-to-model) | 8506 | 30 | Kendi görselimizden Tripo ile üretildi |
 | vehicle-park | Araç park | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 61aae71b) | 2026-12-22 | `eskizler/vehicle-park.png` | görselden (image-to-model) | 8026 | 30 | Kendi görselimizden Tripo ile üretildi |
 | road | Yol | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 8ac24d4f) | 2026-12-22 | `eskizler/road.png` | görselden (image-to-model) | 7798 | 30 | Kendi görselimizden Tripo ile üretildi |
-| cargo-storage | Kargo deposu | bekliyor | | | | | | | |
+| cargo-storage | Kargo deposu | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev a64d059e) | 2026-12-22 | `eskizler/cargo-storage.png` | görselden (image-to-model) | 8740 | 30 | Kendi görselimizden Tripo ile üretildi |
 | liquid-storage | Sıvı deposu | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 72bb2f61) | 2026-12-22 | `eskizler/liquid-storage.webp` | görselden (image-to-model) | 9228 | 30 | Kendi görselimizden Tripo ile üretildi |
 | water-recovery | Su geri kazanım | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 38105ff1) | 2026-12-22 | `eskizler/water-recovery.png` | görselden (image-to-model) | 9608 | 30 | Kendi görselimizden Tripo ile üretildi |
 | water-refinery | Su rafinerisi | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 53d738b7) | 2026-12-22 | `eskizler/water-refinery.png` | görselden (image-to-model) | 9496 | 30 | Kendi görselimizden Tripo ile üretildi |
