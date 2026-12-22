@@ -13,7 +13,7 @@ import {
 
 import { loadSettings, saveSettings } from './settings.js';
 import { icon } from './icons.js';
-import { coachHtml, introHtml, stepInfo } from './guide.js';
+import { coachHtml, introHtml, placedNotice, stepInfo } from './guide.js';
 import { goodCells, suggestCell } from '../sim/guide.js';
 
 const SAVE_KEY = 'takim7-habitat-save-v1';
@@ -406,6 +406,15 @@ export function createApp(root) {
         const type = this.view.selectedType;
         const res = sim.place(this.state, type, cell.x, cell.z);
         if (!res.ok) { this.toast(res.error, 'bad'); return; }
+        if (this.settings.guide) {
+          const note = placedNotice(res.state, type);
+          // Sıradaki iş yine aynı yapıysa seçili kalır; değilse seçim bırakılır ve sıradaki öneri görünür
+          const { step } = stepInfo(res.state);
+          if (step.type !== type || step.kind === 'mission') this.view.selectedType = null;
+          this.commit(res.state);
+          this.notice(note);
+          return;
+        }
         this.commit(res.state);
         this.toast(`${structureName(type)} inşaat kuyruğuna girdi · ${res.cost} saat.`, 'good');
         return;
@@ -469,10 +478,10 @@ export function createApp(root) {
     },
 
     renderPalette() {
-      this.el.palette.innerHTML = renderPalette(this.state, this.view);
+      this.el.palette.innerHTML = renderPalette(this.state, this.view, this.settings.guide);
       if (!this.settings.guide || this.view.selectedType || this.view.moveUid) return;
       const { step } = stepInfo(this.state);
-      const next = step.kind === 'build' || step.kind === 'connect' ? step.type : null;
+      const next = step.kind !== 'mission' ? step.type : null;
       const btn = next && this.el.palette.querySelector(`[data-type="${next}"]`);
       if (btn) btn.classList.add('guide-next');
       if (btn && this.lastGuideType !== next) {
@@ -551,15 +560,29 @@ export function createApp(root) {
       this.el.modalRoot.classList.add('show');
     },
 
+    // Rehber bildirimi: "yeterli" (yeşil tik) ya da "daha gerekli"; her yeni bildirim öncekinin yerine geçer
+    notice({ enough, title, text }) {
+      this.el.toastRoot.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = `toast notice ${enough ? 'enough' : 'more'}`;
+      el.setAttribute('role', 'status');
+      el.innerHTML = `<i>${icon(enough ? 'check' : 'build', 18)}</i><span><b>${title}</b><small>${text}</small></span>`;
+      this.showToast(el, 4500);
+    },
+
     toast(message, tone = '') {
       const el = document.createElement('div');
       el.className = `toast ${tone}`;
       el.textContent = message;
+      this.showToast(el, 2800);
+    },
+
+    showToast(el, ms) {
       this.el.toastRoot.appendChild(el);
       const timer = window.setTimeout(() => {
         el.remove();
         this.toastTimers.delete(timer);
-      }, 2800);
+      }, ms);
       this.toastTimers.add(timer);
       while (this.el.toastRoot.children.length > 3) this.el.toastRoot.firstChild.remove();
     },

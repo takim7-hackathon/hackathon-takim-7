@@ -6,8 +6,15 @@ import {
 } from './format.js';
 import { thumbUrl, icon } from './icons.js';
 import { missionPanelHtml } from './guide.js';
+import { typeProgress } from '../sim/guide.js';
 
-export function renderPalette(state, view) {
+// Rehber açıkken adet: kurulan / gereken; yetince yeşil tik
+function needLabel(state, id) {
+  const { have, need, enough } = typeProgress(state, id);
+  return enough ? `<b class="pal-ok" title="Yeterli: ${have}/${need}">${icon('check', 14)}</b>` : `${have}/${need}`;
+}
+
+export function renderPalette(state, view, guideOn) {
   return CATS.map((cat) => {
     const items = IDS.filter((id) => ENTRIES[id].category === cat.id).map((id) => {
       const spec = STRUCTURES[id];
@@ -23,7 +30,7 @@ export function renderPalette(state, view) {
       else if (unaffordable) reason = `Bugün yeterli saat yok (${cost} saat gerekli)`;
       const right = locked
         ? `Gün ${spec.unlockDay}`
-        : selected ? 'seçili' : (limit === Infinity ? `${count}` : `${count}/${limit}`);
+        : selected ? 'seçili' : guideOn ? needLabel(state, id) : (limit === Infinity ? `${count}` : `${count}/${limit}`);
       const sub = `${badge(ENTRIES[id].tag)}<span>${formatHours(spec.buildHours)} · ${cost} sa</span>`;
       return `
         <button class="pal-item ${selected ? 'selected' : ''} ${locked ? 'locked' : ''} ${!locked && (limitReached || unaffordable) ? 'blocked' : ''}"

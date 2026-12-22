@@ -128,3 +128,12 @@
 /* öneri çubuğu 3B etiketlerin üstünde kalır */
 .label-layer { isolation: isolate; z-index: 1; }
 .mode-pill { z-index: 2; }
+
+/* yerleştirme bildirimi ve listede "yeterli" işareti (K-061) */
+.toast.notice { display: flex; align-items: center; gap: 11px; padding: 10px 16px 10px 11px; border-radius: 12px; text-align: left; max-width: min(440px, calc(100vw - 24px)); }
+.toast.notice > i { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; background: var(--sun-soft); color: var(--sun); }
+.toast.notice.enough > i { background: rgba(124, 199, 154, 0.2); color: var(--sage); }
+.toast.notice b { display: block; font-family: var(--font-display); font-size: 14.5px; color: var(--ink); }
+.toast.notice small { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: #b9c6cf; }
+.pal-ok { display: inline-grid; color: var(--sage); }
+@media (min-width: 921px) { .mode-pill.coach { max-width: min(560px, calc(100% - 590px)); } }

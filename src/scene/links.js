@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { DOOR_DIRS, PRESSURIZED_CONNECTORS } from '../sim/balance.js';
 import { connectorFits, isConnector } from '../sim/layout.js';
+import { nodesJoin } from '../sim/guide.js';
 
 // Yapılar arasındaki görünür bağlantılar (K-059, yalnız görüntü; bağlantı kuralı sim'de K-042).
 // Çalışan bir yapının kapısı ile baktığı düğüm arasına ve komşu düğümlerin arasına çizilir:
+// Koridor hattı ile yol hattını hava kilidi birleştirir: bir ucu koridora, öteki ucu rampayla yola (K-061).
 //  · tünel: basınçlı düğüme (koridor, hava kilidi, merkez yapı) · rampa: yola · kablo: röle ve menzil genişleticiye
 const tubeGeo = new THREE.CylinderGeometry(0.105, 0.105, 0.62, 14).rotateX(Math.PI / 2);
 const ringGeo = new THREE.TorusGeometry(0.112, 0.016, 8, 18);
@@ -38,7 +40,7 @@ function makeLink(kind) {
 function kindFor(a, b) {
   const pa = PRESSURIZED_CONNECTORS.has(a.type);
   const pb = PRESSURIZED_CONNECTORS.has(b.type);
-  if (isConnector(a.type) && pa !== pb) return null; // koridor ile yol birbirine bağlanmaz
+  if (isConnector(a.type) && pa !== pb) return nodesJoin(a.type, b.type) ? 'ramp' : null; // koridor yola doğrudan açılmaz
   if (pb) return 'tube';
   return b.type === 'road' || a.type === 'road' ? 'ramp' : 'cable';
 }

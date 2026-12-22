@@ -1,4 +1,4 @@
-import { currentStep, carryOver } from '../sim/guide.js';
+import { currentStep, carryOver, typeProgress } from '../sim/guide.js';
 import { computeOperational } from '../sim/index.js';
 import {
   GAME, EVENTS, RESUPPLY, MISSIONS, STRUCTURES, LOW_RESOURCE_RATIO,
@@ -23,6 +23,7 @@ const WHY = {
   greenhouse: 'Yiyecek üretir. Yiyecek biterse oyun biter.',
   'water-refinery': 'Ay buzundan su çıkarır. Yapımı 2 gün sürer.',
   'landing-pad': 'İkmal gemisi yalnız çalışan bir iniş alanına inebilir.',
+  airlock: 'Koridoru dışarıdaki yola bağlar. Ay’da havasız yüzeye yalnız buradan çıkılır.',
 };
 const why = (type) => WHY[type] || ROLE[type];
 
@@ -42,13 +43,20 @@ const DAY_GOALS = {
 // Şimdi ne yapmalı? Tek adım: başlık, neden, düğme.
 export function stepInfo(state) {
   const step = currentStep(state);
-  if (step.kind === 'build' || step.kind === 'connect') {
+  if (step.type && step.kind !== 'mission') {
     const name = structureName(step.type);
+    const low = name.toLocaleLowerCase('tr');
+    const text = {
+      connect: [`${structureName(step.target)} için ${low} kur`, `${structureName(step.target)} şu an bağlı değil. Kapısının önüne ${low} gelince çalışır.`],
+      extend: [`${name} ekle`, `${structureName(step.target)} için bağlı boş yer kalmadı. Hattı uzatınca yer açılır.`],
+      join: ['Yolu hava kilidine uzat', 'Hava kilidi, koridor ile yolu birbirine bağlar.'],
+      build: [`${name} kur`, why(step.type)],
+    }[step.kind];
     return {
       step,
       thumb: thumbUrl(step.type),
-      title: step.kind === 'connect' ? `${structureName(step.target)} için ${name.toLocaleLowerCase('tr')} kur` : `${name} kur`,
-      why: step.kind === 'connect' ? `${structureName(step.target)} şu an bağlı değil. Kapısının önüne ${name.toLocaleLowerCase('tr')} gelince çalışır.` : why(step.type),
+      title: text[0],
+      why: text[1],
       button: `<button class="btn btn-primary btn-sm" data-action="pick-type" data-type="${step.type}">Seç</button>`,
     };
   }
@@ -72,6 +80,23 @@ export function stepInfo(state) {
       : 'Bugün yapılacak iş kalmadı.',
     button: '<button class="btn btn-primary btn-sm" data-action="end-day">Günü bitir</button>',
   };
+}
+
+// Yapı yerleştirildikten sonra: bu türden yeterince var mı, sırada ne var?
+export function placedNotice(state, type) {
+  const { have, need, enough } = typeProgress(state, type);
+  const name = structureName(type);
+  const next = stepInfo(state);
+  const placed = new Set(state.structures.map((s) => s.type)).size;
+  if (placed >= GAME.mandatoryCount && enough && have === need) {
+    return { enough: true, done: true, title: `${GAME.mandatoryCount} yapının hepsi yerleştirildi`, text: 'Yeni yapı gerekmiyor. Günleri bitirince inşaatlar tamamlanır.' };
+  }
+  const then = next.step.kind === 'end-day' ? 'Bugünlük bu kadar, günü bitirebilirsin.' : `Sırada: ${next.title}.`;
+  if (!enough) return { enough: false, title: `${name}: ${have}/${need}`, text: `${need - have} tane daha gerekecek. ${then}` };
+  if (have > need) {
+    return { enough: true, title: `${name}: yeterinden fazla (${have}/${need})`, text: next.step.type === type ? then : `Başarı için ${need} tane yetiyor. ${then}` };
+  }
+  return { enough: true, title: `${name} yeterli (${have}/${need})`, text: then };
 }
 
 export function coachHtml(state) {
@@ -166,7 +191,7 @@ export function missionPanelHtml(state, guideOn) {
 export function introHtml(inGame) {
   const steps = [
     ['build', 'Kur', 'Soldan bir yapı seç, sahada <b>yeşil kareye</b> tıkla. En iyi yer <b>sarı halkayla</b> işaretlidir.'],
-    ['link', 'Bağla', 'Yaşam yapıları <b>koridora</b>, dış yapılar <b>yola</b> bitişik olmalı. Bağlı olmayan yapı çalışmaz.'],
+    ['link', 'Bağla', 'Yaşam yapıları <b>koridora</b>, dış yapılar <b>yola</b> bitişik olmalı. İki hattı <b>hava kilidi</b> birleştirir. Bağlı olmayan yapı çalışmaz.'],
     ['clock', 'Günü bitir', 'Her işin bir saati var. Saat bitince günü bitir; inşaatlar ilerler. Aynı anda <b>2 inşaat</b> yürür, sıra boş kalmasın.'],
     ['storm', 'Hazırlan', `<b>${EVENTS.solarStorm.startDay}. gün</b> güneş patlaması: sığınak kur. <b>${EVENTS.longNight.startDay}–${EVENTS.longNight.startDay + EVENTS.longNight.duration - 1}. gün</b> uzun gece: reaktör ve batarya hazır olsun.`],
   ];

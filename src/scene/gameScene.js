@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structuresData from '../content/structures.json';
-import { GAME, STRUCTURES, DOOR_DIRS } from '../sim/balance.js';
+import { GAME, STRUCTURES, DOOR_DIRS, PRESSURIZED_CONNECTORS } from '../sim/balance.js';
 import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
 import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './models.js';
@@ -43,8 +43,12 @@ function connectorAngle(s, byCell) {
     const alongZ = weight(at(0, 1), 0, 1) + weight(at(0, -1), 0, -1);
     if (alongX !== alongZ) return alongX > alongZ ? Math.PI / 2 : 0;
   } else {
-    const i = DOOR_DIRS.findIndex(([dx, dz]) => CONNECTOR_TYPES.has(at(dx, dz)?.type));
-    if (i >= 0) return i * (Math.PI / 2);
+    // Hava kilidinin yuvarlak ağzı koridora, karşı ucu yola bakar
+    const find = (test) => DOOR_DIRS.findIndex(([dx, dz]) => test(at(dx, dz)?.type));
+    const inner = find((t) => PRESSURIZED_CONNECTORS.has(t));
+    const any = find((t) => CONNECTOR_TYPES.has(t));
+    if (PRESSURIZED_CONNECTORS.has(s.type) && inner >= 0) return inner * (Math.PI / 2);
+    if (any >= 0) return (any + (s.type === 'airlock' ? 2 : 0)) * (Math.PI / 2);
   }
   return (s.rot || 0) * (Math.PI / 2);
 }

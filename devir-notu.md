@@ -123,3 +123,8 @@ Açık işler: dokunmatik ekranda etiketler denenmedi (dokununca seçim etiketi 
 Ne yapıldı: K-060. Tarayıcıda Slater Plain, rehberin önerileri uygulanarak 10 gün oynandı (kare seçimi betikle yapıldı): 24/24 yapı, %100. 1366×768 ve 390×844 genişlikte bakıldı, konsolda hata yok. Enter tuşu günü bitirir. 28 test geçiyor.
 Açık işler: gerçek telefonda dokunmayla denenmedi; oyunu hiç bilmeyen 2 kişiyle deneme (Faz 6) rehberin anlaşılırlığını da ölçmeli.
 Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Tek parça üs ve öneri düzeltmesi · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-061. Tarayıcıda Slater Plain rehberle 10 gün oynandı (kare seçimi betikle), konsolda hata yok; 31 test geçiyor (biri rastgele sapan oyuncuyla öneri karelerini denetler).
+Açık işler: oyuncu üssü çok dağınık kurarsa iki hat birleşmeyebilir (60 denemenin 5'inde); oyun yine çalışır.
+Sıradaki adım: Açılış sahnesi (K-047).
