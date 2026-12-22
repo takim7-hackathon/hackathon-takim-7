@@ -248,6 +248,7 @@ export class GameScene {
       loadModelAsset(entry.model).then((src) => {
         if (!src || !record.node.parent) return;
         const model = instantiateModel(src);
+        model.rotation.y = THREE.MathUtils.degToRad(entry.yaw || 0); // modelin kapısı +z'ye baksın
         node.remove(record.visual);
         record.visual = model;
         record.meshes = [];
