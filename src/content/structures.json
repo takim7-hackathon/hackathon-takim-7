@@ -21,7 +21,7 @@
       "fact": { "text": "NASA insan sistemleri standardı her mürettebat için özel uyku yeri ister.", "source": "NASA-STD-3001 Cilt 2" } },
     { "id": "galley", "name": "Mutfak ve gıda deposu", "category": "habitat", "tag": "NASA", "model": "galley.glb",
       "fact": { "text": "Beslenme ve gıda saklama, NASA insan sistemleri standardının gerekliliklerindendir; mutfak temiz alanda durur.", "source": "NASA-STD-3001 Cilt 2 · NextSTEP" } },
-    { "id": "hygiene-exercise", "name": "Hijyen ve egzersiz", "category": "habitat", "tag": "NASA", "model": null,
+    { "id": "hygiene-exercise", "name": "Hijyen ve egzersiz", "category": "habitat", "tag": "NASA", "model": "hygiene-exercise.glb",
       "fact": { "text": "Egzersiz ve hijyen uzun görevde sağlık için gereklidir; NASA habitat çalışmalarında kirli alan sayılır.", "source": "NASA-STD-3001 Cilt 2 · NextSTEP" } },
     { "id": "greenhouse", "name": "Sera", "category": "habitat", "tag": "Oyun", "model": null },
     { "id": "medbay", "name": "Revir", "category": "habitat", "tag": "NASA", "model": null,
