@@ -37,7 +37,7 @@
     { "id": "road", "name": "Yol", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "cargo-storage", "name": "Kargo deposu", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "liquid-storage", "name": "Sıvı deposu", "category": "logistics", "tag": "Oyun", "model": null },
-    { "id": "water-recovery", "name": "Su geri kazanım", "category": "industry", "tag": "NASA", "model": null,
+    { "id": "water-recovery", "name": "Su geri kazanım", "category": "industry", "tag": "NASA", "model": "water-recovery.glb",
       "fact": { "text": "ISS'te kullanılan suyun yaklaşık %98'i geri kazanılıyor.", "source": "NASA · ISS su geri kazanımı" } },
     { "id": "water-refinery", "name": "Su rafinerisi", "category": "industry", "tag": "NASA", "model": null,
       "fact": { "text": "Kutuptaki buzlu regolit gölgeli kraterden kazılır, aydınlık sırtta işlenerek suya dönüştürülür.", "source": "NTRS 20205008303" } },
