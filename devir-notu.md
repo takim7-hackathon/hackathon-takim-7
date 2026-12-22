@@ -128,3 +128,8 @@ Sıradaki adım: Açılış sahnesi (K-047).
 Ne yapıldı: K-061. Tarayıcıda Slater Plain rehberle 10 gün oynandı (kare seçimi betikle), konsolda hata yok; 31 test geçiyor (biri rastgele sapan oyuncuyla öneri karelerini denetler).
 Açık işler: oyuncu üssü çok dağınık kurarsa iki hat birleşmeyebilir (60 denemenin 5'inde); oyun yine çalışır.
 Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Bağlantı görüntüsü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-062. Tarayıcıda 24 yapının kapısı, köşe/kavşak dizilişleri ve inşaat hali tek tek görüldü; rehberle 10 gün oynandı, konsolda hata yok, yaklaşık 31 kare/sn; 34 test geçiyor (`tests/links.test.js` yeni).
+Açık işler: telefonda hız denenmedi.
+Sıradaki adım: Açılış sahnesi (K-047).

@@ -2,14 +2,14 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structuresData from '../content/structures.json';
-import { GAME, STRUCTURES, DOOR_DIRS, PRESSURIZED_CONNECTORS } from '../sim/balance.js';
+import { GAME, STRUCTURES } from '../sim/balance.js';
 import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
 import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './models.js';
 import { Environment } from './environment.js';
 import { Terrain } from './terrain.js';
 import { CrewView } from './crew.js';
-import { LinkView } from './links.js';
+import { LinkView, PASSAGE_TYPES, makeRailGates } from './links.js';
 
 const FLAG_TEXT = { 'bağsız': 'bağsız', o2: 'oksijen düşük', water: 'su düşük', food: 'yiyecek düşük', energy: 'enerji düşük' };
 
@@ -23,35 +23,6 @@ const HALF_Z = (ROWS * CELL) / 2;
 const CAT_COLOR = Object.fromEntries(structuresData.categories.map((c) => [c.id, c.color]));
 const ENTRY = Object.fromEntries(structuresData.structures.map((s) => [s.id, s]));
 const CONNECTOR_TYPES = new Set(Object.entries(STRUCTURES).filter(([, v]) => v.connector).map(([k]) => k));
-
-// Koridor ve yol iki ucu açık geçittir: model kare boyunca uzatılır, yan yana kareler birleşir.
-const PASSAGE_TYPES = new Set(['corridor', 'road']);
-
-// Bağlantı düğümünün görünen yönü (yalnız görüntü; sim'deki rot değişmez).
-// Geçitler komşularının çok olduğu eksene uzanır, öteki düğümler ağzını ilk komşusuna çevirir.
-function connectorAngle(s, byCell) {
-  const at = (dx, dz) => byCell.get(`${s.x + dx},${s.z + dz}`);
-  if (PASSAGE_TYPES.has(s.type)) {
-    const weight = (n, dx, dz) => {
-      if (!n) return 0;
-      if (n.type === s.type) return 3;
-      if (CONNECTOR_TYPES.has(n.type)) return 2;
-      const [ox, oz] = DOOR_DIRS[(n.rot || 0) % 4]; // kapısı bu geçide bakan yapı
-      return ox === -dx && oz === -dz ? 1 : 0;
-    };
-    const alongX = weight(at(1, 0), 1, 0) + weight(at(-1, 0), -1, 0);
-    const alongZ = weight(at(0, 1), 0, 1) + weight(at(0, -1), 0, -1);
-    if (alongX !== alongZ) return alongX > alongZ ? Math.PI / 2 : 0;
-  } else {
-    // Hava kilidinin yuvarlak ağzı koridora, karşı ucu yola bakar
-    const find = (test) => DOOR_DIRS.findIndex(([dx, dz]) => test(at(dx, dz)?.type));
-    const inner = find((t) => PRESSURIZED_CONNECTORS.has(t));
-    const any = find((t) => CONNECTOR_TYPES.has(t));
-    if (PRESSURIZED_CONNECTORS.has(s.type) && inner >= 0) return inner * (Math.PI / 2);
-    if (any >= 0) return (any + (s.type === 'airlock' ? 2 : 0)) * (Math.PI / 2);
-  }
-  return (s.rot || 0) * (Math.PI / 2);
-}
 
 const flat = (g) => g.rotateX(-Math.PI / 2);
 const HINT_GEO = {
@@ -250,12 +221,14 @@ export class GameScene {
       loadModelAsset(entry.model).then((src) => {
         if (!src || !record.node.parent) return;
         const model = instantiateModel(src, entry.yaw);
-        if (PASSAGE_TYPES.has(s.type)) model.scale.z = CELL / SLOT_SIZE;
+        if (PASSAGE_TYPES.has(s.type)) model.scale.z = CELL / SLOT_SIZE; // geçit kare boyunca uzar, komşusuyla birleşir
+        if (s.type === 'road') record.setGates = makeRailGates(model);
         node.remove(record.visual);
         record.visual = model;
         record.meshes = [];
         node.add(model);
         this.registerMeshes(record, model);
+        this.applyPlan(record, record.planNode);
         this.applyStatus(record, record.statusClass);
       });
     }
@@ -275,6 +248,15 @@ export class GameScene {
         record.meshes.push({ mesh: o, mat, base: mat.color ? mat.color.getHex() : 0xffffff });
       }
     });
+  }
+
+  // Bağlantı planının modele etkisi: köşedeki koridor yerine dirsek çizilir, yol korkuluğunda açıklık olur
+  applyPlan(record, node) {
+    record.planNode = node;
+    if (!node) return;
+    record.visual.visible = !(node.corner && node.s.type === 'corridor');
+    const gate = (i) => node.gates?.[(node.angle + i) % 4] || 0;
+    record.setGates?.(gate(1), gate(3));
   }
 
   applyStatus(record, statusClass) {
@@ -306,11 +288,7 @@ export class GameScene {
     this.terrain.setRegion(state.regionId);
     this.crew.update(state, operational);
     const alive = new Set();
-    const byCell = new Map(state.structures.map((s) => [`${s.x},${s.z}`, s]));
-    const linked = this.links.update(state.structures, (s) => {
-      if (!PASSAGE_TYPES.has(s.type)) return null;
-      return Math.abs(Math.sin(connectorAngle(s, byCell))) > 0.5 ? 'x' : 'z';
-    });
+    const plan = this.links.update(state.structures);
     this.placing = Boolean(view.selectedType || view.moveUid);
     for (const s of state.structures) {
       alive.add(s.uid);
@@ -318,7 +296,8 @@ export class GameScene {
       if (!record) record = this.createNode(s);
       record.node.position.copy(this.worldPos(s.x, s.z));
       record.cell = { x: s.x, z: s.z };
-      record.node.rotation.y = CONNECTOR_TYPES.has(s.type) ? connectorAngle(s, byCell) : (s.rot || 0) * (Math.PI / 2);
+      record.node.rotation.y = (plan.nodes.get(s.uid)?.angle ?? (s.rot || 0)) * (Math.PI / 2);
+      this.applyPlan(record, plan.nodes.get(s.uid));
 
       const entry = ENTRY[s.type];
       const selected = s.uid === view.selectedUid;
@@ -342,7 +321,7 @@ export class GameScene {
       // Etiket yalnız gerektiğinde görünür: seçili, inşaatta, bağsız ya da sorunlu; ayrıca üstüne gelince
       record.labelImportant = selected || statusClass !== 'active' || Boolean(f);
       record.label.visible = record.labelImportant || s.uid === this.hoverUid;
-      if (record.door) record.door.visible = !linked.has(s.uid); // bağlıysa bağlantının kendisi görünür
+      if (record.door) record.door.visible = !plan.doors.has(s.uid); // bağlıysa bağlantının kendisi görünür
     }
 
     for (const [uid, record] of this.nodes) {
