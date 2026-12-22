@@ -34,7 +34,7 @@
       "fact": { "text": "Apollo 12 inişinde savrulan toz ve taş yaklaşık 163 m ötedeki Surveyor 3'ü aşındırdı; iniş alanı yaşam alanından uzak durur.", "source": "LPI Apollo 12 · NTRS 20120008741" } },
     { "id": "rover-garage", "name": "Rover garajı", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "vehicle-park", "name": "Araç park", "category": "logistics", "tag": "Oyun", "model": null },
-    { "id": "road", "name": "Yol", "category": "logistics", "tag": "Oyun", "model": null },
+    { "id": "road", "name": "Yol", "category": "logistics", "tag": "Oyun", "model": "road.glb" },
     { "id": "cargo-storage", "name": "Kargo deposu", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "liquid-storage", "name": "Sıvı deposu", "category": "logistics", "tag": "Oyun", "model": "liquid-storage.glb" },
     { "id": "water-recovery", "name": "Su geri kazanım", "category": "industry", "tag": "NASA", "model": "water-recovery.glb",

@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 630 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 660 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -32,7 +32,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | landing-pad | İniş alanı | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev fb2f53fc) | 2026-12-22 | `eskizler/landing-pad-duzeltilmis.png` | görselden (image-to-model) | 9522 | 30 | Kendi görselimizden Tripo ile üretildi |
 | rover-garage | Rover garajı | bekliyor | | | | | | | |
 | vehicle-park | Araç park | bekliyor | | | | | | | |
-| road | Yol | bekliyor | | | | | | | |
+| road | Yol | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 8ac24d4f) | 2026-12-22 | `eskizler/road.png` | görselden (image-to-model) | 7798 | 30 | Kendi görselimizden Tripo ile üretildi |
 | cargo-storage | Kargo deposu | bekliyor | | | | | | | |
 | liquid-storage | Sıvı deposu | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 72bb2f61) | 2026-12-22 | `eskizler/liquid-storage.webp` | görselden (image-to-model) | 9228 | 30 | Kendi görselimizden Tripo ile üretildi |
 | water-recovery | Su geri kazanım | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 38105ff1) | 2026-12-22 | `eskizler/water-recovery.png` | görselden (image-to-model) | 9608 | 30 | Kendi görselimizden Tripo ile üretildi |
