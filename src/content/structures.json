@@ -30,7 +30,7 @@
       "fact": { "text": "Ay üssü modülleri düğüm ve geçitlerle birbirine bağlanır; üs tek küme olmak zorunda değildir.", "source": "NASA Moon Base sistemleri" } },
     { "id": "airlock", "name": "Hava kilidi", "category": "habitat", "tag": "NASA", "model": null,
       "fact": { "text": "Hava kilidi basınçlı iç ile yüzey arasında güvenli geçiş sağlar.", "source": "NASA Moon Base sistemleri" } },
-    { "id": "landing-pad", "name": "İniş alanı", "category": "logistics", "tag": "NASA", "model": null,
+    { "id": "landing-pad", "name": "İniş alanı", "category": "logistics", "tag": "NASA", "model": "landing-pad.glb",
       "fact": { "text": "Apollo 12 inişinde savrulan toz ve taş yaklaşık 163 m ötedeki Surveyor 3'ü aşındırdı; iniş alanı yaşam alanından uzak durur.", "source": "LPI Apollo 12 · NTRS 20120008741" } },
     { "id": "rover-garage", "name": "Rover garajı", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "vehicle-park", "name": "Araç park", "category": "logistics", "tag": "Oyun", "model": null },
