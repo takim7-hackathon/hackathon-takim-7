@@ -14,7 +14,7 @@
       "fact": { "text": "Ay üssünde enerji depolama, gece ve kesintide gücü sürdürmek için planlanır.", "source": "NTRS 20220005105" } },
     { "id": "power-relay", "name": "Elektrik rölesi", "category": "power", "tag": "NASA", "model": "power-relay.glb",
       "fact": { "text": "Gücün uzaktaki yapılara kabloyla ya da kablosuz iletimi NASA'da çalışma aşamasındadır.", "source": "NTRS 20220005105" } },
-    { "id": "range-extender", "name": "Menzil genişletici", "category": "power", "tag": "Oyun", "model": null },
+    { "id": "range-extender", "name": "Menzil genişletici", "category": "power", "tag": "Oyun", "model": "range-extender.glb" },
     { "id": "life-support", "name": "Yaşam desteği", "category": "habitat", "tag": "NASA", "model": "life-support.glb",
       "fact": { "text": "ISS yaşam destek sistemi oksijen üretir ve CO2 temizler; sudan elektrolizle oksijen elde edilir.", "source": "NASA · ISS yaşam destek sistemi" } },
     { "id": "sleep-quarters", "name": "Uyku alanı", "category": "habitat", "tag": "NASA", "model": null,
