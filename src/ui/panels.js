@@ -185,6 +185,7 @@ function structureInspector(state, s, view) {
         <img class="insp-thumb" src="${thumbUrl(s.type)}" alt="">
         <h2 class="insp-title">${entry.name}</h2>
         ${badge(entry.tag)}
+        <button class="icon-btn sheet-close" data-action="deselect" aria-label="Bilgi kartını kapat">${icon('close', 15)}</button>
       </div>
       <div class="insp-tags">${statusChip}<span class="chip">İnşaat ${formatHours(spec.buildHours)}</span>${spec.connector ? '<span class="chip">Bağlantı düğümü</span>' : ''}</div>
       ${warning}

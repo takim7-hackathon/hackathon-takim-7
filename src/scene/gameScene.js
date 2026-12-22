@@ -68,6 +68,13 @@ function hatchTexture() {
   return tex;
 }
 
+const FOV = 42;
+const FIT_ASPECT = 1.25; // saha bu en/boy oranında tam sığar
+export function fitFov(aspect) {
+  const k = Math.max(1, FIT_ASPECT / aspect);
+  return Math.min(75, 2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * k) * (180 / Math.PI));
+}
+
 export class GameScene {
   constructor(container, { onHover, onCellClick, onCancel }) {
     this.container = container;
@@ -95,7 +102,7 @@ export class GameScene {
     // (kenar ayrıca arazi renginde karartılır). Yakın ve orta mesafedeki tepeler net görünür (Oyun).
     this.scene.fog = new THREE.Fog(0x030507, 70, 150);
 
-    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+    this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
     this.camera.position.set(0.7, 11.4, 12.6);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -434,6 +441,8 @@ export class GameScene {
     const h = this.container.clientHeight;
     if (!w || !h) return;
     this.camera.aspect = w / h;
+    // Dik ekranda (telefon) görüş açısı genişler ki saha yanlardan taşmasın; açılış sahnesi kendi açısını kullanır
+    if (!this.opening) this.camera.fov = fitFov(w / h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.labelRenderer.setSize(w, h);

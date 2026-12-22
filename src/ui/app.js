@@ -64,6 +64,7 @@ export function createApp(root) {
             <section class="viewport" aria-label="Üs sahası">
               <div id="scene"></div>
               <div id="mode-pill" class="mode-pill" hidden></div>
+              <button class="btn btn-sm phone-palette" data-action="show-palette">${icon('build', 14)} Yapılar</button>
               <div class="viewport-hint">Sol tık: seç · Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tık: vazgeç · Sağ tık sürükle: kaydır</div>
             </section>
             <aside class="panel panel-inspector" id="panel-inspector" aria-label="Seçili yapı ve önizleme">
@@ -314,11 +315,15 @@ export function createApp(root) {
           this.view.selectedType = type;
           this.view.selectedUid = null;
           this.view.moveUid = null;
+          this.scrollOnPhone('.hud');
         }
         this.refreshPreview();
         this.renderAll();
         return;
       }
+      // Telefon: yapı listesi sahanın altında; düğme listeye, yapı seçimi yeniden sahaya götürür
+      if (action === 'show-palette') { this.scrollOnPhone('.panel-palette'); return; }
+      if (action === 'deselect') { this.cancelMode(); return; }
       if (action === 'cancel-place') {
         this.view.selectedType = null;
         this.refreshPreview();
@@ -367,6 +372,11 @@ export function createApp(root) {
         this.toast(`Görev tamam: ${gains}.`, 'good');
         return;
       }
+    },
+
+    scrollOnPhone(selector) {
+      if (!window.matchMedia('(max-width: 920px)').matches) return;
+      root.querySelector(selector)?.scrollIntoView({ block: 'start' });
     },
 
     setGuide(on) {
@@ -524,6 +534,7 @@ export function createApp(root) {
       this.el.game.classList.toggle('cinema', opening);
       this.el.opening.hidden = !opening;
       if (inGame) {
+        this.el.game.classList.toggle('has-sel', !!this.view.selectedUid); // telefonda bilgi kartı alttan açılır
         this.renderHud();
         this.renderEventBar();
         this.renderPalette();
