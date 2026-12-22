@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 780 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 810 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -42,6 +42,6 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | radiation-shelter | Radyasyon sığınağı | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev b5f01e49) | 2026-12-22 | `eskizler/radiation-shelter.png` | görselden (image-to-model) | 9796 | 30 | Kendi görselimizden Tripo ile üretildi |
 | science-station | Bilim istasyonu | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev a64768b9) | 2026-12-22 | `eskizler/science-station.png` | görselden (image-to-model) | 9746 | 30 | Kendi görselimizden Tripo ile üretildi |
 | astronaut-1 | Astronot 1 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 9484a7bd) | 2026-12-22 | `eskizler/astronaut-1.png` | görselden (image-to-model) | 9850 | 30 | Kendi görselimizden Tripo ile üretildi |
-| astronaut-2 | Astronot 2 | bekliyor | | | | | | | |
+| astronaut-2 | Astronot 2 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 9e20f7d4) | 2026-12-22 | `eskizler/astronaut-2.png` | görselden (image-to-model) | 9786 | 30 | Kendi görselimizden Tripo ile üretildi |
 | astronaut-3 | Astronot 3 | bekliyor | | | | | | | |
 | astronaut-4 | Astronot 4 | bekliyor | | | | | | | |
