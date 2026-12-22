@@ -57,7 +57,7 @@ export function loadModelAsset(file) {
 }
 
 // Yüklenen modeli kareye sığdırır: klonlar (materyaller ayrı), ölçekler, tabanı y=0'a oturtur.
-// yawDeg (structures.json "modelYaw"): modelin bağlantı ağzını +z'ye (kapı yönü, K-042) çevirir.
+// yawDeg (structures.json "yaw"): modelin bağlantı ağzını +z'ye (kapı yönü, K-042) çevirir.
 export function instantiateModel(source, yawDeg = 0) {
   const clone = source.clone(true);
   clone.position.set(0, 0, 0);

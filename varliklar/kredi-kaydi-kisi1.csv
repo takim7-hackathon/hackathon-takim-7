@@ -1,3 +1,11 @@
 ﻿tarih,id,model,doku,harcanan_kredi,kalan_kredi
 2026-12-18 00:10,reactor,tripo-v3.1,standart,30,970
 2026-12-22 22:07,cooling,tripo-v3.1,standart,30,940
+2026-12-22 22:14,battery,tripo-v3.1,standart,30,910
+2026-12-22 22:16,power-relay,tripo-v3.1,standart,30,880
+2026-12-22 22:18,life-support,tripo-v3.1,standart,30,850
+2026-12-22 22:20,water-recovery,tripo-v3.1,standart,30,820
+2026-12-22 22:22,water-refinery,tripo-v3.1,standart,30,790
+2026-12-22 22:24,landing-pad,tripo-v3.1,standart,30,760
+2026-12-22 22:26,range-extender,tripo-v3.1,standart,30,730
+2026-12-22 22:28,liquid-storage,tripo-v3.1,standart,30,700

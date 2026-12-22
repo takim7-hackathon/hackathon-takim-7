@@ -2,9 +2,9 @@
   "_note": "Mürettebat 4 kişi (K-010). Her astronot ayrı model. Ad Faz 4'te sorulabilir; şimdilik numara. 'model' GLB gelince doldurulur.",
   "color": "#d9dde3",
   "crew": [
-    { "id": "astronaut-1", "name": "Astronot 1", "model": null },
-    { "id": "astronaut-2", "name": "Astronot 2", "model": null },
-    { "id": "astronaut-3", "name": "Astronot 3", "model": null },
-    { "id": "astronaut-4", "name": "Astronot 4", "model": null }
+    { "id": "astronaut-1", "name": "Astronot 1", "model": "astronaut-1.glb" },
+    { "id": "astronaut-2", "name": "Astronot 2", "model": "astronaut-2.glb" },
+    { "id": "astronaut-3", "name": "Astronot 3", "model": "astronaut-3.glb" },
+    { "id": "astronaut-4", "name": "Astronot 4", "model": "astronaut-4.glb" }
   ]
 }

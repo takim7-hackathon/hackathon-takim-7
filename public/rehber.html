@@ -59,6 +59,7 @@
 
   <h2 id="kim">2 · Kim hangi yapıyı yapıyor</h2>
   <p>Bölüşüm proje dosyasındaki (<code>scripts/tripo-uret.ps1</code>) üç kişilik listeyle aynı. Kimin hangi numara olduğunu grupta kararlaştırın. Soluk görünenler hazır.</p>
+  <p><b>22 Aralık: 24 yapının ve 4 astronotun hepsi hazır, yeni model üretmeye gerek yok.</b></p>
   <div id="lists"></div>
   <div class="box">Astronotların modelleri (4 tane) şimdilik <b>yapılmıyor</b>; takım kararı bekliyor. Oyunda şimdilik basit figürler var.</div>
 
@@ -104,22 +105,22 @@
   const RAW = 'https://raw.githubusercontent.com/takim7-hackathon/hackathon-takim-7/main/eskizler/';
   const PEOPLE = [
     { title: '1. kişi · Güç ve sanayi', items: [
-      ['reactor', 'Reaktör', 'reactor-sade.webp', true], ['cooling', 'Soğutma', 'cooling.png', true], ['battery', 'Batarya', 'battery.png'],
-      ['power-relay', 'Elektrik rölesi', 'power-relay.png'], ['life-support', 'Yaşam desteği', 'life-support.png'],
-      ['water-recovery', 'Su geri kazanım', 'water-recovery.png'], ['water-refinery', 'Su rafinerisi', 'water-refinery.png'],
-      ['landing-pad', 'İniş alanı', 'landing-pad.png'], ['range-extender', 'Menzil genişletici', 'range-extender.png'],
-      ['liquid-storage', 'Sıvı deposu', 'liquid-storage.webp'],
+      ['reactor', 'Reaktör', 'reactor-sade.webp', true], ['cooling', 'Soğutma', 'cooling.png', true], ['battery', 'Batarya', 'battery.png', true],
+      ['power-relay', 'Elektrik rölesi', 'power-relay.png', true], ['life-support', 'Yaşam desteği', 'life-support.png', true],
+      ['water-recovery', 'Su geri kazanım', 'water-recovery.png', true], ['water-refinery', 'Su rafinerisi', 'water-refinery.png', true],
+      ['landing-pad', 'İniş alanı', 'landing-pad.png', true], ['range-extender', 'Menzil genişletici', 'range-extender.png', true],
+      ['liquid-storage', 'Sıvı deposu', 'liquid-storage.webp', true],
     ] },
     { title: '2. kişi · Yaşam alanları', items: [
-      ['sleep-quarters', 'Uyku alanı', 'sleep-quarters.png'], ['galley', 'Mutfak ve gıda deposu', 'galley.png'],
-      ['hygiene-exercise', 'Hijyen ve egzersiz', 'hygiene-exercise.png'], ['medbay', 'Revir', 'medbay.png'],
-      ['greenhouse', 'Sera', 'greenhouse.png'], ['science-station', 'Bilim istasyonu', 'science-station.png'],
-      ['radiation-shelter', 'Radyasyon sığınağı', 'radiation-shelter.png'], ['central-hub', 'Merkez yapı', 'central-hub.png'],
-      ['airlock', 'Hava kilidi', 'airlock.png'],
+      ['sleep-quarters', 'Uyku alanı', 'sleep-quarters.png', true], ['galley', 'Mutfak ve gıda deposu', 'galley.png', true],
+      ['hygiene-exercise', 'Hijyen ve egzersiz', 'hygiene-exercise.png', true], ['medbay', 'Revir', 'medbay.png', true],
+      ['greenhouse', 'Sera', 'greenhouse.png', true], ['science-station', 'Bilim istasyonu', 'science-station.png', true],
+      ['radiation-shelter', 'Radyasyon sığınağı', 'radiation-shelter.png', true], ['central-hub', 'Merkez yapı', 'central-hub.png', true],
+      ['airlock', 'Hava kilidi', 'airlock.png', true],
     ] },
     { title: '3. kişi · Bağlantı ve lojistik', items: [
-      ['corridor', 'Koridor', 'corridor.png'], ['road', 'Yol', 'road.png'], ['vehicle-park', 'Araç park', 'vehicle-park.png'],
-      ['rover-garage', 'Rover garajı', 'rover-garage.png'], ['cargo-storage', 'Kargo deposu', 'cargo-storage.png'],
+      ['corridor', 'Koridor', 'corridor.png', true], ['road', 'Yol', 'road.png', true], ['vehicle-park', 'Araç park', 'vehicle-park.png', true],
+      ['rover-garage', 'Rover garajı', 'rover-garage.png', true], ['cargo-storage', 'Kargo deposu', 'cargo-storage.png', true],
     ] },
   ];
   document.getElementById('lists').innerHTML = PEOPLE.map((p) => {

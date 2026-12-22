@@ -72,7 +72,8 @@ export class CrewView {
         loadModelAsset(c.model).then((src) => {
           if (!src) return;
           pose.clear();
-          const m = instantiateModel(src);
+          const m = instantiateModel(src, -90); // modeller +x'e bakıyor; yürüyüş yönü +z
+          m.scale.setScalar(0.5); // astronot yapılardan küçük görünsün
           m.traverse((o) => { if (o.isMesh) o.castShadow = true; });
           pose.add(m);
         });

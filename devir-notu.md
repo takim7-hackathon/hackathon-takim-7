@@ -110,3 +110,7 @@ Açık işler: 23 modelin hangi yolla üretileceği (site H2.5 ya da ortak API k
 ## Faz 3 · Soğutma modeli · 2026-12-22 (dal: feature/ay-arazisi)
 Ne yapıldı: Arkadaşın main dalına gönderdiği `cooling.glb` (Tripo v3.1, 9.116 üçgen, 30 kredi; hesapta 940 kaldı) bu dala alındı, inceleme sayfasında ve oyunda denendi. Bağlantı ağzı +x yönündeydi; `structures.json` "modelYaw": -90 ile kapı yönüne çevrildi (yeni ayar, `src/scene/models.js`). Hazır model: 2/24.
 Açık işler: 22 yapı modeli. Gelen her modelde bağlantı ağzının yönüne bakılmalı.
+
+## Faz 3 · 28 model oyunda · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: main ile birleştirildi (24 yapı + 4 astronot). 28 GLB denetlendi (hepsi 10.000 üçgen altında, toplam 33 MB). 24 yapının hepsi kurulu üs oyunda denendi, 2 gün ilerletildi, konsolda hata yok; bu bilgisayarda yaklaşık 32 kare/sn. Harcanan 870, kalan 130 kredi (kredi kaydına göre).
+Açık işler: kalabalık üste etiketler modelleri örtüyor; telefonda ve zayıf bilgisayarda hız denenmedi; açılış sahnesi (K-047); PR #1 birleştirme; Faz 6 dış testler; Faz 7 teslim dosyaları.

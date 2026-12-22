@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structuresData from '../content/structures.json';
-import { GAME, STRUCTURES } from '../sim/balance.js';
+import { GAME, STRUCTURES, DOOR_DIRS } from '../sim/balance.js';
 import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
-import { makePlaceholder, loadModelAsset, instantiateModel } from './models.js';
+import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './models.js';
 import { Environment } from './environment.js';
 import { Terrain } from './terrain.js';
 import { CrewView } from './crew.js';
@@ -22,6 +22,31 @@ const HALF_Z = (ROWS * CELL) / 2;
 const CAT_COLOR = Object.fromEntries(structuresData.categories.map((c) => [c.id, c.color]));
 const ENTRY = Object.fromEntries(structuresData.structures.map((s) => [s.id, s]));
 const CONNECTOR_TYPES = new Set(Object.entries(STRUCTURES).filter(([, v]) => v.connector).map(([k]) => k));
+
+// Koridor ve yol iki ucu açık geçittir: model kare boyunca uzatılır, yan yana kareler birleşir.
+const PASSAGE_TYPES = new Set(['corridor', 'road']);
+
+// Bağlantı düğümünün görünen yönü (yalnız görüntü; sim'deki rot değişmez).
+// Geçitler komşularının çok olduğu eksene uzanır, öteki düğümler ağzını ilk komşusuna çevirir.
+function connectorAngle(s, byCell) {
+  const at = (dx, dz) => byCell.get(`${s.x + dx},${s.z + dz}`);
+  if (PASSAGE_TYPES.has(s.type)) {
+    const weight = (n, dx, dz) => {
+      if (!n) return 0;
+      if (n.type === s.type) return 3;
+      if (CONNECTOR_TYPES.has(n.type)) return 2;
+      const [ox, oz] = DOOR_DIRS[(n.rot || 0) % 4]; // kapısı bu geçide bakan yapı
+      return ox === -dx && oz === -dz ? 1 : 0;
+    };
+    const alongX = weight(at(1, 0), 1, 0) + weight(at(-1, 0), -1, 0);
+    const alongZ = weight(at(0, 1), 0, 1) + weight(at(0, -1), 0, -1);
+    if (alongX !== alongZ) return alongX > alongZ ? Math.PI / 2 : 0;
+  } else {
+    const i = DOOR_DIRS.findIndex(([dx, dz]) => CONNECTOR_TYPES.has(at(dx, dz)?.type));
+    if (i >= 0) return i * (Math.PI / 2);
+  }
+  return (s.rot || 0) * (Math.PI / 2);
+}
 
 const worldX = (gx) => (gx - (COLS - 1) / 2) * CELL;
 const worldZ = (gz) => (gz - (ROWS - 1) / 2) * CELL;
@@ -174,10 +199,10 @@ export class GameScene {
     // Kapı işareti (kapı kuralı): yapının +z yüzünde; node döndükçe kapı da döner.
     if (!CONNECTOR_TYPES.has(s.type)) {
       const door = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.26, 0.06),
+        new THREE.BoxGeometry(0.2, 0.025, 0.08),
         new THREE.MeshStandardMaterial({ color: 0xe9b44c, emissive: 0x6a4a10, roughness: 0.5 }),
       );
-      door.position.set(0, 0.14, 0.34);
+      door.position.set(0, 0.015, 0.41); // yerde eşik şeridi: modelin önünü kapatmaz
       node.add(door);
     }
 
@@ -195,7 +220,8 @@ export class GameScene {
     if (entry.model) {
       loadModelAsset(entry.model).then((src) => {
         if (!src || !record.node.parent) return;
-        const model = instantiateModel(src, entry.modelYaw);
+        const model = instantiateModel(src, entry.yaw);
+        if (PASSAGE_TYPES.has(s.type)) model.scale.z = CELL / SLOT_SIZE;
         node.remove(record.visual);
         record.visual = model;
         record.meshes = [];
@@ -251,12 +277,13 @@ export class GameScene {
     this.terrain.setRegion(state.regionId);
     this.crew.update(state, operational);
     const alive = new Set();
+    const byCell = new Map(state.structures.map((s) => [`${s.x},${s.z}`, s]));
     for (const s of state.structures) {
       alive.add(s.uid);
       let record = this.nodes.get(s.uid);
       if (!record) record = this.createNode(s);
       record.node.position.copy(this.worldPos(s.x, s.z));
-      record.node.rotation.y = (s.rot || 0) * (Math.PI / 2);
+      record.node.rotation.y = CONNECTOR_TYPES.has(s.type) ? connectorAngle(s, byCell) : (s.rot || 0) * (Math.PI / 2);
 
       const entry = ENTRY[s.type];
       const selected = s.uid === view.selectedUid;
