@@ -12,13 +12,13 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 60 (reaktör ve soğutma, v3.1; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 90 (reaktör, soğutma ve batarya, v3.1; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
 |---|---|---|---|---|---|---|---|---|---|
 | reactor | Reaktör | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 43e1e4ec) | 2026-12-18 | `eskizler/reactor-sade.webp` | `varliklar/ortak-prompt.md` #1 (görsel başka yapay zekayla, "basit geometri" eki) | ≤10000 (ayar) | 30 | Kendi görselimizden Tripo ile üretildi |
-| battery | Batarya | bekliyor | | | | | | | |
+| battery | Batarya | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 6edd7a6b) | 2026-12-22 | `eskizler/battery.png` | görselden (image-to-model) | 9100 | 30 | Kendi görselimizden Tripo ile üretildi |
 | power-relay | Elektrik rölesi | bekliyor | | | | | | | |
 | range-extender | Menzil genişletici | bekliyor | | | | | | | |
 | life-support | Yaşam desteği | bekliyor | | | | | | | |

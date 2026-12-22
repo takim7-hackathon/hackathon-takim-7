@@ -10,7 +10,7 @@
   "structures": [
     { "id": "reactor", "name": "Reaktör", "category": "power", "tag": "NASA", "model": "reactor.glb",
       "fact": { "text": "NASA'nın fisyon yüzey gücü çalışmasında reaktör kullanıcılardan en az 1 km uzağa konur; fazla ısı radyatörle atılır.", "source": "NTRS 20220004670 · NASA Fission Surface Power" } },
-    { "id": "battery", "name": "Batarya", "category": "power", "tag": "NASA", "model": null,
+    { "id": "battery", "name": "Batarya", "category": "power", "tag": "NASA", "model": "battery.glb",
       "fact": { "text": "Ay üssünde enerji depolama, gece ve kesintide gücü sürdürmek için planlanır.", "source": "NTRS 20220005105" } },
     { "id": "power-relay", "name": "Elektrik rölesi", "category": "power", "tag": "NASA", "model": null,
       "fact": { "text": "Gücün uzaktaki yapılara kabloyla ya da kablosuz iletimi NASA'da çalışma aşamasındadır.", "source": "NTRS 20220005105" } },
