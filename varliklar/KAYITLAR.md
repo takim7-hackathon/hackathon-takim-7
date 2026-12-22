@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 600 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 630 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -27,7 +27,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | hygiene-exercise | Hijyen ve egzersiz | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 088f612a) | 2026-12-22 | `eskizler/hygiene-exercise.png` | görselden (image-to-model) | 9322 | 30 | Kendi görselimizden Tripo ile üretildi |
 | greenhouse | Sera | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 8d305db6) | 2026-12-22 | `eskizler/greenhouse.png` | görselden (image-to-model) | 8384 | 30 | Kendi görselimizden Tripo ile üretildi |
 | medbay | Revir | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 8c968207) | 2026-12-22 | `eskizler/medbay.png` | görselden (image-to-model) | 9674 | 30 | Kendi görselimizden Tripo ile üretildi |
-| corridor | Koridor | bekliyor | | | | | | | |
+| corridor | Koridor | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 3f9d6614) | 2026-12-22 | `eskizler/corridor.png` | görselden (image-to-model) | 9714 | 30 | Kendi görselimizden Tripo ile üretildi |
 | airlock | Hava kilidi | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev bd8cc61c) | 2026-12-22 | `eskizler/airlock.png` | görselden (image-to-model) | 7692 | 30 | Kendi görselimizden Tripo ile üretildi |
 | landing-pad | İniş alanı | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev fb2f53fc) | 2026-12-22 | `eskizler/landing-pad-duzeltilmis.png` | görselden (image-to-model) | 9522 | 30 | Kendi görselimizden Tripo ile üretildi |
 | rover-garage | Rover garajı | bekliyor | | | | | | | |
