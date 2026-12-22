@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 840 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 870 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -44,4 +44,4 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | astronaut-1 | Astronot 1 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 9484a7bd) | 2026-12-22 | `eskizler/astronaut-1.png` | görselden (image-to-model) | 9850 | 30 | Kendi görselimizden Tripo ile üretildi |
 | astronaut-2 | Astronot 2 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 9e20f7d4) | 2026-12-22 | `eskizler/astronaut-2.png` | görselden (image-to-model) | 9786 | 30 | Kendi görselimizden Tripo ile üretildi |
 | astronaut-3 | Astronot 3 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 5c2e96a0) | 2026-12-22 | `eskizler/astronaut-3.png` | görselden (image-to-model) | 9552 | 30 | Kendi görselimizden Tripo ile üretildi |
-| astronaut-4 | Astronot 4 | bekliyor | | | | | | | |
+| astronaut-4 | Astronot 4 | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 4b132b44) | 2026-12-22 | `eskizler/astronaut-4.png` | görselden (image-to-model) | 9914 | 30 | Kendi görselimizden Tripo ile üretildi |

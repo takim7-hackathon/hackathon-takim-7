@@ -5,6 +5,6 @@
     { "id": "astronaut-1", "name": "Astronot 1", "model": "astronaut-1.glb" },
     { "id": "astronaut-2", "name": "Astronot 2", "model": "astronaut-2.glb" },
     { "id": "astronaut-3", "name": "Astronot 3", "model": "astronaut-3.glb" },
-    { "id": "astronaut-4", "name": "Astronot 4", "model": null }
+    { "id": "astronaut-4", "name": "Astronot 4", "model": "astronaut-4.glb" }
   ]
 }
