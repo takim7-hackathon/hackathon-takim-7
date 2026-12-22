@@ -16,7 +16,7 @@
 <p><b>Yarışma:</b> EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması<br>
 <b>Ürün:</b> Tarayıcıda çalışan 3D Ay üssü habitat simülasyonu (Vite + three.js)<br>
 <b>Depo:</b> github.com/takim7-hackathon/hackathon-takim-7<br>
-<b>Son güncelleme:</b> 22 Aralık 2026 · <b>Son içerik commit'i:</b> ec0333b</p>
+<b>Son güncelleme:</b> 22 Aralık 2026 · <b>Son içerik commit'i:</b> f52b54a</p>
 
 <h2>Genel İlerleme · 7 Fazlık Özet (22 Aralık 2026)</h2>
 <p><b>Genel ilerleme: [███████░░░] %65</b> (7 fazın eşit ağırlıklı ortalaması; yüzdeler takımın tahminidir, dayanakları aşağıdaki tabloda). Faz 1–4 tamam (28/28 model hazır), Faz 5 taslak çalışıyor. Teslim: 26 Aralık 2026, 07.00.</p>
@@ -24,7 +24,7 @@
 <tr><th>Faz No / Adı</th><th>Planlanan Hedef</th><th>Güncel Durum</th><th>İlerleme %</th><th>Harcanan / Kalan Kredi (10 $ bütçe kontrolü)</th></tr>
 <tr><td>Faz 1 · Anlama ve araştırma</td><td>Görev ve veri anlaşılır; gezegen, bölge, hikâye, kaynaklar seçilir</td><td>Tamamlandı (gözden geçirildi: K-030–K-032, K-051)</td><td>[██████████] %100</td><td>0 / 970 kredi (kredi kullanılmadı)</td></tr>
 <tr><td>Faz 2 · Planlama</td><td>Kural tablosu ve ekran taslağı; yapı listesi, kurallar</td><td>Tamamlandı</td><td>[██████████] %100</td><td>0 / 970 kredi</td></tr>
-<tr><td>Faz 3 · Varlıklar (3D modeller)</td><td>Zorunlu 24 yapı + 4 astronot GLB olarak üretilir, sahnede görünür</td><td>Tamamlandı (model 28/28, v3.1; boyut ve kapı yönü cilası açık)</td><td>[██████████] %100</td><td>Harcanan 870 / Kalan 130 kredi (1,30 $). 28 model + uyku alanının 1 yeniden üretimi, her biri 30 kredi</td></tr>
+<tr><td>Faz 3 · Varlıklar (3D modeller)</td><td>Zorunlu 24 yapı + 4 astronot GLB olarak üretilir, sahnede görünür</td><td>Tamamlandı (model 28/28, v3.1; boyut ve kapı yönü düzeltildi)</td><td>[██████████] %100</td><td>Harcanan 870 / Kalan 130 kredi (1,30 $). 28 model + uyku alanının 1 yeniden üretimi, her biri 30 kredi</td></tr>
 <tr><td>Faz 4 · Çekirdek</td><td>Simülasyon mantığı: kaynaklar, kurallar, olaylar, kazanma/kaybetme</td><td>Tamamlandı (22 test geçiyor)</td><td>[██████████] %100</td><td>0 / 970 kredi</td></tr>
 <tr><td>Faz 5 · Arayüz</td><td>Gösterge paneli, bölge seçimi, menüler, olay şeridi, açılış sahnesi</td><td>Devam ediyor (taslak çalışıyor; nihai tasarım ve açılış sahnesi kodu bekliyor)</td><td>[██████░░░░] %55</td><td>0 / 970 kredi</td></tr>
 <tr><td>Faz 6 · Test ve cila</td><td>Takım dışından 2 kişiyle test, hatalar giderilir</td><td>Başlamadı</td><td>[░░░░░░░░░░] %0</td><td>—</td></tr>
@@ -55,7 +55,7 @@
 <li><b>Planlama vs. Gerçekleşen:</b> Hedef: 24 yapı + 4 astronot GLB, sahnede görünür. Gerçekleşen: hazırlık tamam (<code>structures.json</code>, <code>crew.json</code>, geçici bloklar, <code>inceleme.html</code>, <code>KAYITLAR.md</code>, 28 hazır prompt 3 kişiye bölündü: 10 + 9 + 9, 1. kişinin eskizleri eklendi, kredi korumalı üretim betiği <code>scripts/tripo-uret.ps1</code>). Üretilen model: 28/28 (Tripo v3.1, model başına 30 kredi, oyuna bağlandı). Sahne kontrolünde 24 yapı görünüyor, astronot dosyaları yükleniyor.</li>
 <li><b>Takımın Özgün Konseptleri:</b> "Kapsül üs + regolit kabuk" (K-033, K-048): teknik yapılar metal kapsül modül (tek yuvarlak bağlantı halkası), yaşam alanları regolit kabuklu yumuşak kubbe (yuvarlak pencere, sıcak ışık, sera ile yeşil), radyasyon sığınağı kalın regolit kabuk, merkez yapı cam çatılı ortak meydan, tam 4 koridor ağzı (K-042). İlham: hocanın bülteni (Ekblaw, Khalili, Foster + Partners, SOM / Moon Village, Yashar), Kurokawa ve Tange kapsülleri, Kahn'ın hizmet eden/hizmet edilen ayrımı (Oyun; NASA verisi değil). Görsel/geometri tercihi: basit geometri (K-050).</li>
 <li><b>Teknik ve Bütçe Notları:</b> Tripo üzerinde üretilen obje: 28 (v3.1; 29 üretim, toplam 870 kredi). Ayarlar (K-050): face_limit=10000, standart doku, PBR kapalı, ilk deneme v3.1. <code>--dry-run</code> tahmini: P2 110 kredi/model, v3.1 ≈30 kredi/model (aralık 10–50; üçgen sayısı fiyatı değiştirmiyor). Harcanan 870, kalan 130 kredi (1,30 $). Uyku alanının ilk denemesi (kubbe eskizi) kapıda delikli çıktı, kapsül eskiziyle yeniden üretildi. Her üretim ayrıca onay ister.</li>
-<li><b>Bir Sonraki Faz İçin Hazırlık:</b> Açık cila işleri: astronotlar yapılara göre büyük görünüyor; sarı kapı işareti modellerin önünü kısmen kapatıyor; kapı yönü tek tek doğrulanmadı. Her GLB <code>varliklar/</code> ve <code>public/models/</code> klasörüne, kayıt <code>KAYITLAR.md</code>'ye. Risk: kalan 130 kredi en çok 4 yeniden üretime yeter.</li>
+<li><b>Bir Sonraki Faz İçin Hazırlık:</b> Cila tamam: astronot boyu yarıya indi, kapı işareti yerde ince şerit oldu, 7 modelin kapısı öne çevrildi. Her GLB <code>varliklar/</code> ve <code>public/models/</code> klasörüne, kayıt <code>KAYITLAR.md</code>'ye. Risk: kalan 130 kredi en çok 4 yeniden üretime yeter.</li>
 </ul>
 
 <h3>Faz 4 - Çekirdek | Güncel Rapor (18 Aralık 2026)</h3>
@@ -314,7 +314,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 </ul>
 <h2>9. Açık işler</h2>
 <ul>
-<li><b>Açık iş:</b> astronot boyu, kapı işareti ve kapı yönü kontrolü.</li>
+<li><b>Tamamlandı:</b> astronot boyu, kapı işareti ve kapı yönü düzeltmeleri.</li>
 <li>Bakiye 130 kredi ≈ 1,30 USD (en çok 4 yeniden üretim).</li>
 <li>28 GLB hazır (24 yapı + 4 astronot); her model <code>varliklar/</code> + <code>public/models/</code> klasöründe, kaydı KAYITLAR.md'de; inceleme.html'de kontrol edildi.</li>
 <li>Arayüzün nihai tasarımı arayüz tasarımcısında (<code>arayuz-rehberi.md</code>); gelince kod ekibi uygulayacak. 3B alan büyütülecek, zemin gerçek Ay bölgesi olacak.</li>
@@ -356,6 +356,7 @@ Kit ve yarışma sitesiyle denetim yapıldı (Faz 5, K-034–K-046): gerçek ver
 <li>18 Aralık 2026 · İlk Tripo modeli üretildi: reaktör, v3.1 (30 kredi, face_limit=10000, standart doku, PBR kapalı), oyuna bağlandı (commit 8684a12). Bakiye 970 kredi (9,70 $); Faz 3 %37, model 1/28.</li>
 <li>22 Aralık 2026 · 1. kişinin kalan 9 modeli üretildi (v3.1, 270 kredi; soğutma, batarya, elektrik rölesi, yaşam desteği, su geri kazanım, su rafinerisi, iniş alanı, menzil genişletici, sıvı deposu) ve oyuna bağlandı. Model 10/28, bakiye 700 kredi (7,00 $); Faz 3 %58.</li>
 <li>22 Aralık 2026 · Kalan 18 model üretildi (v3.1) ve oyuna bağlandı: 28/28. Toplam harcanan 870, kalan 130 kredi. Uyku alanı bir kez yeniden üretildi (ilk deneme kapıda delikli). Sahne kontrolü: açık işler astronot boyu, kapı işareti, kapı yönü. Faz 3 %100.</li>
+<li>22 Aralık 2026 · Sahne düzeltmeleri: astronot boyu küçültüldü, kapı işareti yere alındı, 7 modelin (rover garajı, kargo deposu, sıvı deposu, su geri kazanım, soğutma, araç park, sera) kapısı öne çevrildi. Kredi harcanmadı; 22 test geçiyor.</li>
 </ul>
 
 </body>
