@@ -2,9 +2,10 @@ import { STRUCTURES, MISSIONS, REGIONS } from '../sim/balance.js';
 import { computeOperational, computeEfficiencies } from '../sim/index.js';
 import {
   CATS, CAT, ENTRIES, IDS, ROLE, badge, signed, formatHours, effectLines, missionGainText,
-  guidance, limitInfo, startCost, SIZE_LABEL, structureName, regionBars, REGION_INFO,
+  limitInfo, startCost, SIZE_LABEL, structureName, regionBars, REGION_INFO,
 } from './format.js';
-import { thumbUrl } from './icons.js';
+import { thumbUrl, icon } from './icons.js';
+import { missionPanelHtml } from './guide.js';
 
 export function renderPalette(state, view) {
   return CATS.map((cat) => {
@@ -48,7 +49,7 @@ function deltaRow(label, value, unit = '', digits = 1) {
 
 function previewHtml(preview, hover) {
   if (!hover) {
-    return '<p class="insp-note">Etkiyi görmek için ızgarada boş bir karenin üzerine gel. Yeşil kare uygun, kırmızı kare uygun değil.</p>';
+    return '<p class="insp-note">Bir karenin üstüne gel; yapının günlük etkisi burada görünür. Yeşil işaretli karelerde yapı hemen bağlanır.</p>';
   }
   if (!preview) return '<p class="insp-note">Bu kare için önizleme yok.</p>';
   if (!preview.can.ok) {
@@ -56,8 +57,8 @@ function previewHtml(preview, hover) {
   }
   const d = preview.delta;
   const connection = preview.connected
-    ? '<div class="insp-warn ok">Bağlantı var: kapı (sarı işaret) komşu düğüme döner, yapı çalışır.</div>'
-    : '<div class="insp-warn warn">Bağlantı yok: bu karede yapı çalışmaz (gri kalır). Kapının bakacağı komşu kareye düğüm gerekir: yaşam alanına koridor/hava kilidi/merkez yapı, dış yapılara yol/röle/menzil genişletici.</div>';
+    ? '<div class="insp-warn ok">Bağlantı var: yapı burada çalışır.</div>'
+    : '<div class="insp-warn warn">Bağlantı yok: yapı burada çalışmaz. Yaşam yapısının yanına koridor, dış yapının yanına yol koy.</div>';
   const zero = ['o2', 'water', 'food', 'energy', 'science', 'moraleDelta', 'score'].every((k) => Math.abs(k === 'score' ? d.score : k === 'moraleDelta' ? d.moraleDelta : d.net[k]) < 0.05);
   const rows = [
     deltaRow('Oksijen net', d.net.o2, 'kg/gün'),
@@ -164,7 +165,7 @@ function structureInspector(state, s, view) {
   const noHours = state.hoursLeft < cost;
   const noHoursTitle = noHours ? `Bugün yeterli saat yok (${cost} saat)` : `Hedef kare seç; ${cost} saat sürer`;
   const warning = active && !connected
-    ? '<div class="insp-warn bad"><b>Bu yapı bağlı değil, çalışmıyor.</b> Kapısı (sarı işaret) uygun bir düğüme bakmalı: yaşam alanına koridor, hava kilidi ya da merkez yapı; dış yapılara yol, elektrik rölesi ya da menzil genişletici. “Döndür” (süresiz) ile kapıyı çevir, kapının önüne düğüm koy ya da yapıyı taşı.</div>'
+    ? '<div class="insp-warn bad"><b>Bu yapı bağlı değil, çalışmıyor.</b> Kapısının önüne (sarı çizgi) yaşam yapısı için koridor, dış yapı için yol koy. Yanında zaten varsa “Döndür” ile kapıyı ona çevir; döndürmek saat harcamaz.</div>'
     : '';
   const fact = entry.fact
     ? `<div class="fact-note"><span class="fact-kicker">Gerçek bilgi ${badge('NASA')}</span>${entry.fact.text}<span class="fact-src">Kaynak: ${entry.fact.source}</span></div>`
@@ -208,37 +209,19 @@ function regionCardHtml(state) {
     </div>`;
 }
 
-function guidanceInspector(state) {
-  const items = guidance(state);
-  const list = items.length
-    ? items.map((g) => `<li>${g.text}</li>`).join('')
-    : '<li>Tüm temel yapılar çalışıyor. Görevlerle bilim puanı topla, hedef %80’in üstünde bitir.</li>';
+function guidanceInspector(state, guideOn) {
   return `
+    ${missionPanelHtml(state, guideOn)}
     ${regionCardHtml(state)}
-    <div class="insp-card">
-      <div class="insp-kicker">Sıradaki işler</div>
-      <ul class="guide-list">${list}</ul>
-    </div>
-    <details class="insp-card flat howto">
-      <summary class="insp-kicker">Nasıl oynanır?</summary>
-      <p class="insp-note">
-        Soldaki paletten bir yapı seç (yanında inşaat süresi yazar), ızgarada yeşil kareye tıkla. Vazgeçmek için sağ tık ya da Esc.
-        Yapının kapısı (sarı işaret) koridora/yola bakmalı. İnşaat kuyruğu gün içinde ilerler; saat biterse “Günü bitir”.
-        Bir yapıya tıklayarak görev yap, döndür, taşı ya da sök. Kırmızı yanıp sönen kaynak %20’nin altına düştü; ⚠ işareti sorunlu yapıyı gösterir.
-      </p>
-      <div class="legend-row">
-        ${badge('NASA')}<span>veri kaynaklı kural</span>
-        ${badge('Oyun')}<span>takımın oyun değeri</span>
-      </div>
-    </details>`;
+    <button class="btn btn-ghost howto-btn" data-action="help">${icon('help', 16)}Nasıl oynanır?</button>`;
 }
 
-export function renderInspector(state, view) {
+export function renderInspector(state, view, guideOn) {
   if (view.moveUid) return moveInspector(state, view);
   if (view.selectedType) return placementInspector(state, view);
   if (view.selectedUid) {
     const s = state.structures.find((it) => it.uid === view.selectedUid);
     if (s) return structureInspector(state, s, view);
   }
-  return guidanceInspector(state);
+  return guidanceInspector(state, guideOn);
 }

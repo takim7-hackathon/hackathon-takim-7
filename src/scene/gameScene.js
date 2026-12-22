@@ -49,6 +49,19 @@ function connectorAngle(s, byCell) {
   return (s.rot || 0) * (Math.PI / 2);
 }
 
+const flat = (g) => g.rotateX(-Math.PI / 2);
+const HINT_GEO = {
+  cell: flat(new THREE.PlaneGeometry(0.86, 0.86)),
+  ring: flat(new THREE.RingGeometry(0.4, 0.48, 40)),
+  arrow: new THREE.ConeGeometry(0.13, 0.28, 4).rotateX(Math.PI),
+};
+const HINT_MAT = {
+  cell: new THREE.MeshBasicMaterial({ color: 0x7cc79a, transparent: true, opacity: 0.3, depthWrite: false }),
+  plate: new THREE.MeshBasicMaterial({ color: 0xe9b44c, transparent: true, opacity: 0.28, depthWrite: false }),
+  star: new THREE.MeshBasicMaterial({ color: 0xffc85a, transparent: true, depthWrite: false }),
+  arrow: new THREE.MeshBasicMaterial({ color: 0xffc85a }),
+};
+
 const worldX = (gx) => (gx - (COLS - 1) / 2) * CELL;
 const worldZ = (gz) => (gz - (ROWS - 1) / 2) * CELL;
 
@@ -103,6 +116,8 @@ export class GameScene {
     this.scene.add(this.structuresRoot);
     this.buildGhost();
     this.buildSelectionRing();
+    this.hints = new THREE.Group(); // yerleştirme önerileri (K-060)
+    this.scene.add(this.hints);
     this.links = new LinkView(this.scene, (x, z) => this.worldPos(x, z)); // tünel, rampa, kablo (K-059)
     this.hoverUid = null;
     this.placing = false;
@@ -122,6 +137,11 @@ export class GameScene {
       this.controls.update();
       this.env.tick(t);
       this.crew.tick(t);
+      if (this.star) {
+        const w = Math.sin(t / 260);
+        this.star.userData.ring.scale.setScalar(1 + w * 0.07);
+        this.star.userData.arrow.position.y = 0.95 + w * 0.09;
+      }
       this.renderer.render(this.scene, this.camera);
       this.labelRenderer.render(this.scene, this.camera);
     });
@@ -144,7 +164,7 @@ export class GameScene {
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x2d4254, transparent: true, opacity: 0.72 }));
+    const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x5f8099, transparent: true, opacity: 0.55 }));
     this.scene.add(lines);
 
     const borderPts = [
@@ -336,6 +356,37 @@ export class GameScene {
       this.selectionRing.visible = false;
     }
   }
+
+  // Seçili yapı için uygun kareler (yeşil) ve önerilen kare (sarı halka + ok)
+  setHints(cells, star) {
+    const key = JSON.stringify([cells, star]);
+    if (key === this.hintKey) return;
+    this.hintKey = key;
+    this.hints.clear();
+    this.star = null;
+    this.hintTotal = cells.length;
+    for (const c of cells) {
+      if (star && c.x === star.x && c.z === star.z) continue;
+      const m = new THREE.Mesh(HINT_GEO.cell, HINT_MAT.cell);
+      m.position.set(worldX(c.x), 0.03, worldZ(c.z));
+      this.hints.add(m);
+    }
+    if (!star) return;
+    this.star = new THREE.Group();
+    const ring = new THREE.Mesh(HINT_GEO.ring, HINT_MAT.star);
+    ring.position.y = 0.04;
+    const plate = new THREE.Mesh(HINT_GEO.cell, HINT_MAT.plate);
+    plate.position.y = 0.032;
+    const arrow = new THREE.Mesh(HINT_GEO.arrow, HINT_MAT.arrow);
+    this.star.add(ring, plate, arrow);
+    this.star.userData = { ring, arrow };
+    this.star.position.set(worldX(star.x), 0, worldZ(star.z));
+    this.hints.add(this.star);
+  }
+
+  hasStar() { return Boolean(this.star); }
+
+  hintCount() { return this.hintTotal || 0; }
 
   // Yerleştirme/taşıma önizleme karesi: mode 'ok' | 'bad' | null
   setGhost(cell, mode) {

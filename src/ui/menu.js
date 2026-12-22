@@ -36,15 +36,15 @@ export function renderMenu({ draftRegion = 'slater-plain', saved = null } = {}) 
         <div>
           <p class="menu-kicker">Takım 7 · EarthBase Hackathon 2026</p>
           <h1 class="menu-title">İlk Kalıcı Üs</h1>
-          <p class="menu-lead">Ay güney kutbunda 10 gün. Dört aday bölgeden birini seç; 24 zorunlu yapıyı kur, ekibin oksijen, su ve yiyeceğini sağla, uzun geceyi atlat.</p>
+          <p class="menu-lead">Ay’ın güney kutbunda ilk kalıcı üssü kur. 10 günde 24 yapıyı çalıştır, dört kişilik ekibi hayatta tut, %80 başarıya ulaş.</p>
         </div>
         <div class="menu-badge" aria-hidden="true"><span>${GAME.totalDays}</span><small>gün</small></div>
       </header>
 
       <section class="region-pick" aria-label="Bölge seçimi">
         <div class="section-head">
-          <h2>Bölge seç</h2>
-          <p>Dört aday da NASA Artemis III bölgesi · çubuklar ve çarpanlar oyun değeridir; NASA'nın seçim ölçütlerinden (eğim, aydınlanma, buz, kaya, düz alan) esinlenmiştir</p>
+          <h2>Üssünü nereye kuracaksın?</h2>
+          <p>Dördü de NASA’nın Artemis III aday bölgesi. İlk kez oynuyorsan Slater Plain’i seç. Çubuklar ve çarpanlar oyun değeridir.</p>
         </div>
         <div class="region-grid">${cards}</div>
       </section>
@@ -53,6 +53,7 @@ export function renderMenu({ draftRegion = 'slater-plain', saved = null } = {}) 
         <div class="menu-cta">
           <button class="btn btn-primary btn-lg" data-action="start">Göreve başla</button>
           ${savedBtn}
+          <button class="btn" data-action="help">Nasıl oynanır?</button>
           <button class="btn btn-ghost" data-action="info">Bilgi ve kaynaklar</button>
           <button class="btn btn-ghost" data-action="settings">Ayarlar</button>
           ${dataChip()}

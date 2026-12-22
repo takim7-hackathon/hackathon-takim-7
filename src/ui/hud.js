@@ -108,6 +108,7 @@ export function renderHud(state) {
       <div class="icon-btns">
         ${dataChip()}
         <button class="icon-btn" data-action="save" title="Kaydet: oyunu bu tarayıcıya kaydet" aria-label="Kaydet">${icon('save', 16)}</button>
+        <button class="icon-btn" data-action="help" title="Nasıl oynanır?" aria-label="Nasıl oynanır?">${icon('help', 16)}</button>
         <button class="icon-btn" data-action="info" title="Bilgi ve kaynaklar: hangi veriyi neden kullandık?" aria-label="Bilgi">${icon('info', 16)}</button>
         <button class="icon-btn" data-action="menu" title="Ana menü (oyun kaydedilir)" aria-label="Menü">${icon('menu', 16)}</button>
       </div>
@@ -157,7 +158,7 @@ export function renderBottom(state) {
     <div class="queue-block">
       <span class="queue-title">${icon('build', 13)}İnşaat</span>
       <div class="queue-chips">
-        ${chips || '<span class="queue-empty">Kuyruk boş — soldan bir yapı seç</span>'}
+        ${chips || '<span class="queue-empty">Şu an inşaat yok. Aynı anda 2 yapı yapılabilir.</span>'}
       </div>
     </div>
     <div class="endday-wrap">

@@ -169,34 +169,6 @@ export function eventEntries(state) {
   return entries;
 }
 
-// "Sıradaki işler" listesi (yönlendirme B): duruma göre kısa öneriler
-export function guidance(state) {
-  const op = computeOperational(state.structures);
-  const has = (type) => state.structures.some((s) => s.type === type && s.status === 'active' && op.has(s.uid));
-  const exists = (type) => state.structures.some((s) => s.type === type);
-  const building = (type) => state.structures.some((s) => s.type === type && s.status === 'building');
-  const items = [];
-  const stormIn = EVENTS.solarStorm.startDay - state.day;
-
-  if (!has('radiation-shelter') && state.day >= 2 && state.day <= EVENTS.solarStorm.startDay + EVENTS.solarStorm.duration - 1) {
-    items.push({
-      urgent: true,
-      text: has('radiation-shelter') ? '' : `Güneş patlaması${stormIn > 0 ? ` ${stormIn} gün sonra` : ' bugün'}: radyasyon sığınağı ${building('radiation-shelter') ? 'inşa halinde' : 'kurulmadı'}. Sığınak yoksa üretim ×0,75, moral −15.`,
-    });
-  }
-  if (!exists('reactor')) items.push({ text: 'Reaktör kur (2 gün inşaat): 140 kWh/gün; uzun gecede güneş kesilince tek güç kaynağı.' });
-  if (!exists('corridor') && !exists('central-hub')) items.push({ text: 'Koridor kur: basınçlı modüllerin kapısı koridora/hava kilidine bakmadan çalışmaz.' });
-  if (!exists('road')) items.push({ text: 'Yol kur: reaktör, iniş alanı ve dış yapılar yola/röleye komşu olmalı.' });
-  if (!exists('life-support')) items.push({ text: 'Yaşam desteği kur: günde 4 kg oksijen üretir, su ve 22 kWh harcar.' });
-  if (!exists('water-recovery')) items.push({ text: 'Su geri kazanım kur: kullanılan suyun %98’ini geri verir.' });
-  if (!exists('greenhouse')) items.push({ text: `Sera kur: günde 6 kg yiyecek üretir; mürettebat ${num(GAME.crew * CREW_DAILY.food)} kg tüketir.` });
-  if (!exists('water-refinery') && state.day >= 3) items.push({ text: 'Su rafinerisi kur (2 gün inşaat): 4. günde açılır, buzlu regolitten su çıkarır.' });
-  if (!has('landing-pad') && state.day < RESUPPLY.day) items.push({ text: `İniş alanı kur: ikmal gemisi gecikmeli, ${RESUPPLY.day}. gün başında çalışıyorsa iner (${RESUPPLY_TEXT}).` });
-  if (state.hoursLeft <= 2) items.push({ text: `Kalan ${state.hoursLeft} saat: isteğe bağlı iş yap ya da “Günü bitir”.` });
-
-  return items.filter((i) => i.text).slice(0, 5);
-}
-
 // Özet/rapor için: kaynak adı ve envanter bilgisi
 export function resourceName(key) {
   return { o2: 'Oksijen', water: 'Su', food: 'Yiyecek', energy: 'Enerji', science: 'Bilim' }[key] || key;

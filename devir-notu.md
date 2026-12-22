@@ -118,3 +118,8 @@ Açık işler: kalabalık üste etiketler modelleri örtüyor; telefonda ve zay�
 ## Faz 5 · Bağlantılar ve etiketler · 2026-12-22 (dal: feature/ay-arazisi)
 Ne yapıldı: K-059. Oyunda denendi: 24 yapılı üs, üstüne gelme, seçme, yerleştirme; konsolda hata yok, 22 test geçti.
 Açık işler: dokunmatik ekranda etiketler denenmedi (dokununca seçim etiketi çıkmalı); öteki açık işler aynı.
+
+## Faz 5 · Görev rehberi ve menü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-060. Tarayıcıda Slater Plain, rehberin önerileri uygulanarak 10 gün oynandı (kare seçimi betikle yapıldı): 24/24 yapı, %100. 1366×768 ve 390×844 genişlikte bakıldı, konsolda hata yok. Enter tuşu günü bitirir. 28 test geçiyor.
+Açık işler: gerçek telefonda dokunmayla denenmedi; oyunu hiç bilmeyen 2 kişiyle deneme (Faz 6) rehberin anlaşılırlığını da ölçmeli.
+Sıradaki adım: Açılış sahnesi (K-047).

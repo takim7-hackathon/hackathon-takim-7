@@ -1,6 +1,6 @@
 // Oyun ayarları (ana menü kartı A · Ayarlar): tarayıcı deposunda saklanır.
 const SETTINGS_KEY = 'takim7-habitat-settings-v1';
-const DEFAULTS = { pauseAtDayEnd: true }; // gün sonu özeti kartı A: "gün sonunda duraklat"
+const DEFAULTS = { pauseAtDayEnd: true, guide: true }; // gün sonu özeti kartı A: "gün sonunda duraklat"
 
 export function loadSettings() {
   try {

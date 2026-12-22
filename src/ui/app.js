@@ -13,6 +13,8 @@ import {
 
 import { loadSettings, saveSettings } from './settings.js';
 import { icon } from './icons.js';
+import { coachHtml, introHtml, stepInfo } from './guide.js';
+import { goodCells, suggestCell } from '../sim/guide.js';
 
 const SAVE_KEY = 'takim7-habitat-save-v1';
 
@@ -56,10 +58,10 @@ export function createApp(root) {
             <section class="viewport" aria-label="Üs sahası">
               <div id="scene"></div>
               <div id="mode-pill" class="mode-pill" hidden></div>
-              <div class="viewport-hint">Sol tık: seç / yerleştir · Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tık: vazgeç · Sağ tık sürükle: kaydır · Esc: iptal</div>
+              <div class="viewport-hint">Sol tık: seç · Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tık: vazgeç · Sağ tık sürükle: kaydır</div>
             </section>
             <aside class="panel panel-inspector" id="panel-inspector" aria-label="Seçili yapı ve önizleme">
-              <div class="panel-head"><h2>Seçili / Önizleme</h2><span id="insp-sub"></span>
+              <div class="panel-head"><h2 id="insp-head">Görev</h2><span id="insp-sub"></span>
                 <button class="icon-btn panel-toggle" data-action="toggle-panel" data-panel="panel-inspector" title="Paneli gizle / göster" aria-label="Bilgi panelini gizle">${icon('chevR', 15)}</button>
               </div>
               <div class="insp" id="inspector"></div>
@@ -81,6 +83,7 @@ export function createApp(root) {
       this.el.toastRoot = root.querySelector('#toast-root');
       this.el.modePill = root.querySelector('#mode-pill');
       this.el.inspSub = root.querySelector('#insp-sub');
+      this.el.inspHead = root.querySelector('#insp-head');
       this.el.scene = root.querySelector('#scene');
 
       this.scene = new GameScene(this.el.scene, {
@@ -116,6 +119,12 @@ export function createApp(root) {
     },
 
     onKey(e) {
+      // Enter: günü bitir (düğmenin üstünde ⏎ yazar); açık pencere ya da odaklanmış düğme varsa karışmaz
+      if (e.key === 'Enter' && !e.repeat && this.view.screen === 'game' && !this.view.modal
+        && !['BUTTON', 'INPUT', 'A', 'SUMMARY'].includes(document.activeElement?.tagName)) {
+        this.endDayAction();
+        return;
+      }
       if (e.key !== 'Escape') return;
       if (this.view.modal) {
         if (this.view.modal.type !== 'ending') this.closeModal();
@@ -182,6 +191,12 @@ export function createApp(root) {
       if (action === 'start') { this.startGame(this.view.draftRegion); return; }
       if (action === 'continue') { this.continueGame(); return; }
       if (action === 'info') { this.openModal({ type: 'info' }); return; }
+      if (action === 'help') { this.openModal({ type: 'intro', inGame: false }); return; }
+      if (action === 'guide-on' || action === 'guide-off' || action === 'guide-start' || action === 'guide-off-start') {
+        this.setGuide(action === 'guide-on' || action === 'guide-start');
+        return;
+      }
+      if (action === 'toggle-guide') { this.settings.guide = btn.checked; saveSettings(this.settings); return; }
       if (action === 'settings') { this.openModal({ type: 'settings' }); return; }
       if (action === 'toggle-pause') {
         this.settings.pauseAtDayEnd = btn.checked;
@@ -276,14 +291,21 @@ export function createApp(root) {
       }
     },
 
+    setGuide(on) {
+      this.settings.guide = on;
+      saveSettings(this.settings);
+      this.view.modal = null;
+      this.renderAll();
+      if (!on) this.toast('Rehber kapalı. Sağ panelden yeniden açabilirsin.');
+    },
+
     startGame(regionId) {
       this.state = sim.createInitialState(regionId);
       this.view.screen = 'game';
-      this.view.modal = null;
+      this.view.modal = { type: 'intro', inGame: true };
       this.resetSelection();
       this.persist();
       this.renderAll();
-      this.toast(`Görev başladı: ${this.regionName(regionId)} · ${GAME.totalDays} gün`, 'good');
     },
 
     continueGame() {
@@ -320,6 +342,7 @@ export function createApp(root) {
       const res = sim.endDay(this.state);
       if (!res.ok) { this.toast(res.error, 'bad'); return; }
       this.state = res.state;
+      this.el.toastRoot.innerHTML = ''; // eski bildirimler gün özetinin üstüne binmesin
       this.persist();
       this.resetSelection();
       if (res.state.phase === 'ended') this.view.modal = { type: 'ending' };
@@ -408,9 +431,10 @@ export function createApp(root) {
         this.renderPalette();
         this.renderInspector();
         this.renderBottom();
-        this.renderModePill();
         this.scene.resize();
         this.scene.update(this.state, this.view);
+        this.renderHints();
+        this.renderModePill();
         this.updateGhost();
       } else {
         this.renderMenu();
@@ -435,13 +459,37 @@ export function createApp(root) {
       this.el.eventBar.innerHTML = ev.html;
     },
 
+    // Seçili yapı için sahnede uygun kareler (yeşil) ve önerilen kare (sarı halka)
+    renderHints() {
+      const type = this.view.selectedType;
+      if (!type || this.view.moveUid) { this.scene.setHints([], null); return; }
+      const { step } = stepInfo(this.state);
+      const best = step.type === type && step.kind !== 'mission' ? step.cell : suggestCell(this.state, type);
+      this.scene.setHints(goodCells(this.state, type), this.settings.guide ? best : null);
+    },
+
     renderPalette() {
       this.el.palette.innerHTML = renderPalette(this.state, this.view);
+      if (!this.settings.guide || this.view.selectedType || this.view.moveUid) return;
+      const { step } = stepInfo(this.state);
+      const next = step.kind === 'build' || step.kind === 'connect' ? step.type : null;
+      const btn = next && this.el.palette.querySelector(`[data-type="${next}"]`);
+      if (btn) btn.classList.add('guide-next');
+      if (btn && this.lastGuideType !== next) {
+        // Sıradaki yapı listede görünür olsun
+        const box = this.el.palette;
+        const top = btn.offsetTop - box.offsetTop;
+        if (top < box.scrollTop + 30 || top > box.scrollTop + box.clientHeight - 70) box.scrollTop = Math.max(0, top - box.clientHeight / 2);
+      }
+      this.lastGuideType = next;
     },
 
     renderInspector() {
-      this.el.inspector.innerHTML = renderInspector(this.state, this.view);
-      const sub = this.view.moveUid ? 'taşıma' : this.view.selectedType ? 'yerleştirme' : this.view.selectedUid ? 'yapı kartı' : 'sıradaki işler';
+      this.el.inspector.innerHTML = renderInspector(this.state, this.view, this.settings.guide);
+      const [head, sub] = this.view.moveUid ? ['Taşıma', 'hedef seç']
+        : this.view.selectedType ? ['Yeni yapı', 'yerleştirme']
+          : this.view.selectedUid ? ['Yapı', 'seçili'] : ['Görev', `gün ${this.state.day}/${GAME.totalDays}`];
+      this.el.inspHead.textContent = head;
       this.el.inspSub.textContent = sub;
     },
 
@@ -463,7 +511,13 @@ export function createApp(root) {
       if (this.view.selectedType) {
         pill.hidden = false;
         pill.className = 'mode-pill';
-        pill.innerHTML = `<span>Yerleştirme: <strong>${ENTRIES[this.view.selectedType].name}</strong> — yeşil kareye tıkla</span><button class="btn btn-sm" data-action="cancel-place">İptal <span class="sub">Esc</span></button>`;
+        pill.innerHTML = `<span><strong>${ENTRIES[this.view.selectedType].name}</strong>: ${this.scene.hasStar() ? `sarı halkalı kareye tıkla${this.scene.hintCount() > 1 ? ' (yeşiller de olur)' : ''}` : this.scene.hintCount() ? 'yeşil kareye tıkla' : 'boş bir kareye tıkla, sonra yol ya da koridorla bağla'}</span><button class="btn btn-sm" data-action="cancel-place">İptal <span class="sub">Esc</span></button>`;
+        return;
+      }
+      if (this.settings.guide && !this.view.selectedUid) {
+        pill.hidden = false;
+        pill.className = 'mode-pill coach';
+        pill.innerHTML = coachHtml(this.state);
         return;
       }
       pill.hidden = true;
@@ -488,6 +542,7 @@ export function createApp(root) {
       }
       let html = '';
       if (m.type === 'info') html = infoModalHtml();
+      else if (m.type === 'intro') html = introHtml(m.inGame);
       else if (m.type === 'settings') html = settingsHtml(this.settings, !!this.loadSaved());
       else if (m.type === 'breakdown') html = breakdownHtml(this.state, m.key);
       else if (m.type === 'summary') html = daySummaryHtml(m.report, this.state);
