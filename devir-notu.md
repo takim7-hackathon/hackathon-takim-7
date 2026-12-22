@@ -106,3 +106,7 @@ Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
 ## Rehber düzeltmesi · 2026-12-22 (dal: feature/ay-arazisi)
 Ne yapıldı: Bir arkadaş Tripo sitesinden GLB indiremedi. Rehberdeki "varsayılan ayar" ve "13 model yeter" bilgisi düzeltildi: arama sonuçlarına göre ücretsiz planda yalnız H2.5 sürümü indirilebiliyor, aylık indirme sınırlı (kaynaklar 15 ya da 25 diyor). Tripo'nun kendi sayfası okunamadı, teyit edilmedi.
 Açık işler: 23 modelin hangi yolla üretileceği (site H2.5 ya da ortak API kredisi: 18.12'de 970, tahmin 23 × 30 = 690).
+
+## Faz 3 · Soğutma modeli · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: Arkadaşın main dalına gönderdiği `cooling.glb` (Tripo v3.1, 9.116 üçgen, 30 kredi; hesapta 940 kaldı) bu dala alındı, inceleme sayfasında ve oyunda denendi. Bağlantı ağzı +x yönündeydi; `structures.json` "modelYaw": -90 ile kapı yönüne çevrildi (yeni ayar, `src/scene/models.js`). Hazır model: 2/24.
+Açık işler: 22 yapı modeli. Gelen her modelde bağlantı ağzının yönüne bakılmalı.

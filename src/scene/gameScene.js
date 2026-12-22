@@ -195,7 +195,7 @@ export class GameScene {
     if (entry.model) {
       loadModelAsset(entry.model).then((src) => {
         if (!src || !record.node.parent) return;
-        const model = instantiateModel(src);
+        const model = instantiateModel(src, entry.modelYaw);
         node.remove(record.visual);
         record.visual = model;
         record.meshes = [];

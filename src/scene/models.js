@@ -57,7 +57,8 @@ export function loadModelAsset(file) {
 }
 
 // Yüklenen modeli kareye sığdırır: klonlar (materyaller ayrı), ölçekler, tabanı y=0'a oturtur.
-export function instantiateModel(source) {
+// yawDeg (structures.json "modelYaw"): modelin bağlantı ağzını +z'ye (kapı yönü, K-042) çevirir.
+export function instantiateModel(source, yawDeg = 0) {
   const clone = source.clone(true);
   clone.position.set(0, 0, 0);
   clone.traverse((o) => {
@@ -76,6 +77,7 @@ export function instantiateModel(source) {
   clone.position.y -= fitted.min.y;
   const wrapper = new THREE.Group();
   wrapper.add(clone);
+  wrapper.rotation.y = (yawDeg * Math.PI) / 180;
   wrapper.userData.isModel = true;
   return wrapper;
 }

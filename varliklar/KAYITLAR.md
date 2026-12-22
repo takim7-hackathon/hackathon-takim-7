@@ -10,9 +10,9 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 5. Aşağıdaki tabloda satır doldurulur. Hedef: model başına ~25 bin üçgen. Sahne sınırı aşan modeli konsolda uyarır.
 
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
-7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
+7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa `structures.json` içinde `"modelYaw"` (derece) ile çevir ve kayıtta not düş (soğutma: ağız +x'te, `-90`).
 
-**Harcanan kredi:** 30 (reaktör, v3.1; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 60 (reaktör ve soğutma, v3.1; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -38,7 +38,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | water-recovery | Su geri kazanım | bekliyor | | | | | | | |
 | water-refinery | Su rafinerisi | bekliyor | | | | | | | |
 | central-hub | Merkez yapı | bekliyor | | | | | | | |
-| cooling | Soğutma | bekliyor | | | | | | | |
+| cooling | Soğutma | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev a8022345) | 2026-12-22 | `eskizler/cooling.png` | görselden (image-to-model) | 9116 | 30 | Kendi görselimizden Tripo ile üretildi |
 | radiation-shelter | Radyasyon sığınağı | bekliyor | | | | | | | |
 | science-station | Bilim istasyonu | bekliyor | | | | | | | |
 | astronaut-1 | Astronot 1 | bekliyor | | | | | | | |
