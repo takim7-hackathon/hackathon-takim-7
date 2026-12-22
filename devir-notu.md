@@ -159,3 +159,8 @@ Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum
 ## Takım raporu · 2026-12-23 (dal: feature/ay-arazisi)
 Ne yapıldı: `rapor/takim7-rapor.html` bugünkü duruma getirildi: takım adı, faz bitiş tarihleri, K-055–K-069, arazi ve gökyüzü kaynakları, açık işler (%73).
 Sıradaki adım: Faz 6 dış test; Faz 7 teslim dosyaları.
+
+## Faz 6 · Takım içi testler · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: görev, taşıma, sökme, döndürme, kaybetme, kayıt, dört bölge ve telefon boyutu tarayıcıda denendi; telefon düzeni düzeltildi (K-070, stiller `src/ui/ui-guide.css` sonunda). Rapor bölüm 13.
+Açık işler: takım dışından 2 kişi, gerçek telefon, yavaş bilgisayar.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
