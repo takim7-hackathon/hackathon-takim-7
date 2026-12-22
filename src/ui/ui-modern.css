@@ -150,7 +150,7 @@ details.howto[open] summary { margin-bottom: 6px; }
     bottom: calc(var(--bot-h, 60px) + var(--gap) * 2);
     transition: width 0.18s ease;
   }
-  .panel-palette { left: var(--gap); width: 236px; border-right: 1px solid var(--glass-line); }
+  .panel-palette { left: var(--gap); width: 254px; border-right: 1px solid var(--glass-line); }
   .panel-inspector { right: var(--gap); width: 292px; border-left: 1px solid var(--glass-line); }
   .panel-head { align-items: center; padding: 9px 8px 8px 14px; border-bottom-color: var(--glass-line); }
   .panel-head span { margin-left: auto; }
@@ -200,8 +200,12 @@ details.howto[open] summary { margin-bottom: 6px; }
 @media (min-width: 921px) and (max-width: 1440px) {
   .brand-mark, .src-legend { display: none; }
   .metric { width: 108px; gap: 6px; }
+  .metric.energy { width: 124px; }
   .brand-sub { max-width: 160px; }
   .hud { gap: 4px; }
+  /* veri etiketi düğmelerin üstüne çıkar, menü düğmesi kenardan taşmaz */
+  .hud-actions .icon-btns { flex-wrap: wrap; justify-content: flex-end; max-width: 180px; row-gap: 5px; }
+  .hud-actions .icon-btns > :first-child { margin: 0 0 0 46px; }
 }
 /* 921–1279 px: gösterge şeridi iki satır (başlık + düğmeler / üç grup) */
 @media (min-width: 921px) and (max-width: 1279px) {
@@ -223,7 +227,7 @@ details.howto[open] summary { margin-bottom: 6px; }
   .metrics { flex-wrap: wrap; }
   .metric { flex: 1 1 120px; width: auto; }
   .hud .hud-group.life { flex: 1 1 100%; }
-  .hud .hud-group.energy { flex: 1 1 0; border-left: 0; padding-left: 0; }
+  .hud .hud-group.energy { flex: 1.35 1 0; border-left: 0; padding-left: 0; }
   .hud .hud-group.mission { flex: 2 1 0; }
   .hud-actions { flex-direction: row; align-items: center; }
   .src-legend { display: none; }

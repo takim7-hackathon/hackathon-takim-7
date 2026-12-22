@@ -144,3 +144,7 @@ Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum
 Ne yapıldı: K-065 takım adı REGOLİT · K-066 sesler (`src/ui/synth.js` tarifler, `src/ui/sound.js` çalar) ve açılış müziği. 37 test geçiyor.
 Açık işler: Google Doküman raporunun başlığında eski ad duruyor; bir sonraki rapor güncellemesinde düzelir.
 Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Yazı tipleri · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-067 Oxanium + Exo 2 (`public/fonts/`, tanım `src/ui/ui.css` başında). 1280, 1366, 1536, 1920 ve 375 px genişlikte taşma kontrol edildi.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).

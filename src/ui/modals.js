@@ -167,7 +167,7 @@ export function endingHtml(state) {
       <h2 id="end-title">${title}</h2>
       <p class="modal-sub">${sub}</p>
       <div class="score-hero">
-        <div class="score-num ${ok ? 'win' : 'lose'}">${num(score.total, 1)}%</div>
+        <div class="score-num ${ok ? 'win' : 'lose'}">%${num(score.total, 1)}</div>
         <div class="score-meta">
           Hedef: %${GAME.targetScore} · Son gün: ${e.day}/${GAME.totalDays}<br>
           Zorunlu 24’ten <b>${score.completed} yapı</b> çalışıyor${notReady ? ` · ${notReady} yapı hâlâ inşaat/bağsız` : ''}
