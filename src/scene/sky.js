@@ -1,17 +1,31 @@
 import * as THREE from 'three';
 import { SUN_DIR } from './sun.js';
 
-// Gökyüzü (K-068): yıldızlar, Samanyolu, Güneş ve Dünya.
-// Gerçeğe uyan: Dünya'nın görünen çapı (~1,9°), ufka yakın yeri, ışığı Güneş'ten alması (evre) ve
-// güney kutbundan bakınca güneyinin yukarıda olması. Ay'da hava olmadığı için yıldızlar titremez.
-// Oyun yaklaşıklığı: yıldızların yeri, Samanyolu'nun biçimi ve parlaklığı temsilidir (gerçekte
-// gündüz fotoğraflarında yıldızlar görünmez); Güneş'in ışık halkası kamera etkisidir.
+// Gökyüzü (K-068, K-069): yıldızlar, Samanyolu, Güneş ve Dünya.
+// NASA ile uyumlu olanlar:
+// - Dünya'nın görünen çapı ~1,9°, Güneş'inki ~0,53°; Dünya'nın ışığı (evresi) Güneş'in yönünden gelir.
+// - Dünya hep 0° boylamı yönünde, ufka yakındır; alçalıp yükselir ve ters görünür (NASA SVS 4944).
+// - Yeryüzü resmi: NASA Blue Marble Next Generation, Ocak 2004 (public/sky/earth.jpg).
+// Oyun yaklaşıklığı:
+// - Dünya'nın en alçak/yüksek arası bir gün seçildi (LIBRATION_DEG); bulutlar kodla çizildi.
+// - Yıldızların yeri ve Samanyolu temsilidir. Gerçekte aydınlık yüzeyde çekilen fotoğraflarda
+//   yıldız görünmez (NASA); Güneş'in ışınları kamera etkisidir. Ay'da hava olmadığı için yıldızlar titremez.
 
 const SKY_R = 220;
 const EARTH_ANG_DEG = 1.9; // Ay'dan Dünya'nın görünen çapı (yaklaşık 1,9°)
+// Ay'ın güney kutbu Dünya'ya bu kadar eğik (Oyun: seçilen gün; NASA: en çok ~6,7°, SVS 5199)
+export const LIBRATION_DEG = 5;
+const FACE_LON = 22; // Dünya'nın bize dönük boylamı: Afrika, Avrupa, Türkiye (Oyun)
 const STAR_COUNT = 9000;
 const GALAXY_POLE = new THREE.Vector3(0.62, 0.55, 0.56).normalize(); // Samanyolu kuşağının ekseni (Oyun)
 const GALAXY_CORE = new THREE.Vector3(0.35, 0.3, -1).projectOnPlane(GALAXY_POLE).normalize(); // parlak merkez
+
+// Dünya'nın ufuktan yüksekliği (derece): bölgenin enlemi ve boylamıyla küresel geometri
+export function earthElevationDeg(lat, lon, tilt = LIBRATION_DEG) {
+  const r = Math.PI / 180;
+  const s = Math.sin(lat * r) * Math.sin(-tilt * r) + Math.cos(lat * r) * Math.cos(-tilt * r) * Math.cos(lon * r);
+  return Math.asin(s) / r;
+}
 
 const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -146,7 +160,7 @@ function sun() {
     const edge = smooth(1, 0.35, r);
     const ray = (Math.abs(Math.cos(a * 3)) ** 60 + Math.abs(Math.cos(a * 4 + 0.6)) ** 90 * 0.4) * Math.exp(-r * 5.5) * 0.55;
     const glow = (0.3 * Math.exp(-r * 5) + 0.75 * Math.exp(-((r / 0.075) ** 2)) + ray) * edge;
-    const disc = smooth(0.04, 0.03, r);
+    const disc = smooth(0.024, 0.018, r); // görünen çap ~0,53°
     const o = (j * S + i) * 4;
     img.data[o] = 255 * Math.min(1, glow + disc);
     img.data[o + 1] = 255 * Math.min(1, glow * 0.93 + disc);
@@ -163,25 +177,32 @@ function sun() {
   return sprite;
 }
 
-// Kodla çizilen temsili Dünya (Oyun): gerçek harita değildir
-function earthTexture() {
+// Bulutlar (Oyun): bükülmüş gürültü, girdap ve şerit görünümü verir
+function cloudTexture() {
   const fbm = makeNoise(77);
-  return paintSphere(768, 384, (x, y, z, out) => {
-    const lat = Math.abs(y);
-    const h = fbm(x * 1.9 + 4, y * 1.9 + 1, z * 1.9, 6);
-    const land = smooth(0.515, 0.53, h);
-    const shelf = smooth(0.46, 0.515, h);
-    const dry = smooth(0.42, 0.6, fbm(x * 3 + 20, y * 3, z * 3, 3)) * smooth(0.72, 0.35, lat);
-    let r = 8 + shelf * 14; let g = 30 + shelf * 44; let b = 78 + shelf * 40;
-    const mix = (R, G, B, k) => { r += (R - r) * k; g += (G - g) * k; b += (B - b) * k; };
-    mix(58 + dry * 112, 84 + dry * 50, 44 + dry * 40, land);
-    mix(232, 240, 246, smooth(0.87, 0.93, lat + (h - 0.5) * 0.25));
-    // bulutlar: bükülmüş gürültü, girdap ve şerit görünümü verir
+  return paintSphere(512, 256, (x, y, z, out) => {
     const w = fbm(x * 2.4, y * 2.4 + 8, z * 2.4, 3) * 2.2;
-    const cl = fbm(x * 3 + w, y * 6.5 + w * 0.7, z * 3 - w, 5);
-    mix(250, 252, 255, smooth(0.5, 0.72, cl) * 0.94);
-    out[0] = r; out[1] = g; out[2] = b;
+    const c = 255 * smooth(0.52, 0.76, fbm(x * 3 + w, y * 6.5 + w * 0.7, z * 3 - w, 5));
+    out[0] = c; out[1] = c; out[2] = c;
   });
+}
+
+// NASA Blue Marble; yüklenene (ya da yüklenemezse) kadar düz deniz rengi
+function groundTexture() {
+  const tex = new THREE.Texture();
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const c = document.createElement('canvas');
+  c.width = 2; c.height = 2;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0d2a55';
+  g.fillRect(0, 0, 2, 2);
+  tex.image = c;
+  tex.needsUpdate = true;
+  const ready = new THREE.ImageLoader().loadAsync(`${import.meta.env.BASE_URL}sky/earth.jpg`)
+    .then((img) => { tex.dispose(); tex.image = img; tex.needsUpdate = true; })
+    .catch(() => {});
+  return { tex, ready };
 }
 
 const EARTH_VERT = `varying vec3 vN; varying vec3 vW; varying vec2 vUv;
@@ -192,18 +213,19 @@ function earth() {
   const dist = SKY_R * 0.9;
   const radius = Math.tan(((EARTH_ANG_DEG / 2) * Math.PI) / 180) * dist;
   const group = new THREE.Group();
-  const map = earthTexture();
-  map.anisotropy = 4;
+  const { tex, ready } = groundTexture();
   const globe = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 40), new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, sun: { value: SUN_DIR.clone() } },
+    uniforms: { map: { value: tex }, clouds: { value: cloudTexture() }, sun: { value: SUN_DIR.clone() } },
     vertexShader: EARTH_VERT,
-    fragmentShader: `uniform sampler2D map; uniform vec3 sun; varying vec3 vN; varying vec3 vW; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D map; uniform sampler2D clouds; uniform vec3 sun; varying vec3 vN; varying vec3 vW; varying vec2 vUv;
       void main() {
         vec3 n = normalize(vN); vec3 v = normalize(cameraPosition - vW);
         float l = dot(n, sun); float day = smoothstep(-0.10, 0.32, l);
         vec3 base = texture2D(map, vUv).rgb;
-        float sea = smoothstep(0.02, 0.10, base.b - base.r);
-        vec3 col = base * (day * 1.25 + 0.012);
+        float cloud = texture2D(clouds, vUv).r;
+        float sea = smoothstep(0.004, 0.03, base.b - base.r) * (1.0 - cloud);
+        base = mix(base * 1.45, vec3(0.93, 0.95, 0.98), cloud * 0.85);
+        vec3 col = base * (day * 1.05 + 0.008);
         col += vec3(1.0, 0.92, 0.78) * pow(max(dot(n, normalize(sun + v)), 0.0), 38.0) * sea * 0.45 * day; // denizde güneş parıltısı
         col *= mix(vec3(1.0), vec3(1.0, 0.72, 0.5), smoothstep(0.30, 0.02, l) * day); // gün batımı çizgisi
         float rim = pow(1.0 - max(dot(n, v), 0.0), 2.6);
@@ -212,14 +234,14 @@ function earth() {
         #include <colorspace_fragment>
       }`,
   }));
-  globe.rotation.set(0, Math.PI / 2, Math.PI, 'ZYX'); // güney kutbundan bakınca güney yukarıda
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.07, 64, 40), new THREE.ShaderMaterial({
+  globe.rotation.set(0, -Math.PI / 2 - (FACE_LON * Math.PI) / 180, Math.PI, 'ZYX'); // güney kutbundan bakınca güney yukarıda
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.035, 64, 40), new THREE.ShaderMaterial({
     uniforms: { sun: { value: SUN_DIR.clone() } },
     vertexShader: EARTH_VERT,
     fragmentShader: `uniform vec3 sun; varying vec3 vN; varying vec3 vW;
       void main() {
         vec3 n = normalize(vN); vec3 v = normalize(cameraPosition - vW);
-        float a = pow(clamp(-dot(n, v) / 0.36, 0.0, 1.0), 1.8) * smoothstep(-0.35, 0.5, dot(n, sun));
+        float a = pow(clamp(-dot(n, v) / 0.26, 0.0, 1.0), 1.8) * smoothstep(-0.35, 0.5, dot(n, sun));
         gl_FragColor = vec4(vec3(0.24, 0.52, 1.0) * a * 0.5, 1.0);
         #include <colorspace_fragment>
       }`,
@@ -228,6 +250,7 @@ function earth() {
   halo.renderOrder = -2;
   group.add(globe, halo);
   group.userData.dist = dist;
+  group.userData.ready = ready;
   return group;
 }
 
@@ -235,13 +258,14 @@ export class Sky {
   constructor(scene) {
     this.group = new THREE.Group();
     this.earth = earth();
+    this.ready = this.earth.userData.ready;
     this.group.add(milkyWay(), stars(), sun(), this.earth);
     scene.add(this.group);
   }
 
-  // Dünya'yı bölgenin enlemine göre yerleştirir: harita +y (0° boylamı yönü) = sahne −z.
+  // Dünya'yı bölgenin enlem ve boylamına göre yerleştirir: harita +y (0° boylamı yönü) = sahne −z.
   place(meta) {
-    const elev = ((90 - Math.abs(meta?.siteLat ?? -87)) * Math.PI) / 180;
+    const elev = (earthElevationDeg(meta?.siteLat ?? -87, meta?.siteLon ?? 0) * Math.PI) / 180;
     const d = this.earth.userData.dist;
     this.earth.position.set(0, Math.sin(elev) * d, -Math.cos(elev) * d);
   }

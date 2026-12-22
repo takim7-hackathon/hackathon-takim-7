@@ -14,8 +14,7 @@ import { Sky } from './sky.js';
 // Gölgeler: güneşin yönünden araziye ışın gönderilerek hesaplanır ve köşe rengine işlenir
 // (uzaktaki tepelerin uzun gölgesi dahil); yapıların gölgesi gerçek zamanlı (gameScene.js).
 //
-// Gökyüzü sky.js içindedir: Dünya güney kutbundan bakınca 0° boylamı yönünde, ufka yakın görünür
-// (yükseklik ≈ 90° − |enlem|; libration yok sayıldı, Oyun yaklaşıklığı).
+// Gökyüzü (yıldızlar, Güneş, Dünya) sky.js içindedir.
 
 const DETAIL = 2; // veri ızgarası 2 kat sıklaştırılır (40 m → 20 m), küçük kraterler görünsün diye
 const KEEP_OUT = 8.5; // üs sahası ve yakını (birim): krater ve kaya konmaz

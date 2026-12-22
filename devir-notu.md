@@ -151,4 +151,7 @@ Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum
 
 ## Faz 5 · Gökyüzü · 2026-12-23 (dal: feature/ay-arazisi)
 Ne yapıldı: K-068 yeni gökyüzü (`src/scene/sky.js`), `terrain.js` içindeki eski yıldız ve Dünya kodu kaldırıldı.
-Açık konu: Dünya kodla çizilen temsili haritadır; NASA Blue Marble fotoğrafı kullanıcı onaylarsa eklenecek.
+
+## Faz 5 · NASA Dünya fotoğrafı · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-069; kaynak kaydı `nasa-snapshot.js` içinde `earthSky`, denetim `tests/sky.test.js`.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).

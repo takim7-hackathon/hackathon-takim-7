@@ -13,7 +13,7 @@ const POP = 0.45; // yapının yerine oturma süresi (sn)
 
 // cam/at: [başlangıç, bitiş]; fov: görüş açısı (küçük = yakınlaştırılmış)
 export const SHOTS = [
-  { sec: 5, fov: [6, 17], cam: [[0, 1.5, 12], [0, 1.1, 10]], at: [[0, 5.2, -80], [0, 3.6, -80]] },
+  { sec: 5, fov: [6, 17], cam: [[0, 1.5, 12], [0, 1.1, 10]], at: [[0, 6, -80], [0, 4.2, -80]] },
   { sec: 5, fov: [34, 34], cam: [[1.9, 0.55, WAIT_Z + 2.3], [0.7, 0.75, WAIT_Z + 2.7]], at: [[0, 0.45, WAIT_Z - 1], [0, 0.5, WAIT_Z - 2]] },
   { sec: 8, fov: [40, 40], cam: [[-6.5, 2.6, 6.4], [5.6, 3.8, 7.6]], at: [[-0.6, 0.2, 0], [0, 0, 0.8]], build: true },
   { sec: 5, fov: [40, 40], cam: [[6.4, 4.2, 9.4], [3.2, 6.6, 13.5]], at: [[0, 0.4, 0], [0, 1.6, -2]] },
@@ -45,7 +45,7 @@ export class Opening {
     const files = structuresData.structures.map((s) => s.model).filter(Boolean);
     let done = 0;
     const step = () => { done += 1; if (!this.over) this.onProgress(done / (files.length + 2)); };
-    const all = [...files.map(loadModelAsset), this.game.terrain.ready, this.wait].map((p) => Promise.resolve(p).then(step));
+    const all = [...files.map(loadModelAsset), this.game.terrain.ready, this.game.terrain.sky.ready, this.wait].map((p) => Promise.resolve(p).then(step));
     await Promise.race([Promise.all(all), new Promise((r) => { setTimeout(r, LOAD_LIMIT); })]);
     if (!this.over) this.onReady();
   }
