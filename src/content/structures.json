@@ -17,7 +17,7 @@
     { "id": "range-extender", "name": "Menzil genişletici", "category": "power", "tag": "Oyun", "model": "range-extender.glb" },
     { "id": "life-support", "name": "Yaşam desteği", "category": "habitat", "tag": "NASA", "model": "life-support.glb",
       "fact": { "text": "ISS yaşam destek sistemi oksijen üretir ve CO2 temizler; sudan elektrolizle oksijen elde edilir.", "source": "NASA · ISS yaşam destek sistemi" } },
-    { "id": "sleep-quarters", "name": "Uyku alanı", "category": "habitat", "tag": "NASA", "model": null,
+    { "id": "sleep-quarters", "name": "Uyku alanı", "category": "habitat", "tag": "NASA", "model": "sleep-quarters.glb",
       "fact": { "text": "NASA insan sistemleri standardı her mürettebat için özel uyku yeri ister.", "source": "NASA-STD-3001 Cilt 2" } },
     { "id": "galley", "name": "Mutfak ve gıda deposu", "category": "habitat", "tag": "NASA", "model": null,
       "fact": { "text": "Beslenme ve gıda saklama, NASA insan sistemleri standardının gerekliliklerindendir; mutfak temiz alanda durur.", "source": "NASA-STD-3001 Cilt 2 · NextSTEP" } },
