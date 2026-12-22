@@ -39,7 +39,7 @@
     { "id": "liquid-storage", "name": "Sıvı deposu", "category": "logistics", "tag": "Oyun", "model": null },
     { "id": "water-recovery", "name": "Su geri kazanım", "category": "industry", "tag": "NASA", "model": "water-recovery.glb",
       "fact": { "text": "ISS'te kullanılan suyun yaklaşık %98'i geri kazanılıyor.", "source": "NASA · ISS su geri kazanımı" } },
-    { "id": "water-refinery", "name": "Su rafinerisi", "category": "industry", "tag": "NASA", "model": null,
+    { "id": "water-refinery", "name": "Su rafinerisi", "category": "industry", "tag": "NASA", "model": "water-refinery.glb",
       "fact": { "text": "Kutuptaki buzlu regolit gölgeli kraterden kazılır, aydınlık sırtta işlenerek suya dönüştürülür.", "source": "NTRS 20205008303" } },
     { "id": "central-hub", "name": "Merkez yapı", "category": "industry", "tag": "Oyun", "model": null },
     { "id": "cooling", "name": "Soğutma", "category": "industry", "tag": "NASA", "model": "cooling.glb",

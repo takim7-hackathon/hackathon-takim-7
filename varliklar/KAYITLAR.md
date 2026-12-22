@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 180 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 210 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -36,7 +36,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | cargo-storage | Kargo deposu | bekliyor | | | | | | | |
 | liquid-storage | Sıvı deposu | bekliyor | | | | | | | |
 | water-recovery | Su geri kazanım | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 38105ff1) | 2026-12-22 | `eskizler/water-recovery.png` | görselden (image-to-model) | 9608 | 30 | Kendi görselimizden Tripo ile üretildi |
-| water-refinery | Su rafinerisi | bekliyor | | | | | | | |
+| water-refinery | Su rafinerisi | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 53d738b7) | 2026-12-22 | `eskizler/water-refinery.png` | görselden (image-to-model) | 9496 | 30 | Kendi görselimizden Tripo ile üretildi |
 | central-hub | Merkez yapı | bekliyor | | | | | | | |
 | cooling | Soğutma | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev a8022345) | 2026-12-22 | `eskizler/cooling.png` | görselden (image-to-model) | 9116 | 30 | Kendi görselimizden Tripo ile üretildi |
 | radiation-shelter | Radyasyon sığınağı | bekliyor | | | | | | | |
