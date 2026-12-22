@@ -148,3 +148,7 @@ Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum
 ## Faz 5 · Yazı tipleri · 2026-12-23 (dal: feature/ay-arazisi)
 Ne yapıldı: K-067 Oxanium + Exo 2 (`public/fonts/`, tanım `src/ui/ui.css` başında). 1280, 1366, 1536, 1920 ve 375 px genişlikte taşma kontrol edildi.
 Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Gökyüzü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-068 yeni gökyüzü (`src/scene/sky.js`), `terrain.js` içindeki eski yıldız ve Dünya kodu kaldırıldı.
+Açık konu: Dünya kodla çizilen temsili haritadır; NASA Blue Marble fotoğrafı kullanıcı onaylarsa eklenecek.

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { TERRAIN } from '../data/terrain-meta.js';
 import { DEFAULT_REGION } from '../sim/balance.js';
 import { SUN_DIR } from './sun.js';
+import { Sky } from './sky.js';
 
 // Gerçek Ay arazisi (NASA LRO LOLA yükseklik haritası, 40 m/piksel; kaynak: src/data/terrain-meta.js).
 // Her bölge için 6 km × 6 km'lik parça; 1 sahne birimi = 50 m, yükseklik abartısı yok.
@@ -13,11 +14,9 @@ import { SUN_DIR } from './sun.js';
 // Gölgeler: güneşin yönünden araziye ışın gönderilerek hesaplanır ve köşe rengine işlenir
 // (uzaktaki tepelerin uzun gölgesi dahil); yapıların gölgesi gerçek zamanlı (gameScene.js).
 //
-// Gökyüzü: siyah, yıldızlı; Dünya güney kutbundan bakınca 0° boylamı yönünde, ufka yakın görünür
+// Gökyüzü sky.js içindedir: Dünya güney kutbundan bakınca 0° boylamı yönünde, ufka yakın görünür
 // (yükseklik ≈ 90° − |enlem|; libration yok sayıldı, Oyun yaklaşıklığı).
 
-const SKY_R = 220;
-const EARTH_ANG_DEG = 1.9; // Ay'dan Dünya'nın görünen çapı (yaklaşık 1,9°)
 const DETAIL = 2; // veri ızgarası 2 kat sıklaştırılır (40 m → 20 m), küçük kraterler görünsün diye
 const KEEP_OUT = 8.5; // üs sahası ve yakını (birim): krater ve kaya konmaz
 const SUN_H = Math.hypot(SUN_DIR.x, SUN_DIR.z);
@@ -111,43 +110,6 @@ function regolithTexture() {
   return tex;
 }
 
-function earthTexture() {
-  // Kodla çizilen temsili Dünya (Oyun): gürültüyle kıta, bulut ve kutup buzu; gerçek harita değildir
-  const W = 512; const H = 256;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d');
-  const img = g.createImageData(W, H);
-  const rand = rng('dunya-1');
-  // Küre üstünde kesintisiz gürültü: 3B konumdan örneklenen sinüs dalgaları (dikiş izi olmaz)
-  const waves = (n, base) => Array.from({ length: n }, (_, i) => {
-    const k = base * 1.55 ** (i / 4);
-    const u = rand() * 2 - 1; const a = rand() * Math.PI * 2; const r = Math.sqrt(1 - u * u);
-    return [Math.cos(a) * r * k, u * k, Math.sin(a) * r * k, rand() * 6.28, base / k];
-  });
-  const land = waves(26, 2.4); const cloud = waves(30, 4.5);
-  const sum = (list, x, y, z) => list.reduce((v, w) => v + Math.sin(x * w[0] + y * w[1] + z * w[2] + w[3]) * w[4], 0) / Math.sqrt(list.length);
-  const put = (o, r, gr, bl, k) => {
-    img.data[o] += (r - img.data[o]) * k; img.data[o + 1] += (gr - img.data[o + 1]) * k; img.data[o + 2] += (bl - img.data[o + 2]) * k;
-  };
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const lat = Math.PI * (0.5 - (j + 0.5) / H); const lon = (i / W) * Math.PI * 2;
-    const x = Math.cos(lat) * Math.cos(lon); const y = Math.sin(lat); const z = Math.cos(lat) * Math.sin(lon);
-    const o = (j * W + i) * 4;
-    img.data[o] = 22; img.data[o + 1] = 62; img.data[o + 2] = 128; img.data[o + 3] = 255;
-    const l = sum(land, x, y, z);
-    const dry = smooth(0.15, 0.5, 1 - Math.abs(Math.abs(y) - 0.38) * 3);
-    put(o, 74 + dry * 70, 98 + dry * 14, 58 + dry * 20, smooth(0.12, 0.24, l));
-    put(o, 236, 242, 247, smooth(0.86, 0.94, Math.abs(y) + l * 0.05));
-    put(o, 246, 249, 252, smooth(0.1, 0.75, sum(cloud, x, y * 2.2, z)) * 0.88);
-  }
-  g.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 // Kaya: biraz bozulmuş çok yüzlü (tek çizim çağrısıyla yüzlerce kopya)
 function rockGeometry() {
   const geo = new THREE.IcosahedronGeometry(1, 1);
@@ -182,49 +144,7 @@ export class Terrain {
     scene.add(this.mesh);
     this.rocks = null;
 
-    this.sky = new THREE.Group();
-    this.sky.add(this.buildStars());
-    this.earth = this.buildEarth();
-    this.sky.add(this.earth);
-    scene.add(this.sky);
-  }
-
-  buildStars() {
-    const n = 1400;
-    const pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      // Yalnız ufkun üstü (y > 0)
-      const u = Math.random();
-      const v = Math.random() * 0.98 + 0.02;
-      const th = u * Math.PI * 2;
-      const y = v;
-      const r = Math.sqrt(1 - y * y);
-      pos.set([Math.cos(th) * r * SKY_R, y * SKY_R, Math.sin(th) * r * SKY_R], i * 3);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xdfe8f5, size: 0.9, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85, depthWrite: false,
-    }));
-  }
-
-  buildEarth() {
-    const dist = SKY_R * 0.9;
-    const radius = Math.tan(((EARTH_ANG_DEG / 2) * Math.PI) / 180) * dist;
-    const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(radius, 32, 16),
-      new THREE.MeshBasicMaterial({ map: earthTexture(), fog: false }),
-    );
-    earth.userData.dist = dist;
-    return earth;
-  }
-
-  // Dünya'yı bölgenin enlemine göre yerleştirir: harita +y (0° boylamı yönü) = sahne −z.
-  placeEarth(meta) {
-    const elev = ((90 - Math.abs(meta?.siteLat ?? -87)) * Math.PI) / 180;
-    const d = this.earth.userData.dist;
-    this.earth.position.set(0, Math.sin(elev) * d, -Math.cos(elev) * d);
-    this.earth.rotation.y = Math.PI / 2;
+    this.sky = new Sky(scene);
   }
 
   async load(regionId) {
@@ -381,7 +301,7 @@ export class Terrain {
     const id = TERRAIN[regionId] ? regionId : DEFAULT_REGION;
     if (id === this.regionId) return;
     this.regionId = id;
-    this.placeEarth(TERRAIN[id]);
+    this.sky.place(TERRAIN[id]);
     this.ready = this.load(id)
       .then((built) => {
         if (!built || this.regionId !== id) return;
