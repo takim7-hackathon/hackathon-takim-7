@@ -12,7 +12,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
 7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
 
-**Harcanan kredi:** 120 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
+**Harcanan kredi:** 150 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi1.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —
 
 | id | Yapı | Durum | Üretim (komut / araç) | Tarih | Görsel | Prompt | Üçgen | Kredi | Lisans |
@@ -21,7 +21,7 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 | battery | Batarya | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 6edd7a6b) | 2026-12-22 | `eskizler/battery.png` | görselden (image-to-model) | 9100 | 30 | Kendi görselimizden Tripo ile üretildi |
 | power-relay | Elektrik rölesi | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev 8f99d7f9) | 2026-12-22 | `eskizler/power-relay.png` | görselden (image-to-model) | 9214 | 30 | Kendi görselimizden Tripo ile üretildi |
 | range-extender | Menzil genişletici | bekliyor | | | | | | | |
-| life-support | Yaşam desteği | bekliyor | | | | | | | |
+| life-support | Yaşam desteği | üretildi | `tripo make --model tripo-v3.1 -p face_limit=10000 -p texture_quality=standard -p pbr=false` (görev d69ce45d) | 2026-12-22 | `eskizler/life-support.png` | görselden (image-to-model) | 9514 | 30 | Kendi görselimizden Tripo ile üretildi |
 | sleep-quarters | Uyku alanı | bekliyor | | | | | | | |
 | galley | Mutfak ve gıda deposu | bekliyor | | | | | | | |
 | hygiene-exercise | Hijyen ve egzersiz | bekliyor | | | | | | | |
