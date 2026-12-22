@@ -46,7 +46,7 @@
       "fact": { "text": "Fisyon yüzey gücü sistemi fazla ısıyı radyatörlerle uzaya atar.", "source": "NASA Fission Surface Power" } },
     { "id": "radiation-shelter", "name": "Radyasyon sığınağı", "category": "protection", "tag": "NASA", "model": null,
       "fact": { "text": "Güneş parçacık olaylarına karşı kütle zırhlı (örneğin su duvarlı) sığınak tasarımları çalışılıyor.", "source": "NTRS 20150001237 · RadWorks" } },
-    { "id": "science-station", "name": "Bilim istasyonu", "category": "protection", "tag": "NASA", "model": null,
+    { "id": "science-station", "name": "Bilim istasyonu", "category": "protection", "tag": "NASA", "model": "science-station.glb",
       "fact": { "text": "NASA Ay üssü planında yüzeyde bilim istasyonları yer alır.", "source": "NASA Building the Moon Base" } }
   ]
 }
