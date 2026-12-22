@@ -34,7 +34,7 @@ export function renderMenu({ draftRegion = 'slater-plain', saved = null } = {}) 
     <div class="menu-inner">
       <header class="menu-head">
         <div>
-          <p class="menu-kicker">Takım 7 · EarthBase Hackathon 2026</p>
+          <p class="menu-kicker">Takım REGOLİT · EarthBase Hackathon 2026</p>
           <h1 class="menu-title">İlk Kalıcı Üs</h1>
           <p class="menu-lead">Ay’ın güney kutbunda ilk kalıcı üssü kur. 10 günde 24 yapıyı çalıştır, dört kişilik ekibi hayatta tut, %80 başarıya ulaş.</p>
         </div>

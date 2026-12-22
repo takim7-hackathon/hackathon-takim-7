@@ -82,7 +82,7 @@ export function renderHud(state, sound = true) {
 
   return `
     <div class="hud-brand">
-      <div class="brand-mark">T7</div>
+      <div class="brand-mark" title="Takım REGOLİT">R</div>
       <div class="brand-text">
         <h1>İlk Kalıcı Üs</h1>
         <div class="brand-sub">

@@ -1,4 +1,4 @@
-# Devir notu · Takım: Takım 7
+# Devir notu · Takım: REGOLİT (7. takım)
 
 ## Faz 0 · 2026-12-15
 Ne yapıldı: Kit dosyaları `main/` köküne kondu; `5-CLAUDE.md` → `CLAUDE.md`, diğer dördü `kit/` klasörüne taşındı; `eskizler/`, `varliklar/`, `src/sim,scene,ui,data,content` klasörleri ve `karar-gunlugu.md`/`devir-notu.md` oluşturuldu.
@@ -138,4 +138,9 @@ Sıradaki adım: Açılış sahnesi (K-047).
 Ne yapıldı: K-047 açılış sahnesi (`src/scene/opening.js`, yazılar `src/ui/opening.js`), kırmızı taralı kare, sesler (`src/ui/sound.js`), modeller 8 MB. Rehberle 10 gün oynandı, konsolda hata yok; 36 test geçiyor.
 Dikkat: model değişirse önce `varliklar/` güncellenir, sonra `node scripts/model-kucult.mjs` çalıştırılıp yazdığı adres tarayıcıda açılır.
 Açık işler: gerçek telefonda deneme, takım dışından 2 kişiyle test (Faz 6).
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Takım adı ve yeni sesler · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-065 takım adı REGOLİT · K-066 sesler (`src/ui/synth.js` tarifler, `src/ui/sound.js` çalar) ve açılış müziği. 37 test geçiyor.
+Açık işler: Google Doküman raporunun başlığında eski ad duruyor; bir sonraki rapor güncellemesinde düzelir.
 Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).

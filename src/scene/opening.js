@@ -23,8 +23,8 @@ const ease = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
 
 export class Opening {
-  constructor(game, { onProgress, onShot, onEnd }) {
-    Object.assign(this, { game, onProgress, onShot, onEnd, shot: -1, time: 0, placed: 0, running: false });
+  constructor(game, { onProgress, onReady, onShot, onEnd, wait }) {
+    Object.assign(this, { game, onProgress, onReady, onShot, onEnd, wait, shot: -1, time: 0, placed: 0, running: false });
     const { camera, controls } = game;
     this.before = { pos: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
     controls.enabled = false;
@@ -44,10 +44,16 @@ export class Opening {
   async load() {
     const files = structuresData.structures.map((s) => s.model).filter(Boolean);
     let done = 0;
-    const step = () => { done += 1; if (!this.over) this.onProgress(done / (files.length + 1)); };
-    const all = [...files.map(loadModelAsset), this.game.terrain.ready].map((p) => Promise.resolve(p).then(step));
+    const step = () => { done += 1; if (!this.over) this.onProgress(done / (files.length + 2)); };
+    const all = [...files.map(loadModelAsset), this.game.terrain.ready, this.wait].map((p) => Promise.resolve(p).then(step));
     await Promise.race([Promise.all(all), new Promise((r) => { setTimeout(r, LOAD_LIMIT); })]);
-    if (!this.over) this.running = true;
+    if (!this.over) this.onReady();
+  }
+
+  // clock: müziğin saniyesi; kare atlanırsa film müziği yakalar
+  start(clock) {
+    this.clock = clock;
+    this.running = true;
   }
 
   pose(shot, t) {
@@ -64,7 +70,7 @@ export class Opening {
 
   tick(dt) {
     if (!this.running) return;
-    this.time += dt;
+    this.time = Math.max(this.time + dt, this.clock?.() || 0);
     let t = this.time; let i = 0;
     while (i < SHOTS.length && t >= SHOTS[i].sec) { t -= SHOTS[i].sec; i += 1; }
     if (i >= SHOTS.length) { this.running = false; this.onEnd(); return; }

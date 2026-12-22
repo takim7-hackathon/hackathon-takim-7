@@ -1,4 +1,4 @@
-﻿# Tripo kredi korumalı toplu üretim (Takım 7)
+﻿# Tripo kredi korumalı toplu üretim (Takım REGOLİT)
 # Kullanım (proje klasöründe, PowerShell):
 #   .\scripts\tripo-uret.ps1 -Kisi 2 -Butce 300         # 2. kişi (3. kişi için -Kisi 3); görseller eskizler\<id>.png/.webp adıyla olmalı`r`n#   .\scripts\tripo-uret.ps1 -Butce 350                 # 1. kişi: 10 model, en çok 350 kredi, dokulu v3.1
 #   .\scripts\tripo-uret.ps1 -Butce 250 -Dokusuz        # daha ucuz: dokusuz (model başı ~20 kredi)

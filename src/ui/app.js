@@ -13,13 +13,15 @@ import {
 
 import { loadSettings, saveSettings } from './settings.js';
 import { icon } from './icons.js';
-import { playSound } from './sound.js';
-import { CAPTIONS, openingHtml } from './opening.js';
+import {
+  initSound, playMusic, playSound, prepareSound, setSound, soundReady,
+} from './sound.js';
+import { CAPTIONS, openingGateHtml, openingHtml } from './opening.js';
 import { coachHtml, introHtml, placedNotice, stepInfo } from './guide.js';
 import { goodCells, suggestCell } from '../sim/guide.js';
 
 // Kendi sesi olan ya da sessiz kalması gereken düğmeler
-const QUIET_ACTIONS = new Set(['end-day', 'mission', 'sound', 'toggle-sound', 'skip-opening']);
+const QUIET_ACTIONS = new Set(['end-day', 'mission', 'sound', 'toggle-sound', 'skip-opening', 'start-opening']);
 const SAVE_KEY = 'takim7-habitat-save-v1';
 
 function freshView() {
@@ -98,6 +100,7 @@ export function createApp(root) {
         onCancel: () => this.cancelMode(),
       });
       this.settings = loadSettings();
+      initSound(this.settings.sound);
       this.view.saved = this.loadSaved();
       // Yüzen paneller üst şerit ve alt barın gerçek yüksekliğine göre yerleşir (CSS değişkenleri)
       const syncSizes = () => {
@@ -114,25 +117,41 @@ export function createApp(root) {
       if (!this.settings.openingSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.playOpening();
     },
 
-    sound(name, delay) { playSound(name, this.settings.sound, delay); },
+    sound(name, delay) { playSound(name, delay); },
 
     playOpening() {
       this.view.screen = 'opening';
       this.view.modal = null;
-      this.el.opening.innerHTML = openingHtml();
+      this.el.opening.innerHTML = openingHtml(this.settings.sound);
       const text = this.el.opening.querySelector('.op-text');
       this.renderAll();
       this.scene.resize();
       this.scene.playOpening({
         onProgress: (p) => { const b = text.querySelector('.op-load b'); if (b) b.textContent = `%${Math.round(p * 100)}`; },
+        wait: prepareSound('music'),
+        onReady: () => {
+          if (!this.settings.sound || soundReady()) { this.startOpening(); return; }
+          text.className = 'op-text gate';
+          text.innerHTML = openingGateHtml();
+          text.querySelector('button').focus({ preventScroll: true });
+        },
         onShot: (i) => { text.className = `op-text shot-${i}`; text.innerHTML = CAPTIONS[i]; },
         onEnd: () => this.endOpening(),
       });
       this.el.opening.querySelector('.op-skip').focus({ preventScroll: true });
     },
 
+    startOpening() {
+      if (!this.scene.opening || this.scene.opening.running) return;
+      this.music = playMusic();
+      this.scene.opening.start(this.music.clock);
+      this.el.opening.querySelector('.op-skip').focus({ preventScroll: true });
+    },
+
     endOpening() {
       if (this.view.screen !== 'opening') return;
+      this.music?.stop();
+      this.music = null;
       this.scene.stopOpening();
       this.settings.openingSeen = true;
       saveSettings(this.settings);
@@ -145,8 +164,17 @@ export function createApp(root) {
       root.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
-        if (!QUIET_ACTIONS.has(btn.dataset.action)) this.sound('click');
+        // Fareyle basınca ses basma anında çalındı; dokunma ve klavyede burada çalınır
+        if (this.pressed !== btn && !QUIET_ACTIONS.has(btn.dataset.action)) this.sound('click');
+        this.pressed = null;
         this.onAction(btn.dataset.action, btn);
+      });
+      root.addEventListener('pointerdown', (e) => {
+        this.pressed = null;
+        const btn = e.pointerType === 'mouse' && e.button === 0 && e.target.closest('[data-action]');
+        if (!btn || btn.disabled || QUIET_ACTIONS.has(btn.dataset.action)) return;
+        this.pressed = btn;
+        this.sound('click');
       });
       this.el.modalRoot.addEventListener('click', (e) => {
         if (e.target === this.el.modalRoot && this.view.modal && this.view.modal.type !== 'ending') this.closeModal();
@@ -226,10 +254,13 @@ export function createApp(root) {
         return;
       }
       if (action === 'opening') { this.playOpening(); return; }
+      if (action === 'start-opening') { this.startOpening(); return; }
       if (action === 'skip-opening') { this.endOpening(); return; }
       if (action === 'sound' || action === 'toggle-sound') {
         this.settings.sound = action === 'sound' ? !this.settings.sound : btn.checked;
         saveSettings(this.settings);
+        setSound(this.settings.sound);
+        if (this.view.screen === 'opening') { btn.innerHTML = icon(this.settings.sound ? 'soundOn' : 'soundOff', 16); return; }
         this.sound('good');
         if (action === 'sound') this.renderHud();
         return;
