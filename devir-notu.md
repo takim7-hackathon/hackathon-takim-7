@@ -155,3 +155,7 @@ Ne yapıldı: K-068 yeni gökyüzü (`src/scene/sky.js`), `terrain.js` içindeki
 ## Faz 5 · NASA Dünya fotoğrafı · 2026-12-23 (dal: feature/ay-arazisi)
 Ne yapıldı: K-069; kaynak kaydı `nasa-snapshot.js` içinde `earthSky`, denetim `tests/sky.test.js`.
 Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Takım raporu · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: `rapor/takim7-rapor.html` bugünkü duruma getirildi: takım adı, faz bitiş tarihleri, K-055–K-069, arazi ve gökyüzü kaynakları, açık işler (%73).
+Sıradaki adım: Faz 6 dış test; Faz 7 teslim dosyaları.
