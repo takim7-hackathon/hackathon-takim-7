@@ -9,6 +9,7 @@ import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './
 import { Environment } from './environment.js';
 import { Terrain } from './terrain.js';
 import { CrewView } from './crew.js';
+import { LinkView } from './links.js';
 
 const FLAG_TEXT = { 'bağsız': 'bağsız', o2: 'oksijen düşük', water: 'su düşük', food: 'yiyecek düşük', energy: 'enerji düşük' };
 
@@ -102,6 +103,9 @@ export class GameScene {
     this.scene.add(this.structuresRoot);
     this.buildGhost();
     this.buildSelectionRing();
+    this.links = new LinkView(this.scene, (x, z) => this.worldPos(x, z)); // tünel, rampa, kablo (K-059)
+    this.hoverUid = null;
+    this.placing = false;
     this.crew = new CrewView(this.scene); // astronotlar çalıştıkları yapının başında (K-057)
 
     this.raycaster = new THREE.Raycaster();
@@ -197,8 +201,9 @@ export class GameScene {
     node.add(visual);
 
     // Kapı işareti (kapı kuralı): yapının +z yüzünde; node döndükçe kapı da döner.
+    let door = null;
     if (!CONNECTOR_TYPES.has(s.type)) {
-      const door = new THREE.Mesh(
+      door = new THREE.Mesh(
         new THREE.BoxGeometry(0.2, 0.025, 0.08),
         new THREE.MeshStandardMaterial({ color: 0xe9b44c, emissive: 0x6a4a10, roughness: 0.5 }),
       );
@@ -212,7 +217,7 @@ export class GameScene {
     label.position.set(0, 1.02, 0);
     node.add(label);
 
-    const record = { node, visual, labelEl, meshes: [], baseHex, statusClass: '', type: s.type, uid: s.uid };
+    const record = { node, visual, door, label, labelImportant: false, labelEl, meshes: [], baseHex, statusClass: '', type: s.type, uid: s.uid };
     this.registerMeshes(record, visual);
     node.userData.record = record;
 
@@ -278,11 +283,17 @@ export class GameScene {
     this.crew.update(state, operational);
     const alive = new Set();
     const byCell = new Map(state.structures.map((s) => [`${s.x},${s.z}`, s]));
+    const linked = this.links.update(state.structures, (s) => {
+      if (!PASSAGE_TYPES.has(s.type)) return null;
+      return Math.abs(Math.sin(connectorAngle(s, byCell))) > 0.5 ? 'x' : 'z';
+    });
+    this.placing = Boolean(view.selectedType || view.moveUid);
     for (const s of state.structures) {
       alive.add(s.uid);
       let record = this.nodes.get(s.uid);
       if (!record) record = this.createNode(s);
       record.node.position.copy(this.worldPos(s.x, s.z));
+      record.cell = { x: s.x, z: s.z };
       record.node.rotation.y = CONNECTOR_TYPES.has(s.type) ? connectorAngle(s, byCell) : (s.rot || 0) * (Math.PI / 2);
 
       const entry = ENTRY[s.type];
@@ -304,6 +315,10 @@ export class GameScene {
       const warn = f ? `<span class="tag-warn" title="${f.map((k) => FLAG_TEXT[k]).join(', ')}">⚠ ${FLAG_TEXT[f[0]]}</span>` : '';
       record.labelEl.className = `tag3d ${statusClass === 'active' ? '' : statusClass} ${selected ? 'selected' : ''} ${f ? 'problem' : ''}`;
       record.labelEl.innerHTML = `<b>${entry.name}</b> <span class="tag-meta">${meta}</span>${warn}`;
+      // Etiket yalnız gerektiğinde görünür: seçili, inşaatta, bağsız ya da sorunlu; ayrıca üstüne gelince
+      record.labelImportant = selected || statusClass !== 'active' || Boolean(f);
+      record.label.visible = record.labelImportant || s.uid === this.hoverUid;
+      if (record.door) record.door.visible = !linked.has(s.uid); // bağlıysa bağlantının kendisi görünür
     }
 
     for (const [uid, record] of this.nodes) {
@@ -358,9 +373,31 @@ export class GameScene {
     return { x: gx, z: gz };
   }
 
+  // Farenin gerçekten üstünde durduğu yapı (yüksek modellerin tepesi arkadaki kareye düşmesin)
+  pickStructure(ev) {
+    this.cellFromEvent(ev); // ışını fare konumuna ayarlar
+    let best = null; let bestDist = Infinity;
+    for (const record of this.nodes.values()) {
+      this.pickBox.setFromObject(record.visual);
+      if (!this.raycaster.ray.intersectBox(this.pickBox, this.pickPoint)) continue;
+      const d = this.pickPoint.distanceToSquared(this.raycaster.ray.origin);
+      if (d < bestDist) { bestDist = d; best = record; }
+    }
+    return best;
+  }
+
+  setHover(uid) {
+    if (uid === this.hoverUid) return;
+    this.hoverUid = uid;
+    for (const r of this.nodes.values()) r.label.visible = r.labelImportant || r.uid === uid;
+  }
+
   bindPointer() {
     const el = this.renderer.domElement;
+    this.pickBox = new THREE.Box3();
+    this.pickPoint = new THREE.Vector3();
     el.addEventListener('pointermove', (ev) => {
+      if (!ev.buttons) this.setHover(this.pickStructure(ev)?.uid ?? null);
       const cell = this.cellFromEvent(ev);
       const key = cell ? `${cell.x},${cell.z}` : '';
       if (key === this.lastHoverKey) return;
@@ -368,6 +405,7 @@ export class GameScene {
       this.onHover(cell);
     });
     el.addEventListener('pointerleave', () => {
+      this.setHover(null);
       if (this.lastHoverKey === '') return;
       this.lastHoverKey = '';
       this.onHover(null);
@@ -381,7 +419,9 @@ export class GameScene {
       const moved = Math.hypot(ev.clientX - this.pointerDown.x, ev.clientY - this.pointerDown.y);
       this.pointerDown = null;
       if (moved > 6) return; // sürükleme (kamera döndürme) tıklama sayılmaz
-      this.onCellClick(this.cellFromEvent(ev));
+      // Yerleştirme/taşıma dışında tıklama, görünen yapıyı seçer
+      const hit = this.placing ? null : this.pickStructure(ev);
+      this.onCellClick(hit ? hit.cell : this.cellFromEvent(ev));
     });
     // Sağ tık (sürüklemeden): yerleştirme/taşımadan vazgeç. Sağ tık sürükle: kamera kaydırma.
     el.addEventListener('contextmenu', (ev) => {

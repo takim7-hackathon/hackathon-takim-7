@@ -114,3 +114,7 @@ Açık işler: 22 yapı modeli. Gelen her modelde bağlantı ağzının yönüne
 ## Faz 3 · 28 model oyunda · 2026-12-22 (dal: feature/ay-arazisi)
 Ne yapıldı: main ile birleştirildi (24 yapı + 4 astronot). 28 GLB denetlendi (hepsi 10.000 üçgen altında, toplam 33 MB). 24 yapının hepsi kurulu üs oyunda denendi, 2 gün ilerletildi, konsolda hata yok; bu bilgisayarda yaklaşık 32 kare/sn. Harcanan 870, kalan 130 kredi (kredi kaydına göre).
 Açık işler: kalabalık üste etiketler modelleri örtüyor; telefonda ve zayıf bilgisayarda hız denenmedi; açılış sahnesi (K-047); PR #1 birleştirme; Faz 6 dış testler; Faz 7 teslim dosyaları.
+
+## Faz 5 · Bağlantılar ve etiketler · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: K-059. Oyunda denendi: 24 yapılı üs, üstüne gelme, seçme, yerleştirme; konsolda hata yok, 22 test geçti.
+Açık işler: dokunmatik ekranda etiketler denenmedi (dokununca seçim etiketi çıkmalı); öteki açık işler aynı.
