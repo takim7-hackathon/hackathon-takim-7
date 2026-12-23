@@ -55,6 +55,7 @@
 | K-052 | 2026-12-17 | 1 (gözden geçirme) | İçme suyu 2,0 kg rozeti | A · "Oyun" yerine "NASA" | BVAD Rev 2 Tablo 3-31 ve Tablo 4-20 (kaynak: NASA HIDH 2014): 2,00 kg/kişi/gün içme suyu. Sayı değişmez, yalnız etiket. Kullanıcı: "evet". |
 | K-053 | 2026-12-17 | 2 | K-011 sayım düzeltmesi | 16 NASA, 8 Oyun | Kit §4 tablosu sayıldı: Oyun etiketli 8 yapı (Menzil genişletici, Sera, Rover garajı, Araç park, Yol, Kargo deposu, Sıvı deposu, Merkez yapı), kalan 16 NASA. K-011 "15/9" yanlıştı; yapı listesi değişmedi. |
 | K-054 | 2026-12-18 | 1, 5 | Bölge çubukları: gerçek veri mi, Oyun mu | B · Çubuklar "Oyun" kalır; kartta "NASA'nın seçim ölçütlerinden esinlenmiştir" notu | Takım anketi: 7 oy B. Seçenekler: A) 4 bölge × 5 ölçüt Moon Trek'ten elle (20 değer), B) Oyun + esinlenme notu, C) yalnız aydınlanma gerçek. Gerekçe: NASA duyurusu, SVS ve LPSC özetinde sayısal değer yok; teslime 8 gün var. Sonuç: K-025/K-045 aynen geçerli; Moon Trek okuması yapılmayacak; ekranda not eklendi (bölge seçimi başlığı, bölge kartı, Bilgi ve kaynaklar). |
+| K-055 | 2026-12-23 | 5 | Açılış sahnesinin içeriği | A · Yaklaşık 15 sn, Ay yüzeyi ve üs üzerinde kamera turu, 3 kısa yazı (kaynaklı), Esc ile geçilir | Irmak seçti. Yazılar `src/content/opening.json`, gerçekler `arastirma-faz3-7.md` bölüm D. Zemin ve kraterler yalnız süsleme, gerçek arazi verisi değil. |
 
 ### Faz 1 gözden geçirmesi · 2026-12-15
 | Karar | Sonuç |
