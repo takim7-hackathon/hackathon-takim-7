@@ -5,12 +5,12 @@ Her model buraya yazılır: ad, nasıl üretildi, tarih, görsel ve prompt (`kit
 **Model ekleme yolu (3D ekibi → kod):**
 1. Görsel `eskizler/<id>.png` olarak kaydedilir.
 2. Tripo çıktısı GLB, `varliklar/<id>.glb` olarak kaydedilir (ana kopya).
-3. Aynı dosya `public/models/<id>.glb` olarak kopyalanır (yayında kullanılan).
+3. Yayında kullanılan küçük kopya `public/models/<id>.glb`: `node scripts/model-kucult.mjs` üretir (K-064).
 4. `src/content/structures.json` (ya da astronot için `crew.json`) içinde ilgili satırın `"model"` alanına `"<id>.glb"` yazılır.
 5. Aşağıdaki tabloda satır doldurulur. Hedef: model başına ~25 bin üçgen. Sahne sınırı aşan modeli konsolda uyarır.
 
 6. Modeli `inceleme.html` sayfasında (`npm run dev` → `http://localhost:5173/inceleme.html`) döndürüp yakından kontrol et: kopuk, delik, cam, üçgen sayısı. Kusur varsa aşağıdaki "Bilinen kusurlar" sütununa yaz.
-7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa kayıtta not düş.
+7. Yapının kapısı modelin +z yüzünde varsayılır (kapı kuralı K-042); model farklı yöne bakıyorsa `structures.json` içinde `"yaw"` (derece) ile çevir ve kayıtta not düş (soğutma: ağız +x'te, `-90`).
 
 **Harcanan kredi:** 870 (v3.1 üretimleri; ayrıntı `varliklar/kredi-kaydi-kisi*.csv`) · **Kredi sınırı:** 3D ekibinin kararı bekleniyor (K-015)
 **Bilinen kusurlar:** —

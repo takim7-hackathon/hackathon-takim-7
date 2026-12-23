@@ -2,12 +2,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structuresData from '../content/structures.json';
-import crewData from '../content/crew.json';
 import { GAME, STRUCTURES } from '../sim/balance.js';
 import { computeEfficiencies, problemFlags } from '../sim/layout.js';
 import { storageCaps } from '../sim/rates.js';
-import { makePlaceholder, loadModelAsset, instantiateModel } from './models.js';
+import { makePlaceholder, loadModelAsset, instantiateModel, SLOT_SIZE } from './models.js';
 import { Environment } from './environment.js';
+import { Opening } from './opening.js';
+import { Terrain } from './terrain.js';
+import { CrewView } from './crew.js';
+import { LinkView, PASSAGE_TYPES, makeRailGates } from './links.js';
 
 const FLAG_TEXT = { 'bağsız': 'bağsız', o2: 'oksijen düşük', water: 'su düşük', food: 'yiyecek düşük', energy: 'enerji düşük' };
 
@@ -22,11 +25,55 @@ const CAT_COLOR = Object.fromEntries(structuresData.categories.map((c) => [c.id,
 const ENTRY = Object.fromEntries(structuresData.structures.map((s) => [s.id, s]));
 const CONNECTOR_TYPES = new Set(Object.entries(STRUCTURES).filter(([, v]) => v.connector).map(([k]) => k));
 
+const flat = (g) => g.rotateX(-Math.PI / 2);
+const HINT_GEO = {
+  cell: flat(new THREE.PlaneGeometry(0.86, 0.86)),
+  ring: flat(new THREE.RingGeometry(0.4, 0.48, 40)),
+  arrow: new THREE.ConeGeometry(0.13, 0.28, 4).rotateX(Math.PI),
+};
+const HINT_MAT = {
+  cell: new THREE.MeshBasicMaterial({ color: 0x7cc79a, transparent: true, opacity: 0.3, depthWrite: false }),
+  plate: new THREE.MeshBasicMaterial({ color: 0xe9b44c, transparent: true, opacity: 0.28, depthWrite: false }),
+  star: new THREE.MeshBasicMaterial({ color: 0xffc85a, transparent: true, depthWrite: false }),
+  arrow: new THREE.MeshBasicMaterial({ color: 0xffc85a }),
+};
+
 const worldX = (gx) => (gx - (COLS - 1) / 2) * CELL;
 const worldZ = (gz) => (gz - (ROWS - 1) / 2) * CELL;
 
 const GHOST_OK = new THREE.Color(0x7cc79a);
 const GHOST_BAD = new THREE.Color(0xe66b5f);
+
+// Yapı konamayan kare: kırmızı çapraz tarama (kit Faz 5)
+function hatchTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(230,107,95,0.2)';
+  g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = 'rgba(240,96,82,0.95)';
+  g.lineWidth = 9;
+  for (let i = -128; i < 256; i += 26) {
+    g.beginPath();
+    g.moveTo(i, 132);
+    g.lineTo(i + 136, -4);
+    g.stroke();
+  }
+  g.lineWidth = 12;
+  g.strokeRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+const FOV = 42;
+const FIT_ASPECT = 1.25; // saha bu en/boy oranında tam sığar
+export function fitFov(aspect) {
+  const k = Math.max(1, FIT_ASPECT / aspect);
+  return Math.min(75, 2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * k) * (180 / Math.PI));
+}
 
 export class GameScene {
   constructor(container, { onHover, onCellClick, onCancel }) {
@@ -40,6 +87,8 @@ export class GameScene {
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = true; // yapı ve kayaların uzun gölgeleri
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.domElement.setAttribute('aria-label', '3B üs sahası: ızgara üzerinde yapılar');
     container.appendChild(this.renderer.domElement);
 
@@ -48,10 +97,12 @@ export class GameScene {
     container.appendChild(this.labelRenderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x0b131b);
-    this.scene.fog = new THREE.Fog(0x0b131b, 22, 46);
+    this.scene.background = new THREE.Color(0x030507);
+    // Ay'da sis yoktur; çok uzakta hafif solma yalnızca 6 km'lik arazi parçasının kenarını yumuşatır
+    // (kenar ayrıca arazi renginde karartılır). Yakın ve orta mesafedeki tepeler net görünür (Oyun).
+    this.scene.fog = new THREE.Fog(0x030507, 70, 150);
 
-    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+    this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
     this.camera.position.set(0.7, 11.4, 12.6);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -59,7 +110,7 @@ export class GameScene {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 6;
-    this.controls.maxDistance = 26;
+    this.controls.maxDistance = 42;
     this.controls.maxPolarAngle = Math.PI * 0.46;
     this.controls.minPolarAngle = 0.18;
     this.controls.update();
@@ -72,7 +123,12 @@ export class GameScene {
     this.scene.add(this.structuresRoot);
     this.buildGhost();
     this.buildSelectionRing();
-    this.buildCrew();
+    this.hints = new THREE.Group(); // yerleştirme önerileri (K-060)
+    this.scene.add(this.hints);
+    this.links = new LinkView(this.scene, (x, z) => this.worldPos(x, z)); // tünel, rampa, kablo (K-059)
+    this.hoverUid = null;
+    this.placing = false;
+    this.crew = new CrewView(this.scene); // astronotlar çalıştıkları yapının başında (K-057)
 
     this.raycaster = new THREE.Raycaster();
     this.ndc = new THREE.Vector2();
@@ -85,30 +141,25 @@ export class GameScene {
     this.resize();
 
     this.renderer.setAnimationLoop((t) => {
-      this.controls.update();
+      const dt = Math.min(0.1, (t - (this.lastTick ?? t)) / 1000);
+      this.lastTick = t;
+      if (this.opening) this.opening.tick(dt);
+      else this.controls.update();
       this.env.tick(t);
+      this.crew.tick(t);
+      if (this.star) {
+        const w = Math.sin(t / 260);
+        this.star.userData.ring.scale.setScalar(1 + w * 0.07);
+        this.star.userData.arrow.position.y = 0.95 + w * 0.09;
+      }
       this.renderer.render(this.scene, this.camera);
       this.labelRenderer.render(this.scene, this.camera);
     });
   }
 
   buildGround() {
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(60, 60),
-      new THREE.MeshStandardMaterial({ color: 0x111b24, roughness: 1, metalness: 0 }),
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.03;
-    this.scene.add(ground);
-
-    // Ufukta hafif Ay yüzeyi izlenimi: ızgaranın dışında kalan geniş halka
-    const halo = new THREE.Mesh(
-      new THREE.RingGeometry(13, 24, 64),
-      new THREE.MeshBasicMaterial({ color: 0x1a2a37, transparent: true, opacity: 0.32, side: THREE.DoubleSide }),
-    );
-    halo.rotation.x = -Math.PI / 2;
-    halo.position.y = -0.02;
-    this.scene.add(halo);
+    // Gerçek Ay arazisi (NASA LOLA) + yıldızlı gökyüzü ve Dünya; bölge update() içinde seçilir
+    this.terrain = new Terrain(this.scene);
   }
 
   buildGrid() {
@@ -123,8 +174,10 @@ export class GameScene {
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x2d4254, transparent: true, opacity: 0.72 }));
-    this.scene.add(lines);
+    const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x5f8099, transparent: true, opacity: 0.55 }));
+    this.grid = new THREE.Group();
+    this.scene.add(this.grid);
+    this.grid.add(lines);
 
     const borderPts = [
       -HALF_X, 0.006, -HALF_Z, HALF_X, 0.006, -HALF_Z,
@@ -134,8 +187,21 @@ export class GameScene {
     ];
     const borderGeo = new THREE.BufferGeometry();
     borderGeo.setAttribute('position', new THREE.Float32BufferAttribute(borderPts, 3));
-    this.scene.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x53728c, transparent: true, opacity: 0.85 })));
+    this.grid.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x53728c, transparent: true, opacity: 0.85 })));
   }
+
+  // Açılış sahnesi (K-047): bitince ya da geçilince stopOpening çağrılır
+  playOpening(callbacks) {
+    this.stopOpening();
+    this.opening = new Opening(this, callbacks);
+  }
+
+  stopOpening() {
+    this.opening?.stop();
+    this.opening = null;
+  }
+
+  setGridVisible(on) { this.grid.visible = on; }
 
   buildGhost() {
     this.ghost = new THREE.Group();
@@ -147,7 +213,8 @@ export class GameScene {
     const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.54, 0.4, 0.54)), boxMat);
     box.position.y = 0.22;
     this.ghost.add(plane, box);
-    this.ghost.userData = { planeMat, boxMat };
+    const badMat = new THREE.MeshBasicMaterial({ map: hatchTexture(), transparent: true, depthWrite: false });
+    this.ghost.userData = { plane, planeMat, badMat, boxMat };
     this.ghost.visible = false;
     this.scene.add(this.ghost);
   }
@@ -162,50 +229,6 @@ export class GameScene {
     ring.visible = false;
     this.selectionRing = ring;
     this.scene.add(ring);
-  }
-
-  buildCrew() {
-    const group = new THREE.Group();
-    const z = HALF_Z + 0.9;
-    crewData.crew.forEach((c, i) => {
-      const holder = new THREE.Group();
-      holder.position.set((i - 1.5) * 0.8, 0, z);
-      const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.115, 0.2, 4, 10),
-        new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.55, metalness: 0.15 }),
-      );
-      body.position.y = 0.24;
-      const visor = new THREE.Mesh(
-        new THREE.SphereGeometry(0.095, 12, 10),
-        new THREE.MeshStandardMaterial({ color: 0x24384c, roughness: 0.25, metalness: 0.5 }),
-      );
-      visor.position.set(0, 0.455, 0.02);
-      holder.add(body, visor);
-      group.add(holder);
-      if (c.model) {
-        loadModelAsset(c.model).then((src) => {
-          if (!src || !holder.parent) return;
-          holder.clear();
-          const astronaut = instantiateModel(src);
-          astronaut.scale.setScalar(0.5); // astronot yapılardan küçük görünsün
-          holder.add(astronaut);
-        });
-      }
-    });
-    const pad = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.6, 0.72),
-      new THREE.MeshBasicMaterial({ color: 0x14212c, transparent: true, opacity: 0.75 }),
-    );
-    pad.rotation.x = -Math.PI / 2;
-    pad.position.set(0, 0.002, z);
-    group.add(pad);
-    const labelEl = document.createElement('div');
-    labelEl.className = 'tag3d';
-    labelEl.innerHTML = '<b>Mürettebat</b> <span class="tag-meta">4 kişi</span>';
-    const label = new CSS2DObject(labelEl);
-    label.position.set(0, 0.75, z);
-    group.add(label);
-    this.scene.add(group);
   }
 
   worldPos(gx, gz) {
@@ -224,8 +247,9 @@ export class GameScene {
     node.add(visual);
 
     // Kapı işareti (kapı kuralı): yapının +z yüzünde; node döndükçe kapı da döner.
+    let door = null;
     if (!CONNECTOR_TYPES.has(s.type)) {
-      const door = new THREE.Mesh(
+      door = new THREE.Mesh(
         new THREE.BoxGeometry(0.2, 0.025, 0.08),
         new THREE.MeshStandardMaterial({ color: 0xe9b44c, emissive: 0x6a4a10, roughness: 0.5 }),
       );
@@ -239,7 +263,7 @@ export class GameScene {
     label.position.set(0, 1.02, 0);
     node.add(label);
 
-    const record = { node, visual, labelEl, meshes: [], baseHex, statusClass: '', type: s.type, uid: s.uid };
+    const record = { node, visual, door, label, labelImportant: false, labelEl, meshes: [], baseHex, statusClass: '', type: s.type, uid: s.uid };
     this.registerMeshes(record, visual);
     node.userData.record = record;
 
@@ -247,13 +271,15 @@ export class GameScene {
     if (entry.model) {
       loadModelAsset(entry.model).then((src) => {
         if (!src || !record.node.parent) return;
-        const model = instantiateModel(src);
-        model.rotation.y = THREE.MathUtils.degToRad(entry.yaw || 0); // modelin kapısı +z'ye baksın
+        const model = instantiateModel(src, entry.yaw);
+        if (PASSAGE_TYPES.has(s.type)) model.scale.z = CELL / SLOT_SIZE; // geçit kare boyunca uzar, komşusuyla birleşir
+        if (s.type === 'road') record.setGates = makeRailGates(model);
         node.remove(record.visual);
         record.visual = model;
         record.meshes = [];
         node.add(model);
         this.registerMeshes(record, model);
+        this.applyPlan(record, record.planNode);
         this.applyStatus(record, record.statusClass);
       });
     }
@@ -266,11 +292,22 @@ export class GameScene {
   registerMeshes(record, visual) {
     visual.traverse((o) => {
       if (!o.isMesh) return;
+      o.castShadow = true;
+      o.receiveShadow = true;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       for (const mat of mats) {
         record.meshes.push({ mesh: o, mat, base: mat.color ? mat.color.getHex() : 0xffffff });
       }
     });
+  }
+
+  // Bağlantı planının modele etkisi: köşedeki koridor yerine dirsek çizilir, yol korkuluğunda açıklık olur
+  applyPlan(record, node) {
+    record.planNode = node;
+    if (!node) return;
+    record.visual.visible = !(node.corner && node.s.type === 'corridor');
+    const gate = (i) => node.gates?.[(node.angle + i) % 4] || 0;
+    record.setGates?.(gate(1), gate(3));
   }
 
   applyStatus(record, statusClass) {
@@ -299,13 +336,19 @@ export class GameScene {
     const { operational, efficiency } = computeEfficiencies(state.structures);
     const flags = problemFlags(state.structures, state.resources, storageCaps(state));
     this.env.update(state, operational);
+    this.terrain.setRegion(state.regionId);
+    this.crew.update(state, operational);
     const alive = new Set();
+    const plan = this.links.update(state.structures);
+    this.placing = Boolean(view.selectedType || view.moveUid);
     for (const s of state.structures) {
       alive.add(s.uid);
       let record = this.nodes.get(s.uid);
       if (!record) record = this.createNode(s);
       record.node.position.copy(this.worldPos(s.x, s.z));
-      record.node.rotation.y = (s.rot || 0) * (Math.PI / 2);
+      record.cell = { x: s.x, z: s.z };
+      record.node.rotation.y = (plan.nodes.get(s.uid)?.angle ?? (s.rot || 0)) * (Math.PI / 2);
+      this.applyPlan(record, plan.nodes.get(s.uid));
 
       const entry = ENTRY[s.type];
       const selected = s.uid === view.selectedUid;
@@ -326,6 +369,10 @@ export class GameScene {
       const warn = f ? `<span class="tag-warn" title="${f.map((k) => FLAG_TEXT[k]).join(', ')}">⚠ ${FLAG_TEXT[f[0]]}</span>` : '';
       record.labelEl.className = `tag3d ${statusClass === 'active' ? '' : statusClass} ${selected ? 'selected' : ''} ${f ? 'problem' : ''}`;
       record.labelEl.innerHTML = `<b>${entry.name}</b> <span class="tag-meta">${meta}</span>${warn}`;
+      // Etiket yalnız gerektiğinde görünür: seçili, inşaatta, bağsız ya da sorunlu; ayrıca üstüne gelince
+      record.labelImportant = selected || statusClass !== 'active' || Boolean(f);
+      record.label.visible = record.labelImportant || s.uid === this.hoverUid;
+      if (record.door) record.door.visible = !plan.doors.has(s.uid); // bağlıysa bağlantının kendisi görünür
     }
 
     for (const [uid, record] of this.nodes) {
@@ -344,6 +391,37 @@ export class GameScene {
     }
   }
 
+  // Seçili yapı için uygun kareler (yeşil) ve önerilen kare (sarı halka + ok)
+  setHints(cells, star) {
+    const key = JSON.stringify([cells, star]);
+    if (key === this.hintKey) return;
+    this.hintKey = key;
+    this.hints.clear();
+    this.star = null;
+    this.hintTotal = cells.length;
+    for (const c of cells) {
+      if (star && c.x === star.x && c.z === star.z) continue;
+      const m = new THREE.Mesh(HINT_GEO.cell, HINT_MAT.cell);
+      m.position.set(worldX(c.x), 0.03, worldZ(c.z));
+      this.hints.add(m);
+    }
+    if (!star) return;
+    this.star = new THREE.Group();
+    const ring = new THREE.Mesh(HINT_GEO.ring, HINT_MAT.star);
+    ring.position.y = 0.04;
+    const plate = new THREE.Mesh(HINT_GEO.cell, HINT_MAT.plate);
+    plate.position.y = 0.032;
+    const arrow = new THREE.Mesh(HINT_GEO.arrow, HINT_MAT.arrow);
+    this.star.add(ring, plate, arrow);
+    this.star.userData = { ring, arrow };
+    this.star.position.set(worldX(star.x), 0, worldZ(star.z));
+    this.hints.add(this.star);
+  }
+
+  hasStar() { return Boolean(this.star); }
+
+  hintCount() { return this.hintTotal || 0; }
+
   // Yerleştirme/taşıma önizleme karesi: mode 'ok' | 'bad' | null
   setGhost(cell, mode) {
     if (!cell || !mode) {
@@ -353,7 +431,8 @@ export class GameScene {
     this.ghost.visible = true;
     this.ghost.position.set(worldX(cell.x), 0, worldZ(cell.z));
     const c = mode === 'ok' ? GHOST_OK : GHOST_BAD;
-    this.ghost.userData.planeMat.color.copy(c);
+    const { plane, planeMat, badMat } = this.ghost.userData;
+    plane.material = mode === 'ok' ? planeMat : badMat;
     this.ghost.userData.boxMat.color.copy(c);
   }
 
@@ -362,6 +441,8 @@ export class GameScene {
     const h = this.container.clientHeight;
     if (!w || !h) return;
     this.camera.aspect = w / h;
+    // Dik ekranda (telefon) görüş açısı genişler ki saha yanlardan taşmasın; açılış sahnesi kendi açısını kullanır
+    if (!this.opening) this.camera.fov = fitFov(w / h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.labelRenderer.setSize(w, h);
@@ -380,9 +461,31 @@ export class GameScene {
     return { x: gx, z: gz };
   }
 
+  // Farenin gerçekten üstünde durduğu yapı (yüksek modellerin tepesi arkadaki kareye düşmesin)
+  pickStructure(ev) {
+    this.cellFromEvent(ev); // ışını fare konumuna ayarlar
+    let best = null; let bestDist = Infinity;
+    for (const record of this.nodes.values()) {
+      this.pickBox.setFromObject(record.visual);
+      if (!this.raycaster.ray.intersectBox(this.pickBox, this.pickPoint)) continue;
+      const d = this.pickPoint.distanceToSquared(this.raycaster.ray.origin);
+      if (d < bestDist) { bestDist = d; best = record; }
+    }
+    return best;
+  }
+
+  setHover(uid) {
+    if (uid === this.hoverUid) return;
+    this.hoverUid = uid;
+    for (const r of this.nodes.values()) r.label.visible = r.labelImportant || r.uid === uid;
+  }
+
   bindPointer() {
     const el = this.renderer.domElement;
+    this.pickBox = new THREE.Box3();
+    this.pickPoint = new THREE.Vector3();
     el.addEventListener('pointermove', (ev) => {
+      if (!ev.buttons) this.setHover(this.pickStructure(ev)?.uid ?? null);
       const cell = this.cellFromEvent(ev);
       const key = cell ? `${cell.x},${cell.z}` : '';
       if (key === this.lastHoverKey) return;
@@ -390,6 +493,7 @@ export class GameScene {
       this.onHover(cell);
     });
     el.addEventListener('pointerleave', () => {
+      this.setHover(null);
       if (this.lastHoverKey === '') return;
       this.lastHoverKey = '';
       this.onHover(null);
@@ -403,7 +507,9 @@ export class GameScene {
       const moved = Math.hypot(ev.clientX - this.pointerDown.x, ev.clientY - this.pointerDown.y);
       this.pointerDown = null;
       if (moved > 6) return; // sürükleme (kamera döndürme) tıklama sayılmaz
-      this.onCellClick(this.cellFromEvent(ev));
+      // Yerleştirme/taşıma dışında tıklama, görünen yapıyı seçer
+      const hit = this.placing ? null : this.pickStructure(ev);
+      this.onCellClick(hit ? hit.cell : this.cellFromEvent(ev));
     });
     // Sağ tık (sürüklemeden): yerleştirme/taşımadan vazgeç. Sağ tık sürükle: kamera kaydırma.
     el.addEventListener('contextmenu', (ev) => {

@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { GAME, EVENTS } from '../sim/balance.js';
 import { regionOf, eventsOnDay } from '../sim/rates.js';
+import { SUN_DIR } from './sun.js';
+
+// Güneş alçaldığı için (10°) düz zemine daha az ışık düşer; yapılar okunur kalsın diye biraz güçlü.
+const SUN_INTENSITY = 2.8;
 
 // Canlılık öğeleri (Faz 5 kartı A): her biri durumdaki veriye bağlıdır, süs için sayı uydurulmaz.
 //  · Güneş ışığı: bölge güneş çarpanı (K-025) ile parlaklık; kutupta güneş ufka yakın, açı alçak.
@@ -32,15 +36,21 @@ export class Environment {
   constructor(scene) {
     this.scene = scene;
     this.hemi = new THREE.HemisphereLight(0xc6dcf0, 0x16202a, 1.15);
-    this.sun = new THREE.DirectionalLight(0xfff0d8, 2.2);
-    // Güney kutbu: güneş ufka yakın (alçak açı)
-    this.sun.position.set(-12, 5, 7);
+    this.sun = new THREE.DirectionalLight(0xfff0d8, SUN_INTENSITY);
+    // Güney kutbu: güneş ufka yakın (alçak açı) → uzun gölgeler. Yön arazi gölgesiyle aynı (sun.js).
+    this.sun.position.copy(SUN_DIR).multiplyScalar(60);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(2048, 2048);
+    const sc = this.sun.shadow.camera; // üs sahası ve çevresi (±18 birim ≈ 900 m)
+    sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 20; sc.far = 110;
+    this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.normalBias = 0.03;
     this.rim = new THREE.DirectionalLight(0x6fa8d6, 0.65);
     this.rim.position.set(8, 5, -9);
     scene.add(this.hemi, this.sun, this.rim);
 
-    this.dayBg = new THREE.Color(0x0b131b);
-    this.nightBg = new THREE.Color(0x05080c);
+    this.dayBg = new THREE.Color(0x030507);
+    this.nightBg = new THREE.Color(0x010203);
 
     this.glowGroup = new THREE.Group();
     scene.add(this.glowGroup);
@@ -76,7 +86,7 @@ export class Environment {
     const ev = eventsOnDay(state.day);
     const night = ev.longNight;
     const solar = region.solar * (night ? EVENTS.longNight.solarFactor : 1);
-    this.sun.intensity = 2.2 * Math.min(1.4, solar);
+    this.sun.intensity = SUN_INTENSITY * Math.min(1.4, solar);
     this.hemi.intensity = night ? 0.45 : 1.15;
     this.rim.intensity = night ? 0.35 : 0.65;
     this.scene.background = night ? this.nightBg : this.dayBg;

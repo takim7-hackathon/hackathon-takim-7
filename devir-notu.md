@@ -1,4 +1,4 @@
-# Devir notu · Takım: Takım 7
+# Devir notu · Takım: REGOLİT (7. takım)
 
 ## Faz 0 · 2026-12-15
 Ne yapıldı: Kit dosyaları `main/` köküne kondu; `5-CLAUDE.md` → `CLAUDE.md`, diğer dördü `kit/` klasörüne taşındı; `eskizler/`, `varliklar/`, `src/sim,scene,ui,data,content` klasörleri ve `karar-gunlugu.md`/`devir-notu.md` oluşturuldu.
@@ -71,3 +71,96 @@ Sıradaki adım: Reaktör ile tek model denemesi (v3.1), gelen GLB'lerin kaydı;
 Ne yapıldı: Takım anketi 7 oy B: bölge çubukları "Oyun" kalır, "NASA'nın seçim ölçütlerinden esinlenmiştir" notu eklendi (`src/ui/menu.js`, `src/ui/panels.js`). Moon Trek okuması iptal. K-054 günlüğe, `kurallar.md`, `arastirma.md`, `arastirma-faz3-7.md` ve rapora işlendi.
 Açık işler: 28 model 0/28; kredi sınırı; yiyecek 1,51 birebir doğrulama; açılış sahnesi kodu (K-047); nihai arayüz tasarımı.
 Sıradaki adım: Reaktör ile tek model denemesi (v3.1); gelen GLB'lerin kaydı.
+
+## Faz 5 · Ay yüzeyi ve çevresi · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: Geçici koyu zemin yerine gerçek Ay arazisi (K-055): NASA LOLA 40 m/piksel yükseklik haritasından 4 bölgenin her biri için 6×6 km parça (`scripts/arazi-cikar.mjs` → `public/terrain/*.bin`, `src/data/terrain-meta.js`). `src/scene/terrain.js`: arazi ağı, alçak güneş kabartma gölgesi, siyah yıldızlı gökyüzü, ufukta Dünya. Üs sahası (600 m) bölgedeki en düz yere konup düzlendi. "Bilgi ve kaynaklar"a "Ay arazisi" kaydı eklendi. 22/22 test ve build geçiyor; 4 bölge tarayıcıda denendi (Nobile Rim 1'de krater yamacı belirgin, Malapert'te saha tepede).
+Kararlar: K-055.
+Açık işler: Arazi dosyaları `fetch` ile yüklenir; sayfa çift tıklanıp dosyadan (file://) açılırsa düz zemine düşer, yedek demo yerel sunucuyla açılmalı (Faz 7). Arazi kayaları (isteğe bağlı Tripo "regolit kaya", ~30 kredi) eklenmedi.
+Sıradaki adım: Dalı takımla gözden geçirip main'e almak; 27 modelin üretimi.
+
+## Faz 5 · Ekrana sığma düzeltmesi · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: (1) Olay şeridi gizliyken oyun ekranının satırları kayıyor, alt bar ("Günü bitir") 0 yükseklikli satıra düşüp eziliyordu; satırlar sabitlendi (`src/ui/ui.css`). (2) Üst gösterge şeridi 1366 px'te 67 px taşıyordu; 1280–1500 px'te sıkılaştırıldı, 1280 px altında iki satıra (başlık+düğmeler / üç grup), telefonda alt alta geçiyor. (3) 920 px altında alt bar ekranın altına yapışık: "Günü bitir" kaydırmadan görünür. Ölçüldü: 1920×1080, 1366×768, 1280×720, 1200×800, 1024×768, 768×1024, 375×812'de yatay taşma yok, alt bar görünür; menü, Bilgi, Ayarlar ve kırılım penceresi telefonda taşmıyor. 22/22 test, build geçiyor.
+Açık işler: Telefonda göstergeler ~436 px yer kaplıyor, 3B alan aşağıda başlıyor (oyun sayfa kaydırılarak oynanıyor). Gün sonu özeti ve oyun sonu penceresi telefonda canlı denenmedi (kayıtlı oyunu ilerletmemek için).
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
+
+## Faz 5 · Modern arayüz · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: 3B saha artık tüm ekranı kaplıyor; üst gösterge şeridi, sol yapı paleti, sağ bilgi paneli ve alt bar üstünde yüzen yarı saydam kartlar (`src/ui/ui-modern.css`, `src/ui/app.js`). Üst şerit 1920 px'te 147 px'ten 83 px'e indi: her gösterge ikon + sayı + ± günlük değişim + çubuk; ayrıntı fareyle üstüne gelince, tıklayınca kırılım. Bilim puanı Görev grubuna eklendi. Sol ve sağ panel ok düğmesiyle daraltılabiliyor (sol panel yalnız küçük resimlere iner). Yapı paleti, sağ panel ve inşaat kuyruğunda takımın eskizlerinden üretilen 96 px küçük resimler var (`scripts/kucuk-resim.ps1` → `public/thumbs/*.png`, Windows'un kendi görüntü bileşeniyle, ek program yok). NASA/OYUN yazı rozetleri küçük ikona dönüştü: mavi uydu = NASA verisi, gri oyun kolu = oyun değeri; fareyle üstüne gelince açıklama, sağ üstte açıklama satırı (kit kuralı: rozet her sayının yanında kalmalı). "Nasıl oynanır?" açılır-kapanır oldu. Ölçüldü: 1920×1080, 1366×768, 1280×720, 1024×768, 768×1024, 375×812'de yatay taşma yok; telefonda üst kısım 436 px'ten 311 px'e indi. 22/22 test, build geçiyor.
+Açık işler: Yeni eskiz eklenirse `powershell -ExecutionPolicy Bypass -File scripts/kucuk-resim.ps1` yeniden çalıştırılmalı (yapı listesi betiğin içinde). Gün sonu ve oyun sonu pencereleri yeni görünümde canlı denenmedi.
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
+
+## Faz 5 · Ay yüzeyi ayrıntısı · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: Zemin "düz gri" görünüyordu. NASA yüksekliği aynen duruyor; üstüne görsel ayrıntı eklendi (K-056, Oyun): küçük kraterler (yükseklik verisine oyulur, üs sahasına girmez), ~2.000 kaya (tek çizimde), zemin renk lekeleri ve minik krater dokusu. Güneş 10°'ye indi; yapılar ve kayalar uzun gölge düşürür, tepelerin gölgesi gerçek yükseklikten hesaplanır (üs sahası hep güneşte). Sis açıldı, ufuktaki tepeler görünür; kamera biraz daha uzaklaşabilir (34 → 42). Rastgelelik bölgeye göre sabit: her açılışta aynı kraterler. Bölge hazırlığı ~0,15 sn (ilk açılışta bir kez). Slater Plain ve Nobile Rim 1 tarayıcıda denendi; kayıt yedeklenip birebir geri konuldu. 22/22 test, build geçiyor.
+Açık işler: Eski/zayıf bilgisayarda hız denenmedi; yavaşlarsa `src/scene/environment.js` içinde gölge çözünürlüğü 2048 → 1024 yapılabilir.
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
+
+## Faz 5 · Astronotlar işin başında · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: Astronotlar artık kenarda sıra halinde durmuyor (K-057, yalnız görüntü): çalışan yapıların boş yanında duruyorlar. Görev yapılan yapı (sera toplama, bilim ölçümü, oksijen takviyesi) önce gelir, oradaki astronot öne eğilip çalışır; yeri olmayan güney kenarında bekler ("Bekleyen N kişi"). Uzun gecede uyku alanı varsa hepsi içeri girer. Yapı değişince astronot yeni yerine yürür. Kod: `src/scene/crew.js`. Deneme oyunuyla (3. gün görevli, 7. gün uzun gece) tarayıcıda denendi; kullanıcının kaydı yedeklenip birebir geri konuldu. 22/22 test, build geçiyor.
+Açık işler: Astronot modelleri üretilmedi (kullanıcı kararı); GLB gelirse `src/content/crew.json` içindeki "model" alanı doldurulur, kod kendiliğinden kullanır. Yürüyüş düz çizgi; yol bulma yok, kısa yollarda yapının içinden geçebilir.
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
+
+## Faz 5 · Oyun linki ve arkadaş rehberi · 2026-12-20 (dal: feature/ay-arazisi)
+Ne yapıldı: GitHub Pages açıldı: oyun https://takim7-hackathon.github.io/hackathon-takim-7/ , rehber https://takim7-hackathon.github.io/hackathon-takim-7/rehber.html . `.github/workflows/yayin.yml` her gönderimde (main ya da feature/ay-arazisi) test + derleme yapıp yayınlar; github-pages ortamına feature/ay-arazisi dalı izinli eklendi (dal main'e birleşince bu izin kaldırılabilir). `public/rehber.html`: Claude'u olmayan arkadaşlar için Tripo sitesinden model üretme (ücretsiz plan ~200 kredi/ay ≈ 13 model, kendi hesabıyla; ücretsiz planda Tripo atfı gerekir), üç kişilik yapı listesi (çizim bağlantılarıyla), kontrol listesi, arayüz önerisi verme yolu ve değişmez kurallar.
+Açık işler: Arkadaşlardan gelen GLB'ler `varliklar/` + `public/models/` + `structures.json` "model" alanına işlenecek (`varliklar/KAYITLAR.md` adımları); ücretsiz plandan gelenlerde lisans sütununa "Tripo ücretsiz plan, atıf gerekli" yazılmalı. `arayuz-rehberi.md` yeni görünüme göre güncellenmedi.
+Sıradaki adım: Açılış sahnesi (K-047), kırmızı taralı önizleme.
+
+## Rehber düzeltmesi · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: Bir arkadaş Tripo sitesinden GLB indiremedi. Rehberdeki "varsayılan ayar" ve "13 model yeter" bilgisi düzeltildi: arama sonuçlarına göre ücretsiz planda yalnız H2.5 sürümü indirilebiliyor, aylık indirme sınırlı (kaynaklar 15 ya da 25 diyor). Tripo'nun kendi sayfası okunamadı, teyit edilmedi.
+Açık işler: 23 modelin hangi yolla üretileceği (site H2.5 ya da ortak API kredisi: 18.12'de 970, tahmin 23 × 30 = 690).
+
+## Faz 3 · Soğutma modeli · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: Arkadaşın main dalına gönderdiği `cooling.glb` (Tripo v3.1, 9.116 üçgen, 30 kredi; hesapta 940 kaldı) bu dala alındı, inceleme sayfasında ve oyunda denendi. Bağlantı ağzı +x yönündeydi; `structures.json` "modelYaw": -90 ile kapı yönüne çevrildi (yeni ayar, `src/scene/models.js`). Hazır model: 2/24.
+Açık işler: 22 yapı modeli. Gelen her modelde bağlantı ağzının yönüne bakılmalı.
+
+## Faz 3 · 28 model oyunda · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: main ile birleştirildi (24 yapı + 4 astronot). 28 GLB denetlendi (hepsi 10.000 üçgen altında, toplam 33 MB). 24 yapının hepsi kurulu üs oyunda denendi, 2 gün ilerletildi, konsolda hata yok; bu bilgisayarda yaklaşık 32 kare/sn. Harcanan 870, kalan 130 kredi (kredi kaydına göre).
+Açık işler: kalabalık üste etiketler modelleri örtüyor; telefonda ve zayıf bilgisayarda hız denenmedi; açılış sahnesi (K-047); PR #1 birleştirme; Faz 6 dış testler; Faz 7 teslim dosyaları.
+
+## Faz 5 · Bağlantılar ve etiketler · 2026-12-22 (dal: feature/ay-arazisi)
+Ne yapıldı: K-059. Oyunda denendi: 24 yapılı üs, üstüne gelme, seçme, yerleştirme; konsolda hata yok, 22 test geçti.
+Açık işler: dokunmatik ekranda etiketler denenmedi (dokununca seçim etiketi çıkmalı); öteki açık işler aynı.
+
+## Faz 5 · Görev rehberi ve menü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-060. Tarayıcıda Slater Plain, rehberin önerileri uygulanarak 10 gün oynandı (kare seçimi betikle yapıldı): 24/24 yapı, %100. 1366×768 ve 390×844 genişlikte bakıldı, konsolda hata yok. Enter tuşu günü bitirir. 28 test geçiyor.
+Açık işler: gerçek telefonda dokunmayla denenmedi; oyunu hiç bilmeyen 2 kişiyle deneme (Faz 6) rehberin anlaşılırlığını da ölçmeli.
+Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Tek parça üs ve öneri düzeltmesi · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-061. Tarayıcıda Slater Plain rehberle 10 gün oynandı (kare seçimi betikle), konsolda hata yok; 31 test geçiyor (biri rastgele sapan oyuncuyla öneri karelerini denetler).
+Açık işler: oyuncu üssü çok dağınık kurarsa iki hat birleşmeyebilir (60 denemenin 5'inde); oyun yine çalışır.
+Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Bağlantı görüntüsü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-062. Tarayıcıda 24 yapının kapısı, köşe/kavşak dizilişleri ve inşaat hali tek tek görüldü; rehberle 10 gün oynandı, konsolda hata yok, yaklaşık 31 kare/sn; 34 test geçiyor (`tests/links.test.js` yeni).
+Açık işler: telefonda hız denenmedi.
+Sıradaki adım: Açılış sahnesi (K-047).
+
+## Faz 5 · Açılış, ses, küçük modeller · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-047 açılış sahnesi (`src/scene/opening.js`, yazılar `src/ui/opening.js`), kırmızı taralı kare, sesler (`src/ui/sound.js`), modeller 8 MB. Rehberle 10 gün oynandı, konsolda hata yok; 36 test geçiyor.
+Dikkat: model değişirse önce `varliklar/` güncellenir, sonra `node scripts/model-kucult.mjs` çalıştırılıp yazdığı adres tarayıcıda açılır.
+Açık işler: gerçek telefonda deneme, takım dışından 2 kişiyle test (Faz 6).
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Takım adı ve yeni sesler · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-065 takım adı REGOLİT · K-066 sesler (`src/ui/synth.js` tarifler, `src/ui/sound.js` çalar) ve açılış müziği. 37 test geçiyor.
+Açık işler: Google Doküman raporunun başlığında eski ad duruyor; bir sonraki rapor güncellemesinde düzelir.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Yazı tipleri · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-067 Oxanium + Exo 2 (`public/fonts/`, tanım `src/ui/ui.css` başında). 1280, 1366, 1536, 1920 ve 375 px genişlikte taşma kontrol edildi.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 5 · Gökyüzü · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-068 yeni gökyüzü (`src/scene/sky.js`), `terrain.js` içindeki eski yıldız ve Dünya kodu kaldırıldı.
+
+## Faz 5 · NASA Dünya fotoğrafı · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: K-069; kaynak kaydı `nasa-snapshot.js` içinde `earthSky`, denetim `tests/sky.test.js`.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Takım raporu · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: `rapor/takim7-rapor.html` bugünkü duruma getirildi: takım adı, faz bitiş tarihleri, K-055–K-069, arazi ve gökyüzü kaynakları, açık işler (%73).
+Sıradaki adım: Faz 6 dış test; Faz 7 teslim dosyaları.
+
+## Faz 6 · Takım içi testler · 2026-12-23 (dal: feature/ay-arazisi)
+Ne yapıldı: görev, taşıma, sökme, döndürme, kaybetme, kayıt, dört bölge ve telefon boyutu tarayıcıda denendi; telefon düzeni düzeltildi (K-070, stiller `src/ui/ui-guide.css` sonunda). Rapor bölüm 13.
+Açık işler: takım dışından 2 kişi, gerçek telefon, yavaş bilgisayar.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).

@@ -70,8 +70,8 @@ Komşuluk tablosu (kit §5, hepsi ±%20 Oyun değeri; temiz alan: uyku, mutfak/g
 | Kural | Değer | Türü |
 |---|---|---|
 | Adet sınırı | Koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar | Oyun |
-| Sökme | Yapım süresinin dörtte biri sürer. Sökülen yapının malzemesinin %50'si geri gelir; yeniden kurmak için gereken malzeme yarıya iner | Oyun |
-| Taşıma | Yapım süresinin yarısı sürer | Oyun |
+| Sökme | Küçük 1, orta 2, büyük 4 saat (K-017; kitteki "yapım süresinin dörtte biri" yerine). Malzeme ayrı kaynak olmadığı için geri gelmez | Oyun |
+| Taşıma | Küçük 1, orta 2, büyük 4 saat (K-017; kitteki "yapım süresinin yarısı" yerine) | Oyun |
 | Yön | Yapı 90 derece döner, süre almaz | Oyun |
 
 ## 6. Bölge etkileri

@@ -4,6 +4,7 @@ import { computeDailyRates } from '../sim/index.js';
 import {
   badge, num, signed, structureName, resourceName, CREW_TAG, DATA_LABEL,
 } from './format.js';
+import { tomorrowHtml } from './guide.js';
 import { RECORDS } from '../data/nasa-snapshot.js';
 import { CREW_DAILY } from '../sim/balance.js';
 
@@ -45,6 +46,14 @@ export function settingsHtml(settings, hasSave) {
       <label class="setting-row">
         <input type="checkbox" data-action="toggle-pause" ${settings.pauseAtDayEnd ? 'checked' : ''}>
         <span>Gün sonunda duraklat (gün sonu özetini göster)</span>
+      </label>
+      <label class="setting-row">
+        <input type="checkbox" data-action="toggle-guide" ${settings.guide ? 'checked' : ''}>
+        <span>Görev rehberi (adım adım öneri göster)</span>
+      </label>
+      <label class="setting-row">
+        <input type="checkbox" data-action="toggle-sound" ${settings.sound ? 'checked' : ''}>
+        <span>Oyun sesleri</span>
       </label>
       <div class="setting-row">
         <span>Kayıtlı oyun: ${hasSave ? 'var' : 'yok'}</span>
@@ -90,7 +99,7 @@ export function daySummaryHtml(report, state) {
   return `
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sum-title">
       <h2 id="sum-title">Gün ${d.day} bitti</h2>
-      <p class="modal-sub">Mürettebat ${state.crew} kişi · Gün ${state.day}/${GAME.totalDays} · Ertesi gün için kalan saat ${GAME.dayHours}</p>
+      <p class="modal-sub">Üssün bugünkü üretimi ve tüketimi. Eksi değer, stoğun azaldığını gösterir.</p>
       <div class="stat-grid">
         ${flowCard('Oksijen', d.flows.o2)}
         ${flowCard('Su', d.flows.water)}
@@ -108,6 +117,7 @@ export function daySummaryHtml(report, state) {
       </div>
       ${eventNotes.length ? `<div class="modal-note">${eventNotes.join(' ')}</div>` : ''}
       ${resupply}
+      ${tomorrowHtml(state)}
       <div class="modal-actions">
         <button class="btn btn-primary" data-action="close-modal">Gün ${state.day} · devam et</button>
       </div>
@@ -157,7 +167,7 @@ export function endingHtml(state) {
       <h2 id="end-title">${title}</h2>
       <p class="modal-sub">${sub}</p>
       <div class="score-hero">
-        <div class="score-num ${ok ? 'win' : 'lose'}">${num(score.total, 1)}%</div>
+        <div class="score-num ${ok ? 'win' : 'lose'}">%${num(score.total, 1)}</div>
         <div class="score-meta">
           Hedef: %${GAME.targetScore} · Son gün: ${e.day}/${GAME.totalDays}<br>
           Zorunlu 24’ten <b>${score.completed} yapı</b> çalışıyor${notReady ? ` · ${notReady} yapı hâlâ inşaat/bağsız` : ''}

@@ -1,4 +1,4 @@
-# Takım 7 · Görsel promptları (28 model, 3 kişi)
+# Takım REGOLİT · Görsel promptları (28 model, 3 kişi)
 
 24 yapı + 4 astronot = 28 prompt. Herkes kendi bölümündekileri görsel üretici bir yapay zekaya verir. Her yapı için 3-4 görsel üretin, kontrol listesine göre en temizini seçin (liste en altta).
 
