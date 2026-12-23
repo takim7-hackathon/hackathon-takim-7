@@ -109,6 +109,10 @@ export class GameScene {
     this.controls.target.set(0, 0.2, 0.6);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
+    // İki parmakla yakınlaştırma telefonda hızlı geliyordu (dış test, 23.12); farede hız aynı kalır
+    this.renderer.domElement.addEventListener('pointerdown', (ev) => {
+      this.controls.zoomSpeed = ev.pointerType === 'touch' ? 0.5 : 1;
+    }, { capture: true });
     this.controls.minDistance = 6;
     this.controls.maxDistance = 42;
     this.controls.maxPolarAngle = Math.PI * 0.46;
