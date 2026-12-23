@@ -41,3 +41,11 @@ label.setting-row { justify-content: flex-start; cursor: pointer; }
 }
 .screen-game.tint-storm::after { background: rgba(233, 120, 76, 0.07); }
 .screen-game.tint-night::after { background: rgba(20, 40, 90, 0.12); }
+
+/* olay şeridi gizliyken satırlar kaymasın: "Günü bitir" her zaman ekranda kalır */
+.screen-game > .hud { grid-row: 1; }
+.screen-game > .event-bar { grid-row: 2; }
+.screen-game > .workspace { grid-row: 3; }
+.screen-game > .bottombar { grid-row: 4; }
+.mode-pill[hidden] { display: none; }
+.viewport-hint { z-index: 2; }

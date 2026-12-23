@@ -137,6 +137,24 @@ export class GameScene {
     this.scene.add(new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0x53728c, transparent: true, opacity: 0.85 })));
   }
 
+  // Geçersiz karede renk körlüğünde de ayırt edilsin diye çapraz tarama (kit §6)
+  hatchTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(255,255,255,0.25)';
+    g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = '#fff';
+    g.lineWidth = 12;
+    for (let x = -128; x <= 128; x += 32) {
+      g.beginPath();
+      g.moveTo(x, 128);
+      g.lineTo(x + 128, 0);
+      g.stroke();
+    }
+    return new THREE.CanvasTexture(c);
+  }
+
   buildGhost() {
     this.ghost = new THREE.Group();
     const planeMat = new THREE.MeshBasicMaterial({ color: GHOST_OK, transparent: true, opacity: 0.38, depthWrite: false });
@@ -147,7 +165,7 @@ export class GameScene {
     const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.54, 0.4, 0.54)), boxMat);
     box.position.y = 0.22;
     this.ghost.add(plane, box);
-    this.ghost.userData = { planeMat, boxMat };
+    this.ghost.userData = { planeMat, boxMat, hatch: this.hatchTexture() };
     this.ghost.visible = false;
     this.scene.add(this.ghost);
   }
@@ -355,6 +373,13 @@ export class GameScene {
     const c = mode === 'ok' ? GHOST_OK : GHOST_BAD;
     this.ghost.userData.planeMat.color.copy(c);
     this.ghost.userData.boxMat.color.copy(c);
+    const { planeMat, hatch } = this.ghost.userData;
+    const map = mode === 'ok' ? null : hatch;
+    if (planeMat.map !== map) {
+      planeMat.map = map;
+      planeMat.opacity = map ? 0.85 : 0.38;
+      planeMat.needsUpdate = true;
+    }
   }
 
   resize() {
