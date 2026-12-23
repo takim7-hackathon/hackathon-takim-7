@@ -1,7 +1,6 @@
 import * as sim from '../sim/index.js';
 import { GAME } from '../sim/balance.js';
 import { GameScene } from '../scene/gameScene.js';
-import { playOpening, openingSeen } from '../scene/opening.js';
 import { renderMenu, infoModalHtml } from './menu.js';
 import { renderHud, renderEventBar, renderBottom } from './hud.js';
 import { renderPalette, renderInspector } from './panels.js';
@@ -88,7 +87,6 @@ export function createApp(root) {
       this.view.saved = this.loadSaved();
       this.bindEvents();
       this.renderAll();
-      if (!openingSeen()) playOpening();
     },
 
     bindEvents() {
@@ -179,7 +177,6 @@ export function createApp(root) {
       if (action === 'breakdown') { if (this.state) this.openModal({ type: 'breakdown', key: btn.dataset.key }); return; }
       if (action === 'close-modal') { this.closeModal(); return; }
       if (action === 'retry') { this.startGame(this.state ? this.state.regionId : this.view.draftRegion); return; }
-      if (action === 'opening') { playOpening(); return; }
       if (action === 'to-menu') { this.view.modal = null; this.view.screen = 'menu'; this.view.saved = this.loadSaved(); this.renderAll(); return; }
 
       if (this.view.screen !== 'game' || !this.state) return;
