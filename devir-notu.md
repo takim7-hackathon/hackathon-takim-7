@@ -174,3 +174,7 @@ Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum
 Ne yapıldı: yarışma sitesinin istediği dosyalar hazırlandı. `public/teslim/` (yayında `/teslim/...`): veri, kurallar, uzay misyonu konsepti, pitch deck, 10 dk sunum. Kaynakları `teslim/kaynak/`, video metinleri `teslim/video-metinleri.md`, profil görüntüleri `teslim/ekran-goruntuleri/`. Sitede Faz 3, 5 ve 6 işaretlendi.
 Açık işler: gameplay videosu (1 dk), showreel (30 sn), linklerin siteye girilmesi, takım profili. Son: 26 Aralık 07.00.
 Sıradaki adım: videolar; sonra raporda Faz 7 güncellenir ve Google Doküman eşitlenir. İnternetsiz yedek oyun sitede istenmiyor.
+
+## Faz 7 · Videolar · 2026-12-24 (dal: feature/ay-arazisi)
+Ne yapıldı: 1 dk oynanış (`public/teslim/oynanis.mp4`) ve 30 sn tanıtım (`public/teslim/tanitim.mp4`) oyundan kaydedildi, müzik ve sesler oyunun kendi ses tariflerinden üretildi. İkisi `sunum.pptx` 2. ve 10. slaytlara gömüldü. Betikler `teslim/kaynak/video/`.
+Açık işler: Takım Lideri onayı, linklerin siteye girilmesi, üye fotoğrafları, rapora Faz 7 eklenmesi. Son: 26 Aralık 07.00.

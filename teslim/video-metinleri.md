@@ -1,5 +1,7 @@
 # Video metinleri · Takım REGOLİT
 
+> İki video da hazır: https://takim7-hackathon.github.io/hackathon-takim-7/teslim/oynanis.mp4 ve https://takim7-hackathon.github.io/hackathon-takim-7/teslim/tanitim.mp4. Sunumda 2. ve 10. slaytlardalar. Aşağıdaki metinler yeniden çekmek ya da üstüne konuşmak isteyenler için.
+
 İki video da **yatay (16:9)** çekilir. Bilgisayarda ekran kaydı için **Windows + Alt + R** tuşlarına basılır; aynı tuşlar kaydı bitirir. Video "Videolar > Yakalamalar" klasörüne düşer. Kayıttan önce tarayıcıda **F11** ile tam ekran yapın, bildirimleri kapatın.
 
 Bitince videoyu YouTube'a **Liste dışı** olarak ya da Google Drive'a **"Bağlantıya sahip olan herkes görüntüleyebilir"** ayarıyla yükleyin.
