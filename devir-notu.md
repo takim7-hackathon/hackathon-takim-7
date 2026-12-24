@@ -164,3 +164,8 @@ Sıradaki adım: Faz 6 dış test; Faz 7 teslim dosyaları.
 Ne yapıldı: görev, taşıma, sökme, döndürme, kaybetme, kayıt, dört bölge ve telefon boyutu tarayıcıda denendi; telefon düzeni düzeltildi (K-070, stiller `src/ui/ui-guide.css` sonunda). Rapor bölüm 13.
 Açık işler: takım dışından 2 kişi, gerçek telefon, yavaş bilgisayar.
 Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
+
+## Faz 6 · Dış test · 2026-12-24 (dal: feature/ay-arazisi)
+Ne yapıldı: takım dışından 2 kişi telefonda oynayıp kazandı (%95,3 ve %89,4; rapor bölüm 14). Telefonda yakınlaştırma yavaşlatıldı (`gameScene.js`, zoomSpeed 0,5). Faz 5 ve 6 kapandı.
+Açık işler: yavaş bilgisayar denenmedi.
+Sıradaki adım: Faz 7 teslim dosyaları (internetsiz demo, veri sayfası, sunum, 60 sn video).
