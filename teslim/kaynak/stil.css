@@ -1,0 +1,19 @@
+@font-face{font-family:Ox;src:url(file:///C:/Projeler/hackathon-takim-7/public/fonts/oxanium-latin-ext.woff2);font-weight:200 800;unicode-range:U+0100-02FF}
+@font-face{font-family:Ox;src:url(file:///C:/Projeler/hackathon-takim-7/public/fonts/oxanium-latin.woff2);font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+2000-22FF}
+@font-face{font-family:Ex;src:url(file:///C:/Projeler/hackathon-takim-7/public/fonts/exo2-latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-02FF}
+@font-face{font-family:Ex;src:url(file:///C:/Projeler/hackathon-takim-7/public/fonts/exo2-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-22FF}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.6pt/1.38 Ex,'Segoe UI',sans-serif;color:#16212b;background:#fff}
+.s{width:297mm;height:209.9mm;padding:10mm 12mm 9mm;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column;gap:4.5mm}
+.s:last-child{break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+h1{font:700 25pt/1.05 Ox}h2{font:700 13pt/1.15 Ox;margin-bottom:1.6mm}h3{font:700 10.8pt/1.2 Ox}
+header p{color:#4b5b68;margin-top:1.2mm;max-width:190mm}.kim{font:600 9pt/1.4 Ox;color:#4b5b68;text-align:right;white-space:nowrap}
+.g{display:grid;gap:4mm}.k{background:#eef1f3;border-radius:3mm;padding:3.6mm 4.2mm}.d{background:#0d161f;color:#eef2ec}.d p,.d .m{color:#b9c6cf}
+.b{display:inline-block;font:700 7.6pt/1 Ox;padding:1mm 1.7mm;border-radius:1.2mm;vertical-align:1px;white-space:nowrap}.n{background:#cfe6f5;color:#0c4a6e}.o{background:#f8e3b4;color:#694300}
+.m{color:#4b5b68;font-size:9.2pt}.big{font:700 21pt/1 Ox}
+table{border-collapse:collapse;width:100%;font-size:9.1pt;line-height:1.28}th{font:700 8.8pt Ox;text-align:left;color:#4b5b68;padding:0 2mm 1.2mm 0}td{border-top:.25mm solid #d5dce1;padding:1.12mm 2mm 1.12mm 0;vertical-align:top}
+.bar{height:3.4mm;border-radius:1mm;background:#d5dce1;overflow:hidden}.bar i{display:block;height:100%;border-radius:1mm}
+.f{flex:1;min-height:0}footer{font-size:8.4pt;color:#5d6d79;margin-top:auto;display:flex;justify-content:space-between;gap:8mm}
+img{display:block}
