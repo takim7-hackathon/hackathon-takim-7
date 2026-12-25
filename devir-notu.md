@@ -178,3 +178,7 @@ Sıradaki adım: videolar; sonra raporda Faz 7 güncellenir ve Google Doküman e
 ## Faz 7 · Videolar · 2026-12-24 (dal: feature/ay-arazisi)
 Ne yapıldı: 1 dk oynanış (`public/teslim/oynanis.mp4`) ve 30 sn tanıtım (`public/teslim/tanitim.mp4`) oyundan kaydedildi, müzik ve sesler oyunun kendi ses tariflerinden üretildi. İkisi `sunum.pptx` 2. ve 10. slaytlara gömüldü. Betikler `teslim/kaynak/video/`.
 Açık işler: Takım Lideri onayı, linklerin siteye girilmesi, üye fotoğrafları, rapora Faz 7 eklenmesi. Son: 26 Aralık 07.00.
+
+## Faz 7 · Teslim · 2026-12-25 (dal: feature/ay-arazisi)
+Ne yapıldı: 12 bölümlük, 22 slaytlık sunum, altı bölüm dosyası ve yeni tanıtım videosu `public/teslim/` altında yayınlandı; sitedeki 15 alanın hepsi dolduruldu. Kaynak: `teslim/kaynak/sunum.ps1`, `teslim/kaynak/video/`. Rapor bölüm 15 güncel.
+Açık işler: bir üyenin profil bilgisi, sunum süresi (10 ya da 15 dk), prova, 26 Aralık 13.30 sunumu.
